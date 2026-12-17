@@ -1,0 +1,514 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#050505">
+
+  <title>SHARE POST - Admin Control Panel</title>
+
+  <link rel="stylesheet" href="admin.css">
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="admin.js" defer></script>
+</head>
+
+<body>
+
+  <div id="adminApp" class="admin-app">
+
+    <!-- SIDEBAR -->
+    <aside class="sidebar" id="sidebar">
+
+      <div class="brand">
+        <div class="brand-logo">SP</div>
+        <div>
+          <strong>SHARE POST</strong>
+          <small>ADMIN PANEL</small>
+        </div>
+      </div>
+
+      <div class="menu-title">MENU UTAMA</div>
+
+
+<button class="menu active" data-section="dashboard" type="button">
+  <span>◈ Dashboard</span>
+</button>
+
+<button class="menu" data-section="users" type="button">
+  <span>♙ Pengguna</span>
+  <span id="usersNotification" class="menu-notification" hidden>0</span>
+</button>
+
+<button class="menu" data-section="finance" type="button">
+  <span>$ Keuangan</span>
+  <span id="financeNotification" class="menu-notification" hidden>0</span>
+</button>
+
+<button class="menu" data-section="promotion" type="button">
+  <span>♧ Promosi Akun</span>
+  <span id="promotionNotification" class="menu-notification" hidden>0</span>
+</button>
+
+<button class="menu" data-section="withdrawals" type="button">
+  <span>⇧ Penarikan</span>
+  <span id="withdrawalsNotification" class="menu-notification" hidden>0</span>
+</button>
+
+<button class="menu" data-section="advertising" type="button">
+  <span>▣ Iklan</span>
+  <span id="advertisingNotification" class="menu-notification" hidden>0</span>
+</button>
+
+<button class="menu" data-section="reports" type="button">
+  <span>▤ Laporan</span>
+  <span id="reportsNotification" class="menu-notification" hidden>0</span>
+</button>
+
+<button class="menu" data-section="deletions" type="button">
+  <span>♲ Penghapusan Akun</span>
+  <span id="deletionsNotification" class="menu-notification" hidden>0</span>
+</button>
+
+<button class="menu" data-section="promotionPackages" type="button">
+  <span>⚙ Pengaturan Paket Promosi</span>
+</button>
+
+      
+<div class="menu-title">SISTEM</div>
+
+<button class="menu" data-section="settings" type="button">
+  <span>⚙ Pengaturan</span>
+</button>
+
+
+      <button id="logoutButton" class="logout" type="button">
+        Keluar
+      </button>
+
+    </aside>
+
+    <!-- KONTEN UTAMA -->
+    <main class="main-content">
+
+      <!-- HEADER -->
+      <header class="topbar">
+
+        <button
+          id="menuToggle"
+          class="menu-toggle"
+          type="button"
+          aria-label="Buka menu"
+        >
+          ☰
+        </button>
+
+        <div>
+          <strong id="pageTitle">Dashboard</strong>
+          <small id="adminIdentity">OWNER</small>
+        </div>
+
+        <div class="topbar-actions">
+
+          <button
+            id="openSharePostButton"
+            class="open-sharepost-btn"
+            type="button"
+          >
+            ← MASUK KE SHARE POST
+          </button>
+
+          <div class="owner-badge">OWNER</div>
+
+        </div>
+
+      </header>
+
+      <!-- DASHBOARD -->
+      <section id="dashboard" class="content-section">
+
+        <h2>Dashboard Utama</h2>
+
+        <p class="subtitle">
+          Ringkasan sistem SHARE POST
+        </p>
+
+        <div class="stats-grid">
+
+          <div class="stat-card">
+            <span>Pendapatan Platform</span>
+            <strong id="statPlatformRevenue">Belum tersedia</strong>
+            <small>USD</small>
+          </div>
+
+          <div class="stat-card">
+            <span>Total Saldo Pengguna</span>
+            <strong id="statTotalBalance">Memuat...</strong>
+            <small>USD</small>
+          </div>
+
+          <div class="stat-card">
+            <span>Penarikan Menunggu</span>
+            <strong id="statPendingWithdrawals">Memuat...</strong>
+            <small>Permintaan</small>
+          </div>
+
+          <div class="stat-card">
+            <span>Total Pengguna</span>
+            <strong id="statRegisteredUsers">Memuat...</strong>
+            <small>Akun terdaftar</small>
+          </div>
+
+        </div>
+
+        <div class="panel">
+          <h3>Status Sistem Keuangan</h3>
+
+          <p>
+            Database keuangan SHARE POST telah disiapkan.
+            Sistem menggunakan USD sebagai mata uang utama.
+            Nilai IDR hanya digunakan sebagai informasi
+            konversi untuk pengguna.
+          </p>
+
+          <span class="status">DATABASE TERPASANG</span>
+        </div>
+
+        <div class="panel">
+          <h3>Keamanan Admin</h3>
+
+          <p id="securityStatus">
+            Memeriksa hak akses administrator...
+          </p>
+        </div>
+
+        <!-- STATUS PROMOSI AKUN -->
+        <div class="panel">
+          <h3>Promosi Akun</h3>
+
+          <p>
+            Daftar kampanye promosi terintegrasi melalui
+            RPC <strong>sp_admin_list_promotions</strong>.
+            Pengelolaan pembayaran, aktivasi kampanye,
+            pengikut valid, dan imbalan perlu diverifikasi
+            melalui pengujian masing-masing proses.
+          </p>
+
+          <span class="status">
+            RPC DAFTAR KAMPANYE TERSEDIA
+          </span>
+        </div>
+
+        <div class="panel">
+          <h3>Pengaturan Mata Uang</h3>
+
+          <p>Mata uang utama: USD ($)</p>
+          <p>Mata uang tampilan: IDR (Rp)</p>
+          <p>Minimal penarikan: $10 USD</p>
+
+          <p>
+            Nilai IDR mengikuti kurs konversi
+            dan tidak mengubah saldo asli USD.
+          </p>
+        </div>
+
+      </section>
+
+      <!-- MANAJEMEN PENGGUNA -->
+      <section id="users" class="content-section" hidden>
+
+        <h2>Manajemen Pengguna</h2>
+
+        <p class="subtitle">
+          Pengelolaan akun SHARE POST.
+        </p>
+
+        <div class="panel">
+
+          <h3>Data Pengguna</h3>
+
+          <p>
+            Daftar akun pengguna yang terdaftar
+            pada sistem SHARE POST.
+          </p>
+
+          <button id="refreshUsers" type="button">
+            MUAT ULANG
+          </button>
+
+          <p id="userMessage">
+            Pilih menu Pengguna untuk memuat data.
+          </p>
+
+          <div id="userList"></div>
+
+          <div id="userDetailPanel" class="panel" hidden>
+
+            <h3>Detail Pengguna</h3>
+
+            <button id="closeUserDetail" type="button">
+              TUTUP DETAIL
+            </button>
+
+            <div id="userDetailContent"></div>
+
+          </div>
+
+        </div>
+
+      </section>
+
+      <!-- KEUANGAN -->
+      <section id="finance" class="content-section" hidden>
+
+        <h2>Keuangan</h2>
+
+        <p class="subtitle">
+          Pengelolaan seluruh transaksi USD.
+        </p>
+
+        <div class="panel">
+          <h3>Ringkasan Keuangan</h3>
+
+          <p>
+            Modul keuangan dan riwayat transaksi
+            akan dihubungkan pada tahap berikutnya.
+          </p>
+        </div>
+
+      </section>
+
+      <!-- PROMOSI AKUN -->
+      <section id="promotion" class="content-section" hidden>
+
+        <h2>Promosi Akun</h2>
+
+        <p class="subtitle">
+          Pengelolaan kampanye, pembayaran, dan pengikut valid.
+        </p>
+
+        <div class="panel">
+
+          <h3>Daftar Kampanye Promosi</h3>
+
+          <button id="refreshPromotions" type="button">
+            MUAT ULANG
+          </button>
+
+          <p id="promotionMessage">
+            Pilih menu Promosi Akun untuk memuat data.
+          </p>
+
+                  <div id="promotionList"></div>
+
+        </div>
+
+
+
+      </section>
+
+      <!-- PENARIKAN -->
+      <section id="withdrawals" class="content-section" hidden>
+
+        <h2>Penarikan Dana</h2>
+
+        <p class="subtitle">
+          Daftar permintaan pencairan saldo pengguna.
+        </p>
+
+        <div class="panel">
+
+          <h3>Filter Permintaan</h3>
+
+          <select id="withdrawalStatusFilter">
+
+            <option value="pending">Menunggu</option>
+            <option value="approved">Disetujui</option>
+            <option value="processing">Diproses</option>
+            <option value="paid">Sudah Dibayar</option>
+            <option value="rejected">Ditolak</option>
+            <option value="cancelled">Dibatalkan</option>
+            <option value="all">Semua Status</option>
+
+          </select>
+
+          <button id="refreshWithdrawals" type="button">
+            MUAT ULANG
+          </button>
+
+        </div>
+
+        <div class="panel">
+
+          <h3>Daftar Penarikan</h3>
+
+          <p id="withdrawalMessage">
+            Pilih filter untuk memuat data.
+          </p>
+
+          <div id="withdrawalList"></div>
+
+        </div>
+
+      </section>
+
+      <!-- PROMOSI IKLAN -->
+      <section id="advertising" class="content-section" hidden>
+
+        <h2>Promosi Iklan</h2>
+
+        <p class="subtitle">
+          Verifikasi isi saldo iklan dan kelola deposit pengiklan.
+        </p>
+
+        <div class="panel">
+
+          <h3>Verifikasi Deposit Saldo Iklan</h3>
+
+          <p>
+            Periksa bukti pembayaran sebelum menyetujui deposit.
+            Saldo yang disetujui akan masuk ke Saldo Promosi Iklan
+            pengguna, bukan ke saldo promosi akun.
+          </p>
+
+          <select id="adDepositStatusFilter">
+
+            <option value="pending">
+              Menunggu Verifikasi
+            </option>
+
+            <option value="approved">
+              Disetujui
+            </option>
+
+            <option value="rejected">
+              Ditolak
+            </option>
+
+            <option value="all">
+              Semua Deposit
+            </option>
+
+          </select>
+
+          <button id="refreshAdDeposits" type="button">
+            MUAT ULANG
+          </button>
+
+          <p id="adDepositMessage">
+            Pilih menu Iklan untuk memuat deposit.
+          </p>
+
+          <div id="adDepositList"></div>
+
+        </div>
+
+      </section>
+
+      <!-- LAPORAN -->
+      <section id="reports" class="content-section" hidden>
+
+        <h2>Laporan</h2>
+
+        <p class="subtitle">
+          Statistik pendapatan dan transaksi.
+        </p>
+
+        <div class="panel">
+
+          <h3>Laporan SHARE POST</h3>
+
+          <p>
+            Modul laporan belum diaktifkan.
+          </p>
+
+        </div>
+
+      </section>
+
+          <!-- PENGHAPUSAN AKUN -->
+      <section id="deletions" class="content-section" hidden>
+
+        <h2>Penghapusan Akun</h2>
+
+        <p class="subtitle">
+          Periksa dan tinjau permintaan penghapusan akun pengguna SAE.
+        </p>
+
+        <div class="panel">
+
+          <h3>Daftar Pengajuan</h3>
+
+          <p>
+            Periksa email, alasan, dan tanggal pengajuan sebelum
+            memberikan keputusan.
+          </p>
+
+          <button id="refreshDeletions" type="button">
+            MUAT ULANG
+          </button>
+
+          <p id="deletionMessage">
+            Pilih menu Penghapusan Akun untuk memuat data.
+          </p>
+
+          <div id="deletionRequestList"></div>
+
+        </div>
+
+      </section>
+
+      
+      <!-- PENGATURAN PAKET PROMOSI -->
+      <section id="promotionPackages" class="content-section" hidden>
+
+        <h2>Pengaturan Paket Promosi</h2>
+
+        <p class="subtitle">
+          Aktifkan atau nonaktifkan paket agar pengguna dapat memilih dan membeli paket tersebut.
+        </p>
+
+        <div class="panel">
+
+          <button id="refreshPromotionPackages" type="button">
+            MUAT ULANG PAKET
+          </button>
+
+          <p id="promotionPackageMessage">
+            Pilih menu Pengaturan Paket Promosi untuk memuat data.
+          </p>
+
+          <div id="promotionPackageList"></div>
+
+        </div>
+
+            </section>
+
+      <!-- PENGATURAN SISTEM -->
+      <section id="settings" class="content-section" hidden>
+
+        <h2>Pengaturan</h2>
+
+        <p class="subtitle">
+          Pengaturan sistem SHARE POST.
+        </p>
+
+        <div class="panel">
+
+          <h3>Mata Uang</h3>
+
+          <p>Mata uang utama: USD ($)</p>
+          <p>Mata uang tampilan: IDR (Rp)</p>
+          <p>Minimal penarikan: $10 USD</p>
+
+        </div>
+
+      </section>
+
+    </main>
+
+  </div>
+
+</body>
+</html>
