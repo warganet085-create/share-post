@@ -1,0 +1,220 @@
+
+/* =================================
+   SAE - HASHTAG PAGE
+================================= */
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    padding: 0;
+    background: #050505;
+    color: #fff;
+    font-family: Arial, sans-serif;
+}
+
+/* =================================
+   HEADER
+================================= */
+
+.hashtag-header {
+    width: 100%;
+    height: 58px;
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    padding: 0 15px;
+    background: #090909;
+    border-bottom: 1px solid #222;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+}
+
+.hashtag-header button {
+    border: none;
+    background: transparent;
+    color: #e8c547;
+    font-size: 32px;
+    cursor: pointer;
+}
+
+.hashtag-header h2 {
+    margin: 0;
+    font-size: 17px;
+    font-weight: 600;
+}
+
+/* =================================
+   CONTAINER
+================================= */
+
+.hashtag-container {
+    width: 100%;
+    max-width: 650px;
+    margin: auto;
+    padding: 18px 12px;
+}
+
+#hashtagTitle {
+    margin: 5px 0;
+    color: #e8c547;
+    font-size: 16px !important;
+    font-weight: 500 !important;
+    overflow-wrap: anywhere;
+}
+
+#hashtagCount {
+    margin: 8px 0 18px;
+    color: #999;
+    font-size: 13px;
+}
+
+/* =================================
+   FEED
+================================= */
+
+#hashtagFeed {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+}
+
+#hashtagFeed .post-card {
+    width: 100%;
+    background: #101010;
+    border: 1px solid #242424;
+    border-radius: 12px;
+    padding: 12px;
+    overflow: hidden;
+}
+
+/* =================================
+   HEADER POSTINGAN
+================================= */
+
+#hashtagFeed .post-header {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 10px;
+}
+
+#hashtagFeed .post-avatar {
+    width: 38px;
+    height: 38px;
+    min-width: 38px;
+    border-radius: 50%;
+    object-fit: cover;
+    background: #222;
+}
+
+#hashtagFeed .post-info {
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+}
+
+#hashtagFeed .post-info strong {
+    font-size: 14px;
+    color: #fff;
+}
+
+#hashtagFeed .post-info small {
+    font-size: 12px;
+    color: #999;
+}
+
+/* =================================
+   CAPTION POSTINGAN
+================================= */
+
+#hashtagFeed .post-text {
+    color: #eee;
+    font-size: 14px !important;
+    font-weight: 400 !important;
+    line-height: 1.6 !important;
+    overflow-wrap: anywhere;
+}
+
+/* =================================
+   HASHTAG DALAM CAPTION
+================================= */
+
+#hashtagFeed .post-text a.sae-hashtag,
+#hashtagFeed .post-text a.sae-hashtag:visited,
+#hashtagFeed .post-text a.sae-hashtag:hover {
+    font-size: 14px !important;
+    font-weight: 600 !important;
+    line-height: 1.6 !important;
+    color: #e8c547 !important;
+    text-decoration: none !important;
+    cursor: pointer;
+}
+
+/* =================================
+   MEDIA POSTINGAN
+================================= */
+
+#hashtagFeed .post-media {
+    display: block;
+    width: 100%;
+    max-height: 500px;
+    object-fit: contain;
+    border-radius: 9px;
+    margin-top: 10px;
+}
+
+/* =================================
+   LOADING DAN EMPTY
+================================= */
+
+.loading,
+.hashtag-empty {
+    text-align: center;
+    color: #999;
+    padding: 35px 10px;
+    font-size: 14px;
+}
+
+/* =================================
+   RESPONSIVE
+================================= */
+
+@media (max-width: 480px) {
+    .hashtag-container {
+        padding: 16px 12px;
+    }
+
+    #hashtagFeed .post-card {
+        border-radius: 12px;
+    }
+
+    #hashtagFeed .post-text {
+        font-size: 14px !important;
+    }
+
+    #hashtagFeed .post-text a.sae-hashtag {
+        font-size: 14px !important;
+    }
+}
+
+
+/* HASHTAG EXTRA SMALL */
+#hashtagFeed .post-text a.sae-hashtag,
+#hashtagFeed .post-text a.sae-hashtag:visited,
+#hashtagFeed .post-text a.sae-hashtag:hover {
+    font-size: 10px !important;
+    font-weight: 400 !important;
+    line-height: 1 !important;
+    color: #e8c547 !important;
+    text-decoration: none !important;
+}
+
+/* JUDUL HASHTAG */
+#hashtagTitle {
+    font-size: 12px !important;
+    font-weight: 400 !important;
+}
