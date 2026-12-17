@@ -1,0 +1,515 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Bantuan - SHARE POST</title>
+
+  <link rel="stylesheet" href="statistik.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      background: #050505;
+      color: #fff;
+    }
+
+    /* HEADER KHUSUS BANTUAN */
+
+    .privacy-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .privacy-top button {
+      background: #151515;
+      border: 1px solid #333;
+      color: #ffc400;
+      border-radius: 50%;
+      width: 34px;
+      height: 34px;
+      padding: 0;
+      flex-shrink: 0;
+      cursor: pointer;
+    }
+
+    /* KONTEN BANTUAN */
+
+    .help-content {
+      padding-bottom: 100px;
+    }
+
+    .help-intro {
+      margin: 15px 0 22px;
+    }
+
+    .help-intro h2 {
+      font-size: 21px;
+      margin-bottom: 7px;
+    }
+
+    .help-intro p {
+      color: #999;
+      font-size: 13px;
+      line-height: 1.6;
+    }
+
+    .help-section {
+      margin-top: 24px;
+    }
+
+    .help-heading {
+      color: #ffc400;
+      font-size: 12px;
+      letter-spacing: 1px;
+      font-weight: bold;
+      margin-bottom: 12px;
+    }
+
+    .help-card {
+      background: #101010;
+      border: 1px solid #292929;
+      border-radius: 13px;
+      overflow: hidden;
+    }
+
+    .help-row {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 16px 13px;
+      border-bottom: 1px solid #242424;
+    }
+
+    .help-row:last-child {
+      border-bottom: none;
+    }
+
+    .help-icon {
+      width: 38px;
+      height: 38px;
+      min-width: 38px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: #1b1b1b;
+      border-radius: 10px;
+      color: #ffc400;
+      font-size: 16px;
+    }
+
+    .help-info {
+      flex: 1;
+      min-width: 0;
+    }
+
+    .help-info strong {
+      display: block;
+      font-size: 14px;
+      margin-bottom: 5px;
+    }
+
+    .help-info small {
+      display: block;
+      color: #929292;
+      font-size: 11px;
+      line-height: 1.5;
+    }
+
+    .help-status {
+      font-size: 12px;
+      text-align: center;
+      padding: 12px;
+      margin: 12px 0;
+      color: #999;
+      background: #101010;
+      border: 1px solid #292929;
+      border-radius: 9px;
+    }
+
+    /* FAQ */
+
+    .faq-item {
+      border-bottom: 1px solid #242424;
+    }
+
+    .faq-item:last-child {
+      border-bottom: none;
+    }
+
+    .faq-question {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 15px 13px;
+      background: transparent;
+      border: none;
+      color: #eee;
+      text-align: left;
+      font-size: 13px;
+      font-weight: bold;
+      cursor: pointer;
+    }
+
+    .faq-question i {
+      color: #ffc400;
+      font-size: 12px;
+      transition: transform .2s;
+    }
+
+    .faq-answer {
+      display: none;
+      padding: 0 13px 15px;
+      color: #999;
+      font-size: 12px;
+      line-height: 1.7;
+    }
+
+    .faq-item.open .faq-answer {
+      display: block;
+    }
+
+    .faq-item.open .faq-question i {
+      transform: rotate(180deg);
+    }
+
+    /* TOMBOL KONTAK */
+
+    .contact-button {
+      width: 100%;
+      padding: 13px;
+      margin-top: 12px;
+      background: #1b1b1b;
+      border: 1px solid #393939;
+      border-radius: 8px;
+      color: #ffc400;
+      font-size: 12px;
+      font-weight: bold;
+      cursor: pointer;
+    }
+
+    .contact-button:active {
+      transform: scale(.98);
+    }
+
+    @media (max-width: 360px) {
+      .help-row {
+        gap: 8px;
+        padding: 13px 9px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+<div class="app">
+
+  <!-- HEADER -->
+
+  <header class="header">
+
+    <div class="logo">
+      SHARE <span class="plane">➤</span>
+      <span class="gold">POST</span>
+      <div class="logo-line"></div>
+    </div>
+
+    <div class="header-icons privacy-top">
+      <span class="header-label">Bantuan</span>
+
+      <button onclick="location.reload()" title="Refresh">
+        <i class="fas fa-sync-alt"></i>
+      </button>
+    </div>
+
+  </header>
+
+  <!-- KONTEN BANTUAN -->
+
+  <main class="feed help-content">
+
+    <div class="help-intro">
+      <h2>Pusat Bantuan</h2>
+      <p>
+        Selamat datang di pusat bantuan SHARE POST.
+        Temukan panduan dan jawaban untuk membantu
+        Anda menggunakan aplikasi.
+      </p>
+    </div>
+
+    <!-- PANDUAN PENGGUNA -->
+
+    <section class="help-section">
+
+      <div class="help-heading">PANDUAN PENGGUNA</div>
+
+      <div class="help-card">
+
+        <!-- MEMBUAT AKUN -->
+
+        <div class="help-row">
+          <div class="help-icon">
+            <i class="fas fa-user-plus"></i>
+          </div>
+
+          <div class="help-info">
+            <strong>Membuat Akun</strong>
+            <small>
+              Ikuti langkah berikut untuk membuat akun SHARE POST:
+              <br><br>
+              1. Buka halaman SHARE POST.<br>
+              2. Pilih menu Daftar atau Buat Akun.<br>
+              3. Masukkan nama lengkap, alamat email, dan kata sandi.<br>
+              4. Pastikan data yang dimasukkan sudah benar.<br>
+              5. Tekan tombol Daftar.<br>
+              6. Setelah berhasil, masuk menggunakan email dan kata sandi.
+            </small>
+          </div>
+        </div>
+
+        <!-- MENGUNGGAH FOTO -->
+
+        <div class="help-row">
+          <div class="help-icon">
+            <i class="fas fa-image"></i>
+          </div>
+
+          <div class="help-info">
+            <strong>Mengunggah Foto</strong>
+            <small>
+              Ikuti langkah berikut untuk membagikan foto di SHARE POST:
+              <br><br>
+              1. Buka menu Foto.<br>
+              2. Pilih tombol atau fitur Unggah Foto.<br>
+              3. Pilih foto dari galeri perangkat Anda.<br>
+              4. Tambahkan keterangan atau deskripsi jika tersedia.<br>
+              5. Periksa kembali foto yang dipilih.<br>
+              6. Tekan tombol Unggah atau Publikasikan.<br>
+              7. Tunggu hingga proses unggah selesai.
+            </small>
+          </div>
+        </div>
+
+        <!-- MENGUNGGAH VIDEO -->
+
+        <div class="help-row">
+          <div class="help-icon">
+            <i class="fas fa-video"></i>
+          </div>
+
+          <div class="help-info">
+            <strong>Mengunggah Video</strong>
+            <small>
+              Ikuti langkah berikut untuk membagikan video di SHARE POST:
+              <br><br>
+              1. Buka menu Video.<br>
+              2. Pilih tombol atau fitur Unggah Video.<br>
+              3. Pilih video dari galeri perangkat Anda.<br>
+              4. Tambahkan judul atau deskripsi jika tersedia.<br>
+              5. Pastikan video sesuai dengan ketentuan aplikasi.<br>
+              6. Tekan tombol Unggah atau Publikasikan.<br>
+              7. Tunggu hingga proses unggah selesai.
+            </small>
+          </div>
+        </div>
+
+        <!-- MENGELOLA PROFIL -->
+
+        <div class="help-row">
+          <div class="help-icon">
+            <i class="fas fa-user-edit"></i>
+          </div>
+
+          <div class="help-info">
+            <strong>Mengelola Profil</strong>
+            <small>
+              Ikuti langkah berikut untuk mengelola profil SHARE POST:
+              <br><br>
+              1. Buka menu Profil.<br>
+              2. Lihat informasi profil akun Anda.<br>
+              3. Pilih fitur Edit Profil jika tersedia.<br>
+              4. Perbarui nama, foto profil, atau informasi lainnya.<br>
+              5. Periksa kembali perubahan yang dilakukan.<br>
+              6. Tekan tombol Simpan untuk menyimpan perubahan.<br>
+              7. Pastikan informasi profil sudah diperbarui.
+            </small>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- FAQ -->
+
+    <section class="help-section">
+
+      <div class="help-heading">PERTANYAAN UMUM</div>
+
+      <div class="help-card">
+
+        <div class="faq-item">
+          <button class="faq-question" onclick="toggleFAQ(this)">
+            Bagaimana cara mengunggah foto?
+            <i class="fas fa-chevron-down"></i>
+          </button>
+
+          <div class="faq-answer">
+            Buka menu Foto, kemudian pilih fitur unggah
+            untuk memilih foto dari perangkat Anda.
+            Ikuti instruksi yang tersedia sampai proses
+            selesai.
+          </div>
+        </div>
+
+        <div class="faq-item">
+          <button class="faq-question" onclick="toggleFAQ(this)">
+            Bagaimana cara mengubah profil?
+            <i class="fas fa-chevron-down"></i>
+          </button>
+
+          <div class="faq-answer">
+            Buka halaman Profil untuk melihat dan
+            mengubah informasi akun yang tersedia.
+          </div>
+        </div>
+
+        <div class="faq-item">
+          <button class="faq-question" onclick="toggleFAQ(this)">
+            Apakah foto dan video saya aman?
+            <i class="fas fa-chevron-down"></i>
+          </button>
+
+          <div class="faq-answer">
+            Anda dapat membaca halaman Privasi untuk
+            mengetahui informasi mengenai pengelolaan
+            data dan konten di SHARE POST.
+          </div>
+        </div>
+
+        <div class="faq-item">
+          <button class="faq-question" onclick="toggleFAQ(this)">
+            Bagaimana jika aplikasi mengalami masalah?
+            <i class="fas fa-chevron-down"></i>
+          </button>
+
+          <div class="faq-answer">
+            Coba muat ulang halaman dan periksa koneksi
+            internet Anda. Jika masalah masih terjadi,
+            hubungi pengelola aplikasi.
+          </div>
+        </div>
+
+        <div class="faq-item">
+          <button class="faq-question" onclick="toggleFAQ(this)">
+            Bagaimana cara menjaga keamanan akun?
+            <i class="fas fa-chevron-down"></i>
+          </button>
+
+          <div class="faq-answer">
+            Jangan membagikan informasi login kepada
+            orang lain. Gunakan kata sandi yang kuat
+            dan jaga kerahasiaan akun Anda.
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- KONTAK -->
+
+    <section class="help-section">
+
+      <div class="help-heading">BUTUH BANTUAN LAIN?</div>
+
+      <div class="help-card">
+
+        <div class="help-row">
+
+          <div class="help-icon">
+            <i class="fas fa-headset"></i>
+          </div>
+
+          <div class="help-info">
+            <strong>Hubungi Pengelola</strong>
+            <small>
+              Jika pertanyaan Anda belum terjawab,
+              silakan hubungi pengelola SHARE POST.
+            </small>
+          </div>
+
+        </div>
+
+      </div>
+
+      <button class="contact-button" onclick="contactAdmin()">
+        <i class="fas fa-envelope"></i>
+        Hubungi Kami
+      </button>
+
+    </section>
+
+    <div class="help-status">
+      SHARE POST · Pusat Bantuan
+    </div>
+
+  </main>
+
+  <!-- MENU BAWAH -->
+
+  <nav class="bottom-nav">
+
+    <a href="index.html" class="nav-item">
+      <span>⌂</span>
+      <small>Beranda</small>
+    </a>
+
+    <a href="foto.html" class="nav-item">
+      <span>▧</span>
+      <small>Foto</small>
+    </a>
+
+    <a href="video.html" class="nav-item">
+      <span>▶</span>
+      <small>Video</small>
+    </a>
+
+    <a href="statistik.html" class="nav-item">
+      <span>▥</span>
+      <small>Statistik</small>
+    </a>
+
+    <a href="profil.html" class="nav-item">
+      <span>♙</span>
+      <small>Profil</small>
+    </a>
+
+  </nav>
+
+</div>
+
+<script>
+  function toggleFAQ(button) {
+    const item = button.closest(".faq-item");
+    item.classList.toggle("open");
+  }
+
+  function contactAdmin() {
+    const email = "admin@example.com";
+
+    window.location.href =
+      "mailto:" + email +
+      "?subject=" + encodeURIComponent("Bantuan SHARE POST");
+  }
+</script>
+
+</body>
+</html>
