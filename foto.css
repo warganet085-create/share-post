@@ -56,7 +56,6 @@ button,input,textarea,select{font:inherit}button{cursor:pointer;-webkit-tap-high
   stroke: #ffc400 !important;
 }
 
-
 /* UKURAN IKON LIKE, KOMENTAR, SHARE */
 .post-card .actions svg.action-icon,
 .post-card .actions button svg,
@@ -89,7 +88,7 @@ button,input,textarea,select{font:inherit}button{cursor:pointer;-webkit-tap-high
 /* PENGATURAN FOTO POSTINGAN */
 .post-card img.post-media {
     display: block !important;
-    width: 100% !important;
+    width: 300% !important;
     height: 400px !important;
     max-height: none !important;
     margin: 10px 0;
@@ -113,7 +112,6 @@ button,input,textarea,select{font:inherit}button{cursor:pointer;-webkit-tap-high
     object-fit: cover !important;
 }
 
-
 /* SAE HASHTAG */
 .sae-hashtag {
     color: #e8c547;
@@ -126,7 +124,6 @@ button,input,textarea,select{font:inherit}button{cursor:pointer;-webkit-tap-high
     color: #ffe58a;
     text-decoration: underline;
 }
-
 
 /* =================================
    SAE - UKURAN HASHTAG FOTO
@@ -142,3 +139,30 @@ button,input,textarea,select{font:inherit}button{cursor:pointer;-webkit-tap-high
     text-decoration: none !important;
 }
 
+/* FOTO MEMENUHI LEBAR KARTU */
+#imageFeed .post-card img.post-media {
+    display: block !important;
+    width: calc(100% + 24px) !important;
+    max-width: none !important;
+    height: 400px !important;
+    margin: 10px -12px !important;
+    object-fit: cover !important;
+    box-sizing: border-box !important;
+}
+
+/* FIX FINAL: FOTO MENYENTUH KEDUA TEPI DALAM KARTU */
+#imageFeed > .post-card > img.post-media {
+  display: block !important;
+  width: calc(100% + 24px) !important;
+  max-width: none !important;
+  min-width: 0 !important;
+  height: 400px !important;
+  margin-top: 10px !important;
+  margin-right: -12px !important;
+  margin-bottom: 10px !important;
+  margin-left: -12px !important;
+  padding: 0 !important;
+  border-radius: 12px !important;
+  box-sizing: border-box !important;
+  object-fit: cover !important;
+}
