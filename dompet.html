@@ -1,0 +1,1430 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#050505">
+<title>DANA ANDA - SHARE POST</title>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
+<style>
+:root {
+  --gold:#ffc400;
+  --black:#050505;
+  --surface:#0c0c0c;
+  --surface-2:#111;
+  --line:#202020;
+  --muted:#858585;
+  --white:#f5f5f5;
+}
+
+* {
+  box-sizing:border-box;
+  margin:0;
+  padding:0;
+}
+
+body {
+  background:var(--black);
+  color:var(--white);
+  font-family:Inter,Arial,sans-serif;
+  min-height:100vh;
+  -webkit-font-smoothing:antialiased;
+}
+
+.app {
+  width:100%;
+  max-width:560px;
+  min-height:100vh;
+  margin:auto;
+  padding:22px 18px 40px;
+}
+
+.header {
+  display:flex;
+  align-items:center;
+  gap:15px;
+  padding:5px 0 24px;
+  margin-bottom:24px;
+  border-bottom:1px solid var(--line);
+}
+
+.back-button {
+  background:none;
+  border:none;
+  color:var(--gold);
+  font-size:30px;
+  cursor:pointer;
+}
+
+.header h1 {
+  font-size:17px;
+  font-weight:750;
+  letter-spacing:1.5px;
+}
+
+.header h1 span {
+  color:var(--gold);
+}
+
+.page-status {
+  color:var(--muted);
+  font-size:13px;
+  line-height:1.6;
+  padding:12px 0;
+  overflow-wrap:anywhere;
+}
+
+.wallet-card {
+  background:var(--surface);
+  border:1px solid var(--line);
+  border-radius:16px;
+  padding:19px;
+  margin-bottom:14px;
+}
+
+.wallet-heading {
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  margin-bottom:30px;
+}
+
+.wallet-heading h2 {
+  font-size:13px;
+  font-weight:700;
+  letter-spacing:1px;
+}
+
+.currency {
+  color:var(--gold);
+  font-size:11px;
+  font-weight:700;
+  background:#211b08;
+  padding:7px 11px;
+  border-radius:30px;
+}
+
+.balance-label {
+  color:var(--muted);
+  font-size:10px;
+  letter-spacing:1.5px;
+  margin-bottom:10px;
+}
+
+.balance-value {
+  color:var(--gold);
+  font-size:clamp(30px,8vw,39px);
+  font-weight:750;
+  letter-spacing:-1.5px;
+  overflow-wrap:anywhere;
+}
+
+.idr-value {
+  color:#aaa;
+  font-size:12px;
+  margin-top:9px;
+}
+
+/* SALDO TERKUNCI */
+.locked-row {
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:10px;
+  border-top:1px solid var(--line);
+  margin-top:23px;
+  padding-top:16px;
+  font-size:12px;
+}
+
+.locked-row span {
+  color:var(--muted);
+}
+
+.locked-row strong {
+  color:var(--gold);
+  font-size:13px;
+  font-weight:600;
+}
+
+/* INFORMASI SALDO DAN BONUS FOLLOW */
+.locked-info {
+  display:block;
+  width:100%;
+  margin-top:15px;
+  padding:12px;
+  background:#100e08;
+  border:1px solid rgba(255,196,0,.22);
+  border-radius:10px;
+  color:#aaa;
+  font-size:11px;
+  line-height:1.7;
+}
+
+.locked-info strong {
+  display:block;
+  margin-bottom:5px;
+  color:var(--gold);
+  font-size:11px;
+  font-weight:700;
+}
+
+.locked-info p {
+  margin:0 0 10px;
+  color:#aaa;
+  font-size:11px;
+  line-height:1.7;
+}
+
+.locked-info p:last-child {
+  margin-bottom:0;
+}
+
+.rate-info {
+  display:grid;
+  gap:6px;
+  margin-top:17px;
+  color:var(--muted);
+  font-size:10px;
+  overflow-wrap:anywhere;
+}
+
+.rate-info a {
+  color:#b99a36;
+  text-decoration:none;
+  width:fit-content;
+}
+
+.section-title {
+  font-size:13px;
+  font-weight:750;
+  letter-spacing:1px;
+  margin-bottom:15px;
+}
+
+.sub-title {
+  color:var(--gold);
+  font-size:12px;
+  font-weight:700;
+  margin:18px 0 12px;
+}
+
+.help-text {
+  color:var(--muted);
+  font-size:11px;
+  line-height:1.7;
+  margin-top:7px;
+}
+
+.wallet-button {
+  width:100%;
+  border:none;
+  border-radius:9px;
+  padding:14px;
+  margin-top:15px;
+  background:var(--gold);
+  color:#090909;
+  font-size:11px;
+  font-weight:800;
+  letter-spacing:.7px;
+  cursor:pointer;
+  transition:opacity .2s;
+}
+
+.wallet-button:active {
+  opacity:.75;
+}
+
+.wallet-button:disabled {
+  opacity:.4;
+  cursor:not-allowed;
+}
+
+.secondary-button {
+  width:100%;
+  margin-top:10px;
+  padding:12px;
+  border:1px solid #5b490b;
+  border-radius:9px;
+  color:var(--gold);
+  background:#151209;
+  font-size:11px;
+  font-weight:700;
+  cursor:pointer;
+}
+
+.cancel-button {
+  width:100%;
+  margin-top:9px;
+  padding:12px;
+  border:1px solid var(--line);
+  border-radius:9px;
+  color:#aaa;
+  background:#111;
+  font-size:11px;
+  cursor:pointer;
+}
+
+.withdrawal-form,
+.registration-panel {
+  border-top:1px solid var(--line);
+  margin-top:18px;
+  padding-top:17px;
+}
+
+.withdrawal-form[hidden],
+.registration-panel[hidden] {
+  display:none;
+}
+
+label {
+  display:block;
+  color:#bbb;
+  font-size:11px;
+  margin:15px 0 7px;
+}
+
+input,
+select {
+  width:100%;
+  padding:13px;
+  border:1px solid #292929;
+  border-radius:8px;
+  outline:none;
+  background:#080808;
+  color:white;
+  font-size:13px;
+}
+
+input:focus,
+select:focus {
+  border-color:#a98715;
+}
+
+input[type="file"] {
+  font-size:11px;
+  padding:10px;
+}
+
+input[type="file"]::file-selector-button {
+  background:var(--gold);
+  color:#080808;
+  border:0;
+  border-radius:5px;
+  padding:8px;
+  margin-right:8px;
+  font-weight:bold;
+}
+
+.status-message {
+  color:#ccc;
+  font-size:11px;
+  line-height:1.7;
+  margin-top:12px;
+  overflow-wrap:anywhere;
+}
+
+.estimate {
+  color:var(--gold);
+  font-size:12px;
+  margin-top:14px;
+}
+
+.method-preview {
+  margin-top:13px;
+  padding:14px;
+  border:1px solid var(--line);
+  border-radius:10px;
+  background:#080808;
+}
+
+.method-preview img {
+  display:block;
+  width:100%;
+  max-width:240px;
+  max-height:260px;
+  object-fit:contain;
+  margin:12px auto 0;
+  border-radius:7px;
+  background:white;
+}
+
+.saved-method {
+  padding:13px 0;
+  border-bottom:1px solid var(--line);
+  overflow-wrap:anywhere;
+}
+
+.saved-method strong {
+  color:var(--gold);
+  font-size:12px;
+}
+
+.saved-method p {
+  color:#aaa;
+  font-size:11px;
+  line-height:1.7;
+  margin-top:5px;
+}
+
+.history-list {
+  display:grid;
+  gap:0;
+}
+
+.withdrawal-item {
+  background:transparent;
+  border:none;
+  border-bottom:1px solid var(--line);
+  border-radius:0;
+  padding:14px 0;
+}
+
+.withdrawal-item-top {
+  display:flex;
+  justify-content:space-between;
+  gap:10px;
+  margin-bottom:7px;
+  font-size:12px;
+}
+
+.withdrawal-item-top strong {
+  color:var(--gold);
+}
+
+.withdrawal-item-top span,
+.withdrawal-item small {
+  color:var(--muted);
+  font-size:10px;
+}
+
+.withdrawal-status {
+  display:inline-block;
+  color:var(--gold);
+  font-size:10px;
+  margin:5px 0;
+}
+
+.empty-history {
+  color:var(--muted);
+  font-size:11px;
+  padding:12px 0;
+}
+
+@media(max-width:380px) {
+  .app {
+    padding:16px 13px 30px;
+  }
+
+  .wallet-card {
+    padding:15px;
+  }
+
+  .balance-value {
+    font-size:29px;
+  }
+}
+</style>
+</head>
+
+<body>
+<div class="app">
+
+<header class="header">
+  <button
+    class="back-button"
+    type="button"
+    onclick="window.location.href='profil.html'"
+    aria-label="Kembali">‹</button>
+
+  <h1>DANA <span>ANDA</span></h1>
+</header>
+
+<p id="pageStatus" class="page-status">
+  Memeriksa akun...
+</p>
+
+<main id="walletContent" hidden>
+
+<!-- KARTU SALDO -->
+<section class="wallet-card">
+
+  <div class="wallet-heading">
+    <h2>DANA ANDA</h2>
+    <span class="currency">USD</span>
+  </div>
+
+  <p class="balance-label">SALDO TERSEDIA</p>
+
+  <div class="balance-value" id="walletBalance">
+    $0.00
+  </div>
+
+  <p class="idr-value" id="walletIdr">
+    Memuat konversi rupiah...
+  </p>
+
+  <div class="locked-row">
+    <span>Saldo terkunci</span>
+    <strong id="walletLocked">$0.0000</strong>
+  </div>
+
+  <!-- INFORMASI SALDO TERKUNCI -->
+  <div class="locked-info">
+
+    <strong>ⓘ INFORMASI SALDO TERKUNCI</strong>
+
+    <p>
+      Saldo terkunci merupakan reward atau dana yang masih dalam
+      masa penguncian sehingga belum tersedia untuk dicairkan.
+    </p>
+
+    <strong>ATURAN BONUS FOLLOW</strong>
+
+    <p>
+      1. Setiap berhasil mengikuti akun promosi, kamu berhak
+      mendapatkan bonus sesuai ketentuan paket promosi akun tersebut,
+      yaitu Bronze, Silver, Gold, atau Platinum.
+    </p>
+
+    <p>
+      2. Bonus akan masuk ke saldo terkunci selama 30 hari sejak
+      tanggal follow berhasil dilakukan.
+    </p>
+
+    <p>
+      3. Setelah masa penguncian 30 hari berakhir, bonus otomatis
+      dipindahkan ke saldo tersedia dan dapat dicairkan sesuai
+      ketentuan SAE.
+    </p>
+
+    <p>
+      4. Jika kamu melakukan unfollow sebelum masa penguncian
+      30 hari berakhir, bonus akan otomatis dibatalkan dan
+      ditarik kembali dari saldo terkunci.
+    </p>
+
+    <p>
+      5. Bonus hanya diberikan satu kali untuk setiap pasangan akun.
+      Jika kamu melakukan unfollow lalu mengikuti akun yang sama
+      kembali, bonus tidak akan diberikan lagi.
+    </p>
+
+  </div>
+
+  <div class="rate-info">
+    <span id="walletRate">Mengambil kurs USD/IDR...</span>
+    <small id="walletRateTime"></small>
+    <a
+      href="https://www.exchangerate-api.com"
+      target="_blank"
+      rel="noopener">Rates By Exchange Rate API</a>
+  </div>
+
+</section>
+
+<!-- METODE PEMBAYARAN -->
+<section class="wallet-card">
+
+  <h3 class="section-title">METODE PEMBAYARAN</h3>
+
+  <p class="help-text">
+    Daftarkan metode pembayaran sebelum mengajukan penarikan.
+    Kamu dapat menyimpan satu QRIS dan satu E-Wallet.
+  </p>
+
+  <div id="savedMethods">
+    <p class="empty-history">Memuat metode pembayaran...</p>
+  </div>
+
+  <button
+    type="button"
+    class="wallet-button"
+    id="openRegistrationButton"
+    onclick="toggleRegistrationPanel()">
+    DAFTARKAN METODE PEMBAYARAN
+  </button>
+
+  <div id="registrationPanel" class="registration-panel" hidden>
+
+    <label for="registrationType">
+      Jenis metode pembayaran
+    </label>
+
+    <select
+      id="registrationType"
+      onchange="changeRegistrationType()">
+      <option value="qris">QRIS</option>
+      <option value="ewallet">E-Wallet</option>
+    </select>
+
+    <!-- PENDAFTARAN QRIS -->
+    <div id="qrisRegistration">
+
+      <h4 class="sub-title">PENDAFTARAN QRIS</h4>
+
+      <label for="qrisAccountName">
+        Nama pemilik QRIS
+      </label>
+
+      <input
+        type="text"
+        id="qrisAccountName"
+        maxlength="100"
+        placeholder="Masukkan nama pemilik QRIS">
+
+      <label for="qrisImageInput">
+        Upload gambar QRIS
+      </label>
+
+      <input
+        type="file"
+        id="qrisImageInput"
+        accept="image/jpeg,image/png,image/webp">
+
+      <p class="help-text">
+        Format JPG, PNG, atau WEBP. Ukuran maksimal 5 MB.
+      </p>
+
+      <div id="qrisNewPreview" class="method-preview" hidden>
+        <p class="help-text">Pratinjau gambar QRIS:</p>
+        <img id="qrisPreviewImage" alt="Pratinjau QRIS">
+      </div>
+
+      <button
+        type="button"
+        class="wallet-button"
+        id="saveQrisButton"
+        onclick="saveQrisMethod()">
+        SIMPAN QRIS
+      </button>
+
+    </div>
+
+    <!-- PENDAFTARAN E-WALLET -->
+    <div id="ewalletRegistration" hidden>
+
+      <h4 class="sub-title">PENDAFTARAN E-WALLET</h4>
+
+      <label for="ewalletProvider">Pilih E-Wallet</label>
+
+      <select id="ewalletProvider">
+        <option value="DANA">DANA</option>
+        <option value="OVO">OVO</option>
+        <option value="GoPay">GoPay</option>
+        <option value="ShopeePay">ShopeePay</option>
+      </select>
+
+      <label for="ewalletAccountName">
+        Nama pemilik akun
+      </label>
+
+      <input
+        type="text"
+        id="ewalletAccountName"
+        maxlength="100"
+        placeholder="Nama sesuai akun E-Wallet">
+
+      <label for="ewalletAccountNumber">
+        Nomor akun E-Wallet
+      </label>
+
+      <input
+        type="text"
+        id="ewalletAccountNumber"
+        maxlength="100"
+        inputmode="numeric"
+        placeholder="Masukkan nomor akun">
+
+      <button
+        type="button"
+        class="wallet-button"
+        id="saveEwalletButton"
+        onclick="saveEwalletMethod()">
+        SIMPAN E-WALLET
+      </button>
+
+    </div>
+
+    <p
+      id="registrationStatus"
+      class="status-message"
+      role="status"></p>
+
+    <button
+      type="button"
+      class="cancel-button"
+      onclick="toggleRegistrationPanel()">
+      TUTUP
+    </button>
+
+  </div>
+</section>
+
+<!-- PENARIKAN DANA -->
+<section class="wallet-card">
+
+  <h3 class="section-title">PENARIKAN DANA</h3>
+
+  <button
+    type="button"
+    class="wallet-button"
+    id="openWithdrawalButton"
+    onclick="toggleWithdrawalForm()">
+    AJUKAN PENARIKAN
+  </button>
+
+  <div id="withdrawalForm" class="withdrawal-form" hidden>
+
+    <label for="withdrawalAmount">
+      Jumlah penarikan (USD)
+    </label>
+
+    <input
+      type="number"
+      id="withdrawalAmount"
+      min="10"
+      step="0.01"
+      placeholder="Minimal $10.00">
+
+    <label for="withdrawalMethod">
+      Pilih metode pembayaran tersimpan
+    </label>
+
+    <select id="withdrawalMethod">
+      <option value="">Memuat metode pembayaran...</option>
+    </select>
+
+    <div id="selectedMethodInfo" class="help-text">
+      Pilih metode pembayaran yang sudah didaftarkan.
+    </div>
+
+    <p id="withdrawalEstimate" class="estimate">
+      Perkiraan rupiah: —
+    </p>
+
+    <p
+      id="withdrawalStatus"
+      class="status-message"
+      role="status"></p>
+
+    <button
+      type="button"
+      class="wallet-button"
+      id="submitWithdrawalButton"
+      onclick="submitWithdrawal()">
+      KONFIRMASI PENARIKAN
+    </button>
+
+    <button
+      type="button"
+      class="cancel-button"
+      onclick="toggleWithdrawalForm()">
+      BATAL
+    </button>
+
+  </div>
+</section>
+
+<!-- RIWAYAT PENARIKAN -->
+<section class="wallet-card">
+
+  <h3 class="section-title">RIWAYAT PENARIKAN</h3>
+
+  <div id="withdrawalHistory" class="history-list">
+    <p class="empty-history">Memuat riwayat...</p>
+  </div>
+
+</section>
+
+</main>
+</div>
+
+<script>
+const SUPABASE_URL="https://pjkekzxdmybjasevwwpn.supabase.co";
+const SUPABASE_ANON_KEY="sb_publishable_VWeC_bKfkvnETZ78kH2lYA_ueajOmzg";
+const QRIS_BUCKET="qris-payout";
+
+const db=window.supabase.createClient(
+  SUPABASE_URL,
+  SUPABASE_ANON_KEY,
+  {
+    auth:{
+      persistSession:true,
+      autoRefreshToken:true,
+      detectSessionInUrl:true,
+      storage:window.localStorage,
+      storageKey:"sb-pjkekzxdmybjasevwwpn-auth-token"
+    }
+  }
+);
+
+let currentUserId=null;
+let walletExchangeRate=null;
+let walletBalanceUSD=0;
+let payoutMethods=[];
+
+const walletMoney=amount=>"$"+Number(amount||0).toFixed(2);
+const walletLockedMoney=amount=>"$"+Number(amount||0).toFixed(4);
+const walletRupiah=amount=>"Rp"+Math.round(amount).toLocaleString("id-ID");
+
+function showPageError(message){
+  document.getElementById("pageStatus").textContent=message;
+  document.getElementById("walletContent").hidden=true;
+}
+
+function setStatus(id,message){
+  document.getElementById(id).textContent=message;
+}
+
+function formatDate(value){
+  return value?new Date(value).toLocaleString("id-ID"):"-";
+}
+
+/* KURS DAN SALDO */
+async function loadWalletRate(){
+  const rateLabel=document.getElementById("walletRate");
+  const rateTime=document.getElementById("walletRateTime");
+
+  try{
+    const response=await fetch("https://open.er-api.com/v6/latest/USD");
+
+    if(!response.ok)throw new Error("Kurs tidak tersedia.");
+
+    const data=await response.json();
+
+    if(
+      data.result!=="success"||
+      !data.rates||
+      !Number.isFinite(Number(data.rates.IDR))
+    ){
+      throw new Error("Data kurs tidak valid.");
+    }
+
+    walletExchangeRate=Number(data.rates.IDR);
+
+    rateLabel.textContent="1 USD = "+walletRupiah(walletExchangeRate);
+    rateTime.textContent="Pembaruan kurs: "+(data.time_last_update_utc||"");
+
+    updateWalletConversion();
+
+  }catch(error){
+    console.error("Gagal mengambil kurs:",error);
+
+    rateLabel.textContent="Kurs USD/IDR belum tersedia.";
+    rateTime.textContent="Silakan coba lagi nanti.";
+
+    document.getElementById("walletIdr").textContent=
+      "Konversi rupiah sementara tidak tersedia.";
+  }
+}
+
+function updateWalletConversion(){
+  if(Number.isFinite(walletExchangeRate)){
+    document.getElementById("walletIdr").textContent=
+      "≈ "+walletRupiah(walletBalanceUSD*walletExchangeRate);
+  }
+
+  const amount=Number(
+    document.getElementById("withdrawalAmount").value
+  );
+
+  document.getElementById("withdrawalEstimate").textContent=
+    amount>0&&Number.isFinite(walletExchangeRate)
+    ?"Perkiraan rupiah: "+walletRupiah(amount*walletExchangeRate)
+    :"Perkiraan rupiah: —";
+}
+
+document
+  .getElementById("withdrawalAmount")
+  .addEventListener("input",updateWalletConversion);
+
+async function loadWallet(){
+  const {data,error}=await db
+    .from("sp_wallets")
+    .select("available_usd,pending_usd")
+    .eq("user_id",currentUserId)
+    .maybeSingle();
+
+  if(error)throw error;
+
+  walletBalanceUSD=Number(data?.available_usd||0);
+
+  document.getElementById("walletBalance").textContent=
+    walletMoney(walletBalanceUSD);
+
+  document.getElementById("walletLocked").textContent=
+    walletLockedMoney(data?.pending_usd||0);
+
+  await loadWalletRate();
+}
+
+/* PENDAFTARAN METODE PENARIKAN */
+function toggleRegistrationPanel(){
+  const panel=document.getElementById("registrationPanel");
+
+  panel.hidden=!panel.hidden;
+
+  if(!panel.hidden){
+    setStatus("registrationStatus","");
+    changeRegistrationType();
+  }
+}
+
+function changeRegistrationType(){
+  const type=document.getElementById("registrationType").value;
+
+  document.getElementById("qrisRegistration").hidden=
+    type!=="qris";
+
+  document.getElementById("ewalletRegistration").hidden=
+    type!=="ewallet";
+
+  setStatus("registrationStatus","");
+}
+
+document
+  .getElementById("qrisImageInput")
+  .addEventListener("change",function(){
+
+  const file=this.files?.[0];
+  const previewBox=document.getElementById("qrisNewPreview");
+  const previewImage=document.getElementById("qrisPreviewImage");
+
+  if(!file){
+    previewBox.hidden=true;
+    previewImage.removeAttribute("src");
+    return;
+  }
+
+  if(!["image/jpeg","image/png","image/webp"].includes(file.type)){
+    setStatus("registrationStatus","Format gambar harus JPG, PNG, atau WEBP.");
+    this.value="";
+    previewBox.hidden=true;
+    return;
+  }
+
+  if(file.size>5*1024*1024){
+    setStatus("registrationStatus","Ukuran gambar maksimal 5 MB.");
+    this.value="";
+    previewBox.hidden=true;
+    return;
+  }
+
+  previewImage.src=URL.createObjectURL(file);
+  previewBox.hidden=false;
+
+  setStatus("registrationStatus","");
+});
+
+async function saveQrisMethod(){
+  const name=document.getElementById("qrisAccountName").value.trim();
+  const fileInput=document.getElementById("qrisImageInput");
+  const file=fileInput.files?.[0];
+
+  const button=document.getElementById("saveQrisButton");
+  const status=document.getElementById("registrationStatus");
+
+  if(!name){
+    status.textContent="Masukkan nama pemilik QRIS.";
+    return;
+  }
+
+  if(!file){
+    status.textContent="Pilih gambar QRIS dari galeri.";
+    return;
+  }
+
+  if(!["image/jpeg","image/png","image/webp"].includes(file.type)){
+    status.textContent="Format gambar tidak didukung.";
+    return;
+  }
+
+  if(file.size>5*1024*1024){
+    status.textContent="Ukuran gambar maksimal 5 MB.";
+    return;
+  }
+
+  button.disabled=true;
+  button.textContent="MENYIMPAN...";
+
+  let newPath=null;
+
+  try{
+    const {data:oldMethod,error:oldError}=await db
+      .from("payout_methods")
+      .select("qris_image_path")
+      .eq("user_id",currentUserId)
+      .eq("method_type","qris")
+      .maybeSingle();
+
+    if(oldError)throw oldError;
+
+    const extension=
+      file.type==="image/png"?"png":
+      file.type==="image/webp"?"webp":"jpg";
+
+    newPath=currentUserId+"/qris-"+Date.now()+"."+extension;
+
+    const {error:uploadError}=await db
+      .storage
+      .from(QRIS_BUCKET)
+      .upload(newPath,file,{
+        contentType:file.type,
+        upsert:false
+      });
+
+    if(uploadError)throw uploadError;
+
+    const {error:saveError}=await db
+      .from("payout_methods")
+      .upsert({
+        user_id:currentUserId,
+        method_type:"qris",
+        provider:"QRIS",
+        account_name:name,
+        account_number:null,
+        qris_image_path:newPath,
+        updated_at:new Date().toISOString()
+      },{
+        onConflict:"user_id,method_type"
+      });
+
+    if(saveError)throw saveError;
+
+    if(
+      oldMethod?.qris_image_path&&
+      oldMethod.qris_image_path!==newPath
+    ){
+      const {error:removeError}=await db
+        .storage
+        .from(QRIS_BUCKET)
+        .remove([oldMethod.qris_image_path]);
+
+      if(removeError){
+        console.warn("File QRIS lama belum terhapus:",removeError);
+      }
+    }
+
+    status.textContent="QRIS berhasil didaftarkan.";
+
+    fileInput.value="";
+    document.getElementById("qrisAccountName").value="";
+    document.getElementById("qrisNewPreview").hidden=true;
+    document.getElementById("qrisPreviewImage").removeAttribute("src");
+
+    await loadPayoutMethods();
+
+  }catch(error){
+    console.error("Gagal menyimpan QRIS:",error);
+
+    if(newPath){
+      await db.storage.from(QRIS_BUCKET).remove([newPath]);
+    }
+
+    status.textContent="Gagal menyimpan QRIS: "+error.message;
+
+  }finally{
+    button.disabled=false;
+    button.textContent="SIMPAN QRIS";
+  }
+}
+
+async function saveEwalletMethod(){
+  const provider=document.getElementById("ewalletProvider").value;
+  const name=document.getElementById("ewalletAccountName").value.trim();
+  const account=document.getElementById("ewalletAccountNumber").value.trim();
+
+  const button=document.getElementById("saveEwalletButton");
+  const status=document.getElementById("registrationStatus");
+
+  if(!["DANA","OVO","GoPay","ShopeePay"].includes(provider)){
+    status.textContent="Pilih E-Wallet yang tersedia.";
+    return;
+  }
+
+  if(!name||!account){
+    status.textContent="Lengkapi nama dan nomor E-Wallet.";
+    return;
+  }
+
+  button.disabled=true;
+  button.textContent="MENYIMPAN...";
+
+  try{
+    const {error}=await db
+      .from("payout_methods")
+      .upsert({
+        user_id:currentUserId,
+        method_type:"ewallet",
+        provider,
+        account_name:name,
+        account_number:account,
+        qris_image_path:null,
+        updated_at:new Date().toISOString()
+      },{
+        onConflict:"user_id,method_type"
+      });
+
+    if(error)throw error;
+
+    status.textContent="E-Wallet berhasil didaftarkan.";
+
+    document.getElementById("ewalletAccountName").value="";
+    document.getElementById("ewalletAccountNumber").value="";
+
+    await loadPayoutMethods();
+
+  }catch(error){
+    console.error("Gagal menyimpan E-Wallet:",error);
+
+    status.textContent="Gagal menyimpan E-Wallet: "+error.message;
+
+  }finally{
+    button.disabled=false;
+    button.textContent="SIMPAN E-WALLET";
+  }
+}
+
+/* METODE PENARIKAN */
+async function loadPayoutMethods(){
+  const container=document.getElementById("savedMethods");
+  const select=document.getElementById("withdrawalMethod");
+
+  container.textContent="Memuat metode pembayaran...";
+  select.replaceChildren();
+
+  const firstOption=document.createElement("option");
+  firstOption.value="";
+  firstOption.textContent="Pilih metode pembayaran";
+
+  select.appendChild(firstOption);
+
+  const {data,error}=await db
+    .from("payout_methods")
+    .select("id,method_type,provider,account_name,account_number,qris_image_path")
+    .eq("user_id",currentUserId);
+
+  if(error){
+    container.textContent="Gagal memuat metode pembayaran: "+error.message;
+    return;
+  }
+
+  payoutMethods=data||[];
+  container.replaceChildren();
+
+  if(!payoutMethods.length){
+    const empty=document.createElement("p");
+    empty.className="empty-history";
+    empty.textContent="Belum ada metode pembayaran terdaftar.";
+    container.appendChild(empty);
+  }
+
+  for(const method of payoutMethods){
+    const item=document.createElement("div");
+    item.className="saved-method";
+
+    const title=document.createElement("strong");
+
+    title.textContent=
+      method.method_type==="qris"?"QRIS":method.provider||"E-Wallet";
+
+    const detail=document.createElement("p");
+    detail.textContent="Nama pemilik: "+(method.account_name||"-");
+
+    item.append(title,detail);
+
+    if(method.method_type==="ewallet"){
+      const account=document.createElement("p");
+      account.textContent="Nomor akun: "+(method.account_number||"-");
+      item.appendChild(account);
+    }
+
+    if(method.method_type==="qris"){
+      const qrisText=document.createElement("p");
+      qrisText.textContent="Gambar QRIS tersimpan secara privat.";
+      item.appendChild(qrisText);
+
+      if(method.qris_image_path){
+        const {data:signedData,error:signedError}=await db
+          .storage
+          .from(QRIS_BUCKET)
+          .createSignedUrl(method.qris_image_path,60);
+
+        if(!signedError&&signedData?.signedUrl){
+          const image=document.createElement("img");
+          image.src=signedData.signedUrl;
+          image.alt="QRIS tersimpan";
+
+          image.style.cssText=
+            "display:block;width:100%;max-width:220px;max-height:240px;object-fit:contain;background:#fff;border-radius:8px;margin-top:10px";
+
+          item.appendChild(image);
+
+        }else{
+          const warning=document.createElement("p");
+          warning.textContent="Pratinjau QRIS tidak dapat dimuat.";
+          item.appendChild(warning);
+        }
+      }
+    }
+
+    container.appendChild(item);
+
+    const option=document.createElement("option");
+    option.value=method.id;
+
+    option.textContent=
+      method.method_type==="qris"
+      ?"QRIS"
+      :method.provider+" - "+method.account_name;
+
+    select.appendChild(option);
+  }
+
+  updateSelectedMethodInfo();
+}
+
+function updateSelectedMethodInfo(){
+  const id=document.getElementById("withdrawalMethod").value;
+  const info=document.getElementById("selectedMethodInfo");
+
+  const method=payoutMethods.find(item=>item.id===id);
+
+  if(!method){
+    info.textContent="Pilih metode pembayaran yang sudah didaftarkan.";
+    return;
+  }
+
+  info.textContent=
+    method.method_type==="qris"
+    ?"Metode: QRIS | Nama pemilik: "+method.account_name
+    :"Metode: "+method.provider+
+      " | Nama: "+method.account_name+
+      " | Nomor: "+method.account_number;
+}
+
+document
+  .getElementById("withdrawalMethod")
+  .addEventListener("change",updateSelectedMethodInfo);
+
+function toggleWithdrawalForm(){
+  const form=document.getElementById("withdrawalForm");
+
+  form.hidden=!form.hidden;
+
+  if(!form.hidden){
+    setStatus("withdrawalStatus","");
+    updateSelectedMethodInfo();
+  }
+}
+
+async function submitWithdrawal(){
+  if(!currentUserId){
+    alert("Silakan login terlebih dahulu.");
+    return;
+  }
+
+  const amount=Number(
+    document.getElementById("withdrawalAmount").value
+  );
+
+  const methodId=document.getElementById("withdrawalMethod").value;
+
+  const method=payoutMethods.find(item=>item.id===methodId);
+
+  const status=document.getElementById("withdrawalStatus");
+  const button=document.getElementById("submitWithdrawalButton");
+
+  if(!Number.isFinite(amount)||amount<10){
+    status.textContent="Minimal penarikan adalah US$10.";
+    return;
+  }
+
+  if(Math.round(amount*100)!==amount*100){
+    status.textContent="Maksimal dua angka di belakang koma.";
+    return;
+  }
+
+  if(!method){
+    status.textContent="Silakan pilih metode pembayaran yang sudah didaftarkan.";
+    return;
+  }
+
+  if(amount>walletBalanceUSD){
+    status.textContent="Saldo tersedia tidak mencukupi.";
+    return;
+  }
+
+  let payoutMethod,accountName,accountNumber;
+
+  if(method.method_type==="qris"){
+    if(!method.qris_image_path){
+      status.textContent="Data gambar QRIS tidak ditemukan.";
+      return;
+    }
+
+    payoutMethod="QRIS";
+    accountName=method.account_name;
+    accountNumber=method.qris_image_path;
+
+  }else if(method.method_type==="ewallet"){
+    payoutMethod=method.provider;
+    accountName=method.account_name;
+    accountNumber=method.account_number;
+
+  }else{
+    status.textContent="Metode pembayaran tidak valid.";
+    return;
+  }
+
+  if(!confirm(
+    "Ajukan penarikan sebesar "+walletMoney(amount)+
+    " melalui "+payoutMethod+
+    "?\n\nSaldo akan dikunci setelah pengajuan berhasil."
+  )){
+    return;
+  }
+
+  button.disabled=true;
+  button.textContent="MEMPROSES...";
+  status.textContent="Mengirim permintaan penarikan...";
+
+  try{
+    const {error}=await db.rpc("request_withdrawal",{
+      p_amount_usd:amount,
+      p_payout_method:payoutMethod,
+      p_account_name:accountName,
+      p_account_number:accountNumber
+    });
+
+    if(error)throw error;
+
+    status.textContent="Pengajuan berhasil. Saldo telah dikunci.";
+
+    document.getElementById("withdrawalAmount").value="";
+    document.getElementById("withdrawalMethod").value="";
+
+    updateSelectedMethodInfo();
+
+    await loadWallet();
+    await loadWithdrawalHistory();
+
+  }catch(error){
+    console.error("Penarikan gagal:",error);
+    status.textContent="Gagal: "+error.message;
+
+  }finally{
+    button.disabled=false;
+    button.textContent="KONFIRMASI PENARIKAN";
+  }
+}
+
+/* RIWAYAT PENARIKAN */
+async function loadWithdrawalHistory(){
+  const list=document.getElementById("withdrawalHistory");
+
+  list.textContent="Memuat riwayat...";
+
+  try{
+    const {data,error}=await db
+      .from("sp_withdrawal_requests")
+      .select("id,amount_usd,payout_method,status,requested_at")
+      .eq("user_id",currentUserId)
+      .order("requested_at",{ascending:false})
+      .limit(50);
+
+    if(error)throw error;
+
+    list.replaceChildren();
+
+    if(!data||data.length===0){
+      list.textContent="Belum ada riwayat penarikan.";
+      return;
+    }
+
+    const labels={
+      pending:"Menunggu",
+      approved:"Disetujui",
+      processing:"Sedang diproses",
+      paid:"Berhasil dibayar",
+      rejected:"Ditolak",
+      cancelled:"Dibatalkan"
+    };
+
+    data.forEach(item=>{
+      const wrapper=document.createElement("div");
+      wrapper.className="withdrawal-item";
+
+      const top=document.createElement("div");
+      top.className="withdrawal-item-top";
+
+      const amount=document.createElement("strong");
+      amount.textContent=walletMoney(item.amount_usd);
+
+      const method=document.createElement("span");
+      method.textContent=item.payout_method||"";
+
+      top.append(amount,method);
+
+      const status=document.createElement("span");
+      status.className="withdrawal-status";
+      status.textContent=labels[item.status]||item.status||"Menunggu";
+
+      const date=document.createElement("small");
+      date.textContent=
+        item.requested_at?formatDate(item.requested_at):"";
+
+      wrapper.append(
+        top,
+        status,
+        document.createElement("br"),
+        date
+      );
+
+      list.appendChild(wrapper);
+    });
+
+  }catch(error){
+    console.error("Gagal memuat riwayat:",error);
+    list.textContent="Gagal memuat riwayat: "+error.message;
+  }
+}
+
+/* INISIALISASI */
+async function initWalletPage(){
+  try{
+    const {data,error}=await db.auth.getSession();
+
+    if(error)throw error;
+
+    currentUserId=data.session?.user?.id||null;
+
+    if(!currentUserId){
+      showPageError(
+        "Silakan login terlebih dahulu untuk melihat dana Anda."
+      );
+      return;
+    }
+
+    document.getElementById("pageStatus").textContent="";
+    document.getElementById("walletContent").hidden=false;
+
+    await loadWallet();
+    await loadPayoutMethods();
+    await loadWithdrawalHistory();
+
+  }catch(error){
+    console.error("Gagal membuka halaman dana:",error);
+
+    showPageError(
+      "Gagal memuat dana Anda: "+error.message
+    );
+  }
+}
+
+initWalletPage();
+</script>
+</body>
+</html>
