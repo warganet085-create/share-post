@@ -1,0 +1,2664 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#050505">
+  <title>SAE - PROFIL</title>
+  <link rel="stylesheet" href="profil.css">
+  <style>
+    /* Tata letak profil agar rapi di layar ponsel maupun desktop. */
+    /* Foto di tengah paling atas, identitas tepat di bawahnya. */
+    .profile-top {
+      display: flex !important;
+      flex-direction: column !important;
+      align-items: center !important;
+      gap: 12px !important;
+      width: 100% !important;
+    }
+    .profile-photo {
+      width: 112px !important;
+      height: 112px !important;
+      min-width: 112px !important;
+      flex: none !important;
+      margin: 0 auto !important;
+    }
+    .profile-info {
+      min-width: 0 !important;
+      width: 100% !important;
+      text-align: center !important;
+    }
+    .profile-identity-info {
+      width: 100%;
+      max-width: 360px;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+      text-align: left;
+    }
+    .profile-identity-row {
+      display: grid;
+      grid-template-columns: minmax(105px, 135px) minmax(0, 1fr);
+      align-items: start;
+      gap: 8px;
+      font-size: 13px;
+      line-height: 1.45;
+      color: #c9c9c9;
+    }
+    .profile-identity-label { color: #929292; }
+    #profileName {
+      margin: 0 !important;
+      font-size: 13px !important;
+      line-height: 1.45 !important;
+      font-weight: 400 !important;
+      color: #c9c9c9 !important;
+      overflow-wrap: anywhere;
+    }
+    #profileUsername {
+      display: block;
+      margin: 0 !important;
+      color: #c9c9c9 !important;
+      font-size: 13px !important;
+      overflow-wrap: anywhere;
+    }
+    #profileBio {
+      margin: 8px auto 7px !important;
+      max-width: 520px;
+      font-size: 14px;
+      line-height: 1.5;
+      overflow-wrap: anywhere;
+      word-break: normal;
+    }
+    /* Website sejajar dengan Bergabung, Kota, dan Jenis Kelamin. */
+    .profile-website-wrap {
+      display: grid;
+      grid-template-columns: minmax(105px, 135px) minmax(0, 1fr);
+      align-items: start;
+      gap: 8px;
+      margin: 0;
+      padding: 0;
+      width: 100%;
+      max-width: 360px;
+      border: 0;
+      border-radius: 0;
+      background: transparent;
+      box-sizing: border-box;
+      text-align: left;
+      font-size: 13px;
+      line-height: 1.45;
+      color: #c9c9c9;
+    }
+    .profile-website-wrap[hidden] { display: none !important; }
+    .profile-website-label {
+      color: #929292;
+      font-size: 13px;
+      font-weight: 400;
+      letter-spacing: 0;
+      white-space: nowrap;
+    }
+    .profile-website {
+      display: inline;
+      min-width: 0;
+      max-width: 100%;
+      color: #c9c9c9;
+      font-size: 13px;
+      text-decoration: underline;
+      text-decoration-color: currentColor;
+      text-underline-offset: 2px;
+      overflow-wrap: anywhere;
+      border: 0;
+    }
+    .profile-website:active { opacity: .7; }
+    .profile-extra-info {
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+      margin: 10px auto 0;
+      max-width: 360px;
+      text-align: left;
+    }
+    .profile-extra-item {
+      display: grid;
+      grid-template-columns: minmax(105px, 135px) minmax(0, 1fr);
+      align-items: start;
+      gap: 8px;
+      font-size: 13px;
+      line-height: 1.45;
+      color: #c9c9c9;
+    }
+    .profile-extra-label { color: #929292; }
+    .profile-extra-item > span:last-child {
+      min-width: 0;
+      overflow-wrap: anywhere;
+    }
+    .profile-extra-item[hidden] { display: none !important; }
+    /* Ukuran tulisan tombol Edit Profil dibuat lebih kecil. */
+    #editProfileButton {
+      font-size: 13px !important;
+    }
+    #editProfileButton span {
+      font-size: 13px !important;
+      line-height: 1.2;
+    }
+    #editProfileButton span[aria-hidden="true"] {
+      font-size: 14px !important;
+    }
+    .profile-stats { margin-top: 18px; }
+    @media (max-width: 420px) {
+      .profile-photo { width: 96px !important; height: 96px !important; min-width: 96px !important; }
+      .profile-extra-item,
+      .profile-website-wrap,
+      .profile-identity-row { grid-template-columns: 112px minmax(0, 1fr); gap: 6px; }
+    }
+  </style>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+</head>
+
+<body>
+<div class="app">
+
+  <header class="header">
+    <div class="logo" aria-label="SAE">
+      <span class="plane">➤</span>
+      <span class="split-letter">S</span><span class="split-letter">A</span><span class="split-letter">E</span>
+      <div class="logo-line"></div>
+    </div>
+<div class="header-icons">
+
+  <!-- TOMBOL PENCARIAN -->
+  <button class="search" id="openUserSearch"
+    type="button"
+    aria-label="Cari pengguna"
+    aria-expanded="false">⌕</button>
+
+  <!-- TOMBOL NOTIFIKASI -->
+  <button class="header-notification"
+    id="headerNotificationButton"
+    type="button"
+    aria-label="Notifikasi"
+    onclick="openNotifications()">
+
+    <svg viewBox="0 0 24 24" aria-hidden="true">
+      <path d="M18 8a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9Z"/>
+      <path d="M10 21h4"/>
+    </svg>
+
+    <span id="notificationBadge" hidden>0</span>
+  </button>
+
+</div>
+    
+  </header>
+
+  <section class="user-search" id="userSearchBox" hidden>
+    <input type="search" id="user-search-input"
+      placeholder="Cari nama atau username..." autocomplete="off">
+    <div id="user-search-results" aria-live="polite"></div>
+  </section>
+
+  <main class="feed">
+    <section class="profile-card">
+      <div class="profile-top">
+        <div class="profile-photo" id="profilePhoto">U</div>
+        <div class="profile-info">
+          <p id="profileBio">Memuat informasi profil...</p>
+          <div class="profile-identity-info">
+            <div class="profile-identity-row">
+              <span class="profile-identity-label">Nama</span>
+              <h2 id="profileName">Memuat profil...</h2>
+            </div>
+            <div class="profile-identity-row">
+              <span class="profile-identity-label">Username</span>
+              <span class="username" id="profileUsername">@username</span>
+            </div>
+          </div>
+          <div id="profileWebsiteWrap" class="profile-website-wrap" hidden>
+            <span class="profile-website-label">Website</span>
+            <a id="profileWebsite" class="profile-website"
+              target="_blank" rel="noopener noreferrer"></a>
+          </div>
+          <div class="profile-extra-info" id="profileExtraInfo">
+            <div class="profile-extra-item" id="profileRegisteredRow" hidden>
+              <span class="profile-extra-label">Bergabung</span>
+              <span id="profileRegisteredAt"></span>
+            </div>
+            <div class="profile-extra-item" id="profileCityRow" hidden>
+              <span class="profile-extra-label">Kota</span>
+              <span id="profileCity"></span>
+            </div>
+            <div class="profile-extra-item" id="profileGenderRow" hidden>
+              <span class="profile-extra-label">Jenis Kelamin</span>
+              <span id="profileGender"></span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="profile-stats">
+        <div><strong id="postCount">0</strong><span>Post</span></div>
+        <div><strong id="followerCount">0</strong><span>Pengikut</span></div>
+        <div><strong id="followingCount">0</strong><span>Mengikuti</span></div>
+      </div>
+
+      <div class="profile-action-row" style="text-align:center; width:100%;">
+        <button class="edit-btn" id="editProfileButton" type="button"
+          onclick="editProfile()"
+          style="display:none; width:180px; min-height:42px; justify-content:center; font-size:15px; margin:12px auto;"
+          aria-label="Edit profil">
+          <span aria-hidden="true">✎</span>
+          <span>Edit Profil</span>
+        </button>
+
+        <button class="follow-profile-btn" id="followProfileButton"
+          type="button" onclick="followViewedProfile()" hidden>＋ Ikuti</button>
+      </div>
+
+      <button id="loginProfileButton"
+  onclick="window.location.href='index.html?openAuth=1'"
+  style="display:none">
+  MASUK / DAFTAR
+</button>
+
+      <p id="profileStatus"></p>
+
+      <div class="profile-menu" id="profileMenu" hidden>
+        <button type="button" class="profile-menu-item" onclick="editProfile()">
+          <span class="menu-icon">✎</span>
+          <span class="menu-label">Edit Profil</span>
+          <span class="menu-arrow">›</span>
+        </button>
+
+        <button type="button" class="profile-menu-item"
+  onclick="window.location.href='dompet.html'">
+  <span class="menu-icon">＄</span>
+  <span class="menu-label">Dana Anda</span>
+  <span class="menu-arrow">›</span>
+</button>
+
+        <!-- PROMOSI AKUN -->
+<button type="button" class="profile-menu-item"
+  onclick="window.location.href='promosi-akun.html'">
+  <span class="menu-icon">↗</span>
+  <span class="menu-label">Promosi Akun</span>
+  <span class="menu-arrow">›</span>
+</button>
+
+<!-- PROMOSI IKLAN -->
+<button type="button" class="profile-menu-item"
+  onclick="window.location.href='promosi-iklan.html'">
+  <span class="menu-icon">▣</span>
+  <span class="menu-label">Promosi Iklan</span>
+  <span class="menu-arrow">›</span>
+</button>
+
+        <button type="button" class="profile-menu-item" onclick="shareProfile()">
+          <span class="menu-icon">↗</span>
+          <span class="menu-label">Bagikan Profil</span>
+          <span class="menu-arrow">›</span>
+        </button>
+
+    <button type="button" class="profile-menu-item" onclick="openSavedPosts()">
+  <span class="menu-icon">▢</span>
+  <span class="menu-label">Postingan Tersimpan</span>
+  <span class="menu-arrow">›</span>
+</button>
+
+        <button type="button" class="profile-menu-item" onclick="openAccountSettings()">
+          <span class="menu-icon">⚙</span>
+          <span class="menu-label">Pengaturan Akun</span>
+          <span class="menu-arrow">›</span>
+        </button>
+
+       <button type="button" class="profile-menu-item"
+  onclick="openNotifications()">
+  <span class="menu-icon">
+    <svg class="notification-menu-icon"
+      viewBox="0 0 24 24"
+      aria-hidden="true">
+      <path d="M18 8a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9Z"/>
+      <path d="M10 21h4"/>
+    </svg>
+  </span>
+  <span class="menu-label">Notifikasi</span>
+  <span class="menu-arrow">›</span>
+</button>
+
+       <button type="button" class="profile-menu-item"
+  onclick="openPrivacySettings()">
+  <span class="menu-icon">◇</span>
+  <span class="menu-label">Privasi dan Keamanan</span>
+  <span class="menu-arrow">›</span>
+</button>
+
+      <button type="button" class="profile-menu-item"
+  onclick="window.location.href='bantuan.html'">
+  <span class="menu-icon">?</span>
+  <span class="menu-label">Pusat Bantuan</span>
+  <span class="menu-arrow">›</span>
+</button>
+
+<button type="button" class="profile-menu-item"
+  onclick="window.location.href='tentang.html'">
+  <span class="menu-icon">ⓘ</span>
+  <span class="menu-label">Tentang SAE</span>
+  <span class="menu-arrow">›</span>
+</button>
+        
+
+        <button type="button" class="profile-menu-item logout-item"
+          onclick="logoutProfile()">
+          <span class="menu-icon">↪</span>
+          <span class="menu-label">Logout</span>
+          <span class="menu-arrow">›</span>
+        </button>
+      </div>
+    </section>
+
+    <div class="profile-tabs">
+      <button class="tab-btn active" onclick="showTab('posts', this)">POST</button>
+      <button class="tab-btn" onclick="showTab('images', this)">IMAGE</button>
+      <button class="tab-btn" onclick="showTab('videos', this)">VIDEO</button>
+    </div>
+
+    <section class="tab-content" id="posts">
+      <div class="empty-state">
+        <div class="empty-icon">▤</div>
+        <strong>Postingan Teks</strong>
+        <p>Postingan teks yang kamu bagikan akan muncul di sini.</p>
+      </div>
+    </section>
+
+    <section class="tab-content" id="images" hidden>
+      <div class="empty-state">
+        <div class="empty-icon">▧</div>
+        <strong>Foto Saya</strong>
+        <p>Foto yang kamu bagikan akan muncul di sini.</p>
+      </div>
+    </section>
+
+    <section class="tab-content" id="videos" hidden>
+      <div class="empty-state">
+        <div class="empty-icon">▷</div>
+        <strong>Video Saya</strong>
+        <p>Video yang kamu bagikan akan muncul di sini.</p>
+      </div>
+    </section>
+  </main>
+
+  <!-- MODAL POSTINGAN TERSIMPAN -->
+  <div class="feature-modal" id="savedPostsModal" hidden>
+    <div class="feature-modal-content">
+      <div class="feature-modal-header">
+        <h3>POSTINGAN TERSIMPAN</h3>
+        <button type="button" onclick="closeSavedPosts()">×</button>
+      </div>
+      <div id="savedPostsList">
+        <p>Memuat postingan tersimpan...</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL PENGATURAN AKUN -->
+  <div class="feature-modal" id="accountSettingsModal" hidden>
+    <div class="feature-modal-content account-settings-content">
+      <div class="feature-modal-header">
+        <h3>PENGATURAN AKUN</h3>
+        <button type="button" onclick="closeAccountSettings()">×</button>
+      </div>
+
+      <div class="account-settings-body">
+        <label class="account-label">Email saat ini</label>
+        <input type="email" id="currentAccountEmail"
+          class="account-input" readonly>
+
+        <div class="account-divider"></div>
+        <h4>GANTI EMAIL</h4>
+
+        <label class="account-label">Email baru</label>
+        <input type="email" id="newAccountEmail"
+          class="account-input" placeholder="Masukkan email baru"
+          autocomplete="email">
+
+        <button type="button" class="account-action-btn"
+          id="changeEmailButton" onclick="changeAccountEmail()">
+          GANTI EMAIL
+        </button>
+
+        <div class="account-divider"></div>
+        <h4>GANTI PASSWORD</h4>
+
+        <label class="account-label">Password baru</label>
+        <input type="password" id="newAccountPassword"
+          class="account-input" placeholder="Minimal 6 karakter"
+          autocomplete="new-password">
+
+        <label class="account-label">Konfirmasi password baru</label>
+        <input type="password" id="confirmAccountPassword"
+          class="account-input" placeholder="Ulangi password baru"
+          autocomplete="new-password">
+
+        <button type="button" class="account-action-btn"
+          id="changePasswordButton" onclick="changeAccountPassword()">
+          GANTI PASSWORD
+        </button>
+
+        <p id="accountSettingsStatus" class="account-settings-status"></p>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL EDIT PROFIL -->
+  <div class="edit-modal" id="editProfileModal" hidden>
+    <div class="edit-modal-content">
+      <div class="edit-modal-header">
+        <h3>EDIT PROFIL</h3>
+        <button type="button" onclick="closeEditProfile()">×</button>
+      </div>
+
+      <div class="edit-photo-area">
+        <div class="edit-photo-preview" id="editPhotoPreview">U</div>
+        <label for="avatarInput" class="choose-photo-btn">PILIH FOTO PROFIL</label>
+        <input type="file" id="avatarInput" accept="image/*" hidden>
+        <small>Format gambar JPG, PNG, atau WebP.</small>
+      </div>
+
+      <label class="edit-label" for="editFullName">Nama lengkap</label>
+      <input type="text" id="editFullName" class="edit-input"
+        maxlength="60" placeholder="Masukkan nama lengkap">
+
+      <label class="edit-label" for="editUsername">Username</label>
+      <input type="text" id="editUsername" class="edit-input"
+        maxlength="30" placeholder="Masukkan username">
+
+      <label class="edit-label" for="editBio">Bio</label>
+      <textarea id="editBio" class="edit-input edit-textarea"
+        maxlength="250" placeholder="Ceritakan sedikit tentang dirimu..."></textarea>
+
+      <label class="edit-label" for="editWebsite">Website (opsional)</label>
+      <input type="url" id="editWebsite" class="edit-input"
+        maxlength="500" placeholder="https://contoh.com"
+        inputmode="url" autocomplete="url">
+
+      <label class="edit-label" for="editCity">Kota</label>
+      <input type="text" id="editCity" class="edit-input"
+        maxlength="80" placeholder="Masukkan kota tempat tinggal">
+
+      <label class="edit-label" for="editGender">Jenis kelamin</label>
+      <select id="editGender" class="edit-input">
+        <option value="">Pilih jenis kelamin</option>
+        <option value="Laki-laki">Laki-laki</option>
+        <option value="Perempuan">Perempuan</option>
+        <option value="Memilih tidak menjawab">Memilih tidak menjawab</option>
+      </select>
+
+      <p id="editStatus" class="edit-status"></p>
+
+      <div class="edit-actions">
+        <button type="button" class="cancel-edit-btn"
+          onclick="closeEditProfile()">BATAL</button>
+        <button type="button" class="save-edit-btn"
+          id="saveProfileButton" onclick="saveProfile()">SIMPAN</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- NAVIGASI BAWAH -->
+  <nav class="bottom-nav">
+    <a href="index.html" class="nav-item"><span>▤</span><small>Post</small></a>
+    <a href="foto.html" class="nav-item"><span>▧</span><small>Image</small></a>
+    <a href="video.html" class="nav-item"><span>▷</span><small>Video</small></a>
+    <a href="statistik.html" class="nav-item"><span>▥</span><small>Statistik</small></a>
+    <a href="profil.html" class="nav-item active"><span>♙</span><small>Profil</small></a>
+  </nav>
+</div>
+
+<!-- MODAL NOTIFIKASI -->
+<div id="notificationsModal" class="feature-modal" style="display:none;">
+  <div class="feature-modal-content notifications-content">
+    <div class="feature-modal-header">
+      <h3>Notifikasi</h3>
+      <button onclick="closeNotifications()" type="button">✕</button>
+    </div>
+    <div id="notificationsList" class="notifications-list">
+      <p class="notifications-empty">Memuat notifikasi...</p>
+    </div>
+  </div>
+</div>
+
+<script>
+// =================================
+// KONFIGURASI SUPABASE
+// =================================
+
+const SUPABASE_URL = "https://pjkekzxdmybjasevwwpn.supabase.co";
+const SUPABASE_ANON_KEY = "sb_publishable_VWeC_bKfkvnETZ78kH2lYA_ueajOmzg";
+
+// Gunakan URL, key, dan storageKey yang sama dengan index.html.
+// Jangan menggunakan persistSession:false pada halaman lain.
+const db = window.supabase.createClient(
+  SUPABASE_URL,
+  SUPABASE_ANON_KEY,
+  {
+    auth: {
+      persistSession: true,
+      autoRefreshToken: true,
+      detectSessionInUrl: true,
+      storage: window.localStorage,
+      storageKey: "sb-pjkekzxdmybjasevwwpn-auth-token"
+    }
+  }
+);
+
+let viewedUserId = null;
+let currentUserId = null;
+let loadedProfile = null;
+let isFollowingViewedUser = false;
+let selectedAvatarFile = null;
+
+  
+// =================================
+// BADGE NOTIFIKASI
+// =================================
+
+let notificationChannel = null;
+
+async function refreshNotificationBadge() {
+  const badge = document.getElementById("notificationBadge");
+
+  if (!badge) return;
+
+  // Sembunyikan angka lama sambil mengambil data terbaru.
+  badge.hidden = true;
+  badge.textContent = "0";
+
+  if (!currentUserId) return;
+
+  try {
+    const { count, error } = await db
+      .from("share_post_notifications")
+      .select("id", { count: "exact", head: true })
+      .eq("recipient_id", currentUserId)
+      .eq("is_read", false);
+
+    if (error) throw error;
+
+    const total = count || 0;
+
+    badge.textContent = total > 99 ? "99+" : String(total);
+    badge.hidden = total === 0;
+
+  } catch (error) {
+    console.error("Gagal menghitung notifikasi:", error);
+  }
+}
+
+// =================================
+// REALTIME NOTIFIKASI
+// =================================
+
+async function subscribeToNotifications() {
+  if (notificationChannel) {
+    await db.removeChannel(notificationChannel);
+    notificationChannel = null;
+  }
+
+  if (!currentUserId || currentUserId !== viewedUserId) {
+    await refreshNotificationBadge();
+    return;
+  }
+
+  await refreshNotificationBadge();
+
+  notificationChannel = db
+    .channel("profil-notifications-" + currentUserId)
+    .on(
+      "postgres_changes",
+      {
+        event: "*",
+        schema: "public",
+        table: "share_post_notifications",
+        filter: "recipient_id=eq." + currentUserId
+      },
+      () => {
+        refreshNotificationBadge();
+      }
+    )
+    .subscribe();
+}
+
+  
+// =================================
+// PENCARIAN PENGGUNA
+// =================================
+
+const openUserSearch = document.getElementById("openUserSearch");
+const userSearchBox = document.getElementById("userSearchBox");
+const userSearchInput = document.getElementById("user-search-input");
+const userSearchResults = document.getElementById("user-search-results");
+
+let searchTimeout = null;
+
+openUserSearch.addEventListener("click", function() {
+  const isOpening = userSearchBox.hidden;
+  userSearchBox.hidden = !isOpening;
+  openUserSearch.setAttribute("aria-expanded", String(isOpening));
+
+  if (isOpening) {
+    userSearchInput.focus();
+  } else {
+    userSearchInput.value = "";
+    userSearchResults.replaceChildren();
+  }
+});
+
+userSearchInput.addEventListener("input", function() {
+  clearTimeout(searchTimeout);
+  const keyword = this.value.trim();
+
+  if (keyword.length < 2) {
+    userSearchResults.textContent =
+      keyword.length === 0 ? "" : "Ketik minimal 2 karakter.";
+    return;
+  }
+
+  userSearchResults.textContent = "Mencari pengguna...";
+  searchTimeout = setTimeout(() => searchUsers(keyword), 350);
+});
+
+async function searchUsers(keyword) {
+  try {
+    const [nameResult, usernameResult] = await Promise.all([
+      db.from("profiles")
+        .select("id, username, full_name, avatar_url")
+        .ilike("full_name", "%" + keyword + "%")
+        .limit(15),
+
+      db.from("profiles")
+        .select("id, username, full_name, avatar_url")
+        .ilike("username", "%" + keyword + "%")
+        .limit(15)
+    ]);
+
+    if (nameResult.error) throw nameResult.error;
+    if (usernameResult.error) throw usernameResult.error;
+
+    const combined = [
+      ...(nameResult.data || []),
+      ...(usernameResult.data || [])
+    ];
+
+    const uniqueUsers = [
+      ...new Map(combined.map(user => [user.id, user])).values()
+    ].slice(0, 15);
+
+    renderUserSearchResults(uniqueUsers);
+  } catch (error) {
+    console.error("Pencarian pengguna gagal:", error);
+    userSearchResults.textContent =
+      "Gagal mencari pengguna. Periksa koneksi atau izin akses profil.";
+  }
+}
+
+function renderUserSearchResults(users) {
+  userSearchResults.replaceChildren();
+
+  if (!users || users.length === 0) {
+    userSearchResults.textContent = "Pengguna tidak ditemukan.";
+    return;
+  }
+
+  users.forEach(user => {
+    const item = document.createElement("button");
+    item.type = "button";
+    item.className = "search-user-item";
+
+    const photo = document.createElement("img");
+    photo.alt = "Foto profil";
+
+    if (user.avatar_url) {
+      photo.src = user.avatar_url;
+      photo.onerror = () => photo.removeAttribute("src");
+    } else {
+      photo.style.display = "none";
+    }
+
+    const info = document.createElement("span");
+    info.className = "search-user-info";
+
+    const name = document.createElement("strong");
+    name.textContent = user.full_name || user.username || "Pengguna";
+
+    const username = document.createElement("small");
+    username.textContent = "@" + (user.username || "");
+
+    info.append(name, username);
+    item.append(photo, info);
+
+    item.addEventListener("click", function() {
+      window.location.href =
+        "profil.html?user=" + encodeURIComponent(user.id);
+    });
+
+    userSearchResults.appendChild(item);
+  });
+}
+
+// =================================
+// IKON LIKE, KOMENTAR, SHARE
+// =================================
+
+const ACTION_ICONS = {
+  like: `<svg class="action-icon" viewBox="0 0 24 24" aria-hidden="true">
+    <path d="M20.8 8.7c0 5.1-8.8 11-8.8 11s-8.8-5.9-8.8-11A4.7 4.7 0 0 1 12 6.5a4.7 4.7 0 0 1 8.8 2.2Z"/>
+  </svg>`,
+
+  comment: `<svg class="action-icon" viewBox="0 0 24 24" aria-hidden="true">
+    <path d="M20 11.5a7.5 7.5 0 0 1-7.5 7.5H5l1.5-3.5A7.5 7.5 0 1 1 20 11.5Z"/>
+  </svg>`,
+
+  share: `<svg class="action-icon" viewBox="0 0 24 24" aria-hidden="true">
+    <path d="m22 2-7 20-4-9-9-4Z"/>
+    <path d="M22 2 11 13"/>
+  </svg>`
+};
+
+function actionHTML(type, count, label) {
+  return ACTION_ICONS[type] + `<span>${count || 0} ${label}</span>`;
+}
+
+// =================================
+// TAMPILKAN TAUTAN WEBSITE PROFIL
+// =================================
+
+function renderProfileBio(value) {
+  const bioElement = document.getElementById("profileBio");
+  const bioText = String(value || "").trim();
+
+  bioElement.textContent = bioText;
+  bioElement.hidden = bioText.length === 0;
+}
+
+function renderProfileWebsite(value) {
+  const link = document.getElementById("profileWebsite");
+  const wrap = document.getElementById("profileWebsiteWrap");
+  if (!link || !wrap) return;
+
+  wrap.hidden = true;
+  link.removeAttribute("href");
+  link.textContent = "";
+  if (!value) return;
+
+  try {
+    const url = new URL(value);
+    if (!["http:", "https:"].includes(url.protocol)) return;
+    link.href = url.href;
+    link.textContent = url.hostname.replace(/^www\./i, "");
+    wrap.hidden = false;
+  } catch (error) {
+    console.warn("Alamat website profil tidak valid:", error);
+  }
+}
+
+// =================================
+// TAMPILKAN INFORMASI TAMBAHAN PROFIL
+// =================================
+
+function renderProfileExtraInfo(profile) {
+  const registeredRow = document.getElementById("profileRegisteredRow");
+  const cityRow = document.getElementById("profileCityRow");
+  const genderRow = document.getElementById("profileGenderRow");
+  const registeredValue = document.getElementById("profileRegisteredAt");
+  const cityValue = document.getElementById("profileCity");
+  const genderValue = document.getElementById("profileGender");
+
+  const registeredAt = profile?.registered_at || profile?.created_at || null;
+  if (registeredAt && !Number.isNaN(new Date(registeredAt).getTime())) {
+    registeredValue.textContent = new Date(registeredAt).toLocaleDateString("id-ID", {
+      day: "numeric", month: "long", year: "numeric"
+    });
+    registeredRow.hidden = false;
+  } else {
+    registeredValue.textContent = "";
+    registeredRow.hidden = true;
+  }
+
+  cityValue.textContent = profile?.city || "";
+  cityRow.hidden = !profile?.city;
+  genderValue.textContent = profile?.gender || "";
+  genderRow.hidden = !profile?.gender;
+}
+
+// =================================
+// MEMUAT PROFIL DAN SESI LOGIN
+// =================================
+
+async function loadProfile() {
+  const status = document.getElementById("profileStatus");
+  const loginButton = document.getElementById("loginProfileButton");
+  const editButton = document.getElementById("editProfileButton");
+  const followButton = document.getElementById("followProfileButton");
+  const profileMenu = document.getElementById("profileMenu");
+
+  try {
+    const { data: sessionData, error: sessionError } =
+      await db.auth.getSession();
+
+    if (sessionError) throw sessionError;
+
+    currentUserId = sessionData.session?.user?.id || null;
+
+// =====================================
+// BLOKIR OWNER DARI HALAMAN PROFIL
+// =====================================
+
+const loggedInEmail =
+  sessionData.session?.user?.email?.toLowerCase() || "";
+
+if (currentUserId && loggedInEmail === "admin.sharepost@gmail.com") {
+
+  status.textContent = "Memeriksa akses Owner...";
+
+  const { data: admin, error: adminError } = await db
+    .from("sp_admins")
+    .select("user_id, role, is_active")
+    .eq("user_id", currentUserId)
+    .eq("is_active", true)
+    .maybeSingle();
+
+  if (adminError) {
+    console.error("Pemeriksaan OWNER gagal:", adminError);
+
+    status.textContent =
+      "Gagal memeriksa akses OWNER: " + adminError.message;
+
+    return;
+  }
+
+  if (admin && admin.role === "owner") {
+    // OWNER hanya boleh masuk dashboard admin.
+    window.location.replace("admin.html");
+    return;
+  }
+
+  // Email admin tanpa hak OWNER aktif ditolak.
+  await db.auth.signOut();
+
+  currentUserId = null;
+
+  window.location.replace("index.html");
+  return;
+}
+
+console.log("CURRENT USER ID:", currentUserId);
+
+refreshNotificationBadge();
+
+    const params = new URLSearchParams(window.location.search);
+    const requestedUserId = params.get("user");
+
+    viewedUserId = requestedUserId || currentUserId;
+
+    if (!viewedUserId) {
+
+      loadedProfile = null;
+      isFollowingViewedUser = false;
+      followButton.hidden = true;
+
+      document.getElementById("profileName").textContent = "Selamat Datang";
+      document.getElementById("profileUsername").textContent = "Belum login";
+      document.getElementById("profileBio").textContent =
+        "Masuk atau daftar untuk mulai menggunakan SAE.";
+      renderProfileWebsite("");
+      document.getElementById("profilePhoto").textContent = "U";
+
+      document.getElementById("postCount").textContent = "0";
+      document.getElementById("followerCount").textContent = "0";
+      document.getElementById("followingCount").textContent = "0";
+
+      editButton.style.display = "none";
+      loginButton.style.display = "block";
+      profileMenu.hidden = true;
+      status.textContent = "";
+
+      showProfileEmpty(
+        document.getElementById("posts"),
+        "▤", "Postingan Teks",
+        "Masuk untuk mulai membuat dan melihat postingan."
+      );
+
+      showProfileEmpty(
+        document.getElementById("images"),
+        "▧", "Foto",
+        "Masuk untuk mulai membagikan foto."
+      );
+
+      showProfileEmpty(
+        document.getElementById("videos"),
+        "▷", "Video",
+        "Masuk untuk mulai membagikan video."
+      );
+
+      return;
+    }
+
+    // Ambil data dasar profil terlebih dahulu.
+    const { data: authData, error: authError } =
+      await db.auth.getUser();
+
+    if (authError) throw authError;
+
+    const authUser = authData.user;
+
+    let { data: profile, error: profileError } = await db
+      .from("profiles")
+      .select("id, username, full_name, avatar_url, bio, website, city, gender, registered_at")
+      .eq("id", viewedUserId)
+      .maybeSingle();
+
+    if (profileError) throw profileError;
+
+    // Jika profil sendiri belum ada, buat berdasarkan akun login.
+    if (!profile && currentUserId === viewedUserId && authUser) {
+      const metadata = authUser.user_metadata || {};
+
+      let generatedUsername =
+        String(
+          metadata.username ||
+          authUser.email?.split("@")[0] ||
+          ""
+        )
+        .toLowerCase()
+        .replace(/[^a-z0-9_.]/g, "")
+        .slice(0, 20);
+
+      if (!generatedUsername) {
+        generatedUsername =
+          "user_" + authUser.id.replace(/-/g, "").slice(0, 12);
+      }
+
+      const fullName =
+        metadata.full_name ||
+        metadata.name ||
+        authUser.email?.split("@")[0] ||
+        "Pengguna";
+
+      const { error: createError } = await db
+        .from("profiles")
+        .upsert({
+          id: authUser.id,
+          username: generatedUsername,
+          full_name: fullName,
+          avatar_url: metadata.avatar_url || null,
+          bio: "",
+          registered_at: authUser.created_at || new Date().toISOString()
+        }, {
+          onConflict: "id"
+        });
+
+      if (createError) {
+        throw new Error(
+          "Profil belum dapat dibuat. Periksa izin INSERT tabel profiles: " +
+          createError.message
+        );
+      }
+
+      // Ambil ulang profil setelah dibuat.
+      const result = await db
+        .from("profiles")
+        .select("id, username, full_name, avatar_url, bio, website, city, gender, registered_at")
+        .eq("id", viewedUserId)
+        .maybeSingle();
+
+      if (result.error) throw result.error;
+
+      profile = result.data;
+    }
+
+    if (!profile) {
+      loadedProfile = null;
+
+      const walletSection = document.getElementById("walletSection");
+      if (walletSection) walletSection.hidden = true;
+      followButton.hidden = true;
+
+      document.getElementById("profileName").textContent =
+        "Profil belum ditemukan";
+
+      document.getElementById("profileUsername").textContent = "";
+      document.getElementById("profileBio").textContent =
+        "Data profil pengguna ini belum tersedia.";
+      renderProfileWebsite("");
+      renderProfileExtraInfo(null);
+
+      document.getElementById("profilePhoto").textContent = "U";
+
+      document.getElementById("postCount").textContent = "0";
+      document.getElementById("followerCount").textContent = "0";
+      document.getElementById("followingCount").textContent = "0";
+
+      editButton.style.display = "none";
+      loginButton.style.display = "none";
+      profileMenu.hidden = true;
+
+      status.textContent =
+        "Profil tidak ditemukan. Periksa UID dan izin akses tabel profiles.";
+
+      return;
+    }
+
+    loadedProfile = profile;
+
+    const isOwnProfile = currentUserId === viewedUserId;
+
+    // Periksa apakah akun yang sedang dilihat sudah diikuti.
+    isFollowingViewedUser = false;
+    if (currentUserId && !isOwnProfile) {
+      const { data: followData, error: followError } = await db
+        .from("user_follows")
+        .select("follower_id")
+        .eq("follower_id", currentUserId)
+        .eq("following_id", viewedUserId)
+        .maybeSingle();
+
+      if (followError) throw followError;
+      isFollowingViewedUser = !!followData;
+    }
+
+    if (isOwnProfile) {
+  followButton.hidden = true;
+} else {
+  followButton.hidden = false;
+  followButton.textContent = isFollowingViewedUser
+    ? "✓ Mengikuti"
+    : "＋ Ikuti";
+}
+
+    // Baca pengaturan privasi secara terpisah agar kolom
+    // privasi yang belum tersedia tidak menggagalkan profil.
+    let isPrivate = false;
+    let profileVisibility = "everyone";
+
+    try {
+      const { data: privacyData, error: privacyError } = await db
+        .from("profiles")
+        .select("is_private, profile_visibility")
+        .eq("id", viewedUserId)
+        .maybeSingle();
+
+      if (privacyError) {
+        console.warn("Pengaturan privasi belum dapat dibaca:", privacyError.message);
+      } else if (privacyData) {
+        isPrivate = privacyData.is_private === true;
+        profileVisibility = privacyData.profile_visibility || "everyone";
+      }
+    } catch (privacyError) {
+      console.warn("Pemeriksaan privasi dilewati:", privacyError);
+    }
+
+    // Pemeriksaan privasi profil.
+    let canViewProfile = true;
+
+    if (!isOwnProfile) {
+      if (profileVisibility === "nobody") {
+        canViewProfile = false;
+      }
+
+      if (isPrivate || profileVisibility === "followers") {
+        canViewProfile = isFollowingViewedUser;
+      }
+    }
+
+    if (!canViewProfile) {
+      const walletSection = document.getElementById("walletSection");
+      if (walletSection) walletSection.hidden = true;
+  followButton.hidden = isOwnProfile;
+followButton.textContent = isFollowingViewedUser
+  ? "✓ Mengikuti"
+  : "＋ Ikuti";
+
+      document.getElementById("profileName").textContent =
+        profile.full_name || profile.username || "Pengguna";
+
+      document.getElementById("profileUsername").textContent =
+        "@" + (profile.username || "");
+
+      document.getElementById("profileBio").textContent =
+        "Profil ini bersifat privat. Ikuti akun ini untuk melihat postingannya.";
+      renderProfileWebsite("");
+      renderProfileExtraInfo(null);
+
+      document.getElementById("postCount").textContent = "—";
+      document.getElementById("followerCount").textContent = "—";
+      document.getElementById("followingCount").textContent = "—";
+
+      editButton.style.display = "none";
+      loginButton.style.display = "none";
+      profileMenu.hidden = true;
+
+      showProfileEmpty(
+        document.getElementById("posts"),
+        "◇", "Akun Privat",
+        "Postingan teks hanya dapat dilihat oleh pengikut akun ini."
+      );
+
+      showProfileEmpty(
+        document.getElementById("images"),
+        "◇", "Akun Privat",
+        "Foto hanya dapat dilihat oleh pengikut akun ini."
+      );
+
+      showProfileEmpty(
+        document.getElementById("videos"),
+        "◇", "Akun Privat",
+        "Video hanya dapat dilihat oleh pengikut akun ini."
+      );
+
+      status.textContent =
+        "Konten profil ini dibatasi oleh pengaturan privasi.";
+
+      return;
+    }
+
+    // Tampilkan data profil.
+    const displayName =
+      profile.full_name || profile.username || "Pengguna";
+
+    document.getElementById("profileName").textContent = displayName;
+
+    document.getElementById("profileUsername").textContent =
+      "@" + (profile.username || "");
+
+    renderProfileBio(profile.bio);
+    renderProfileWebsite(profile.website);
+    renderProfileExtraInfo(profile);
+
+    const photo = document.getElementById("profilePhoto");
+    photo.replaceChildren();
+
+    if (profile.avatar_url) {
+      const img = document.createElement("img");
+      img.src = profile.avatar_url;
+      img.alt = "Foto profil";
+
+      img.onerror = function() {
+        img.remove();
+        photo.textContent = displayName.charAt(0).toUpperCase();
+      };
+
+      photo.appendChild(img);
+    } else {
+      photo.textContent = displayName.charAt(0).toUpperCase();
+    }
+
+    editButton.style.display = isOwnProfile ? "inline-flex" : "none";
+    followButton.hidden = isOwnProfile || isFollowingViewedUser;
+    loginButton.style.display = currentUserId ? "none" : "block";
+    profileMenu.hidden = !isOwnProfile;
+
+    await loadUserPosts();
+    await loadFollowStats();
+    await subscribeToNotifications();
+
+    status.textContent = "";
+
+  } catch (error) {
+    console.error("Gagal memuat profil:", error);
+
+    loadedProfile = null;
+
+    document.getElementById("profileName").textContent =
+      "Gagal memuat profil";
+
+    status.textContent =
+      "Kesalahan: " + error.message;
+  }
+}
+
+  
+// =================================
+// IKUTI AKUN
+// =================================
+
+async function followViewedProfile() {
+  const button = document.getElementById("followProfileButton");
+
+  if (!currentUserId) {
+    alert("Silakan login untuk mengikuti akun ini.");
+    window.location.href = "index.html?openAuth=1";
+    return;
+  }
+
+  if (!viewedUserId || currentUserId === viewedUserId || isFollowingViewedUser) {
+    return;
+  }
+
+  button.disabled = true;
+  button.textContent = "MEMPROSES...";
+
+  try {
+    const { data: existing, error: checkError } = await db
+      .from("user_follows")
+      .select("follower_id")
+      .eq("follower_id", currentUserId)
+      .eq("following_id", viewedUserId)
+      .maybeSingle();
+
+    if (checkError) throw checkError;
+
+    if (!existing) {
+      const { error } = await db.from("user_follows").insert({
+        follower_id: currentUserId,
+        following_id: viewedUserId
+      });
+
+      if (error) throw error;
+    }
+
+    isFollowingViewedUser = true;
+    button.hidden = true;
+
+    await loadFollowStats();
+    await loadProfile();
+  } catch (error) {
+    console.error("Gagal mengikuti akun:", error);
+    alert("Gagal mengikuti akun: " + error.message);
+    button.textContent = "＋ Ikuti";
+  } finally {
+    button.disabled = false;
+  }
+}
+
+// =================================
+// BAGIKAN PROFIL
+// =================================
+
+async function shareProfile() {
+  if (!currentUserId || currentUserId !== viewedUserId || !loadedProfile) {
+    return;
+  }
+
+  const shareUrl = window.location.origin +
+    window.location.pathname +
+    "?user=" + encodeURIComponent(viewedUserId);
+
+  const displayName =
+    loadedProfile.full_name || loadedProfile.username || "Pengguna";
+
+  try {
+    if (navigator.share) {
+      await navigator.share({
+        title: "Profil " + displayName + " - SAE",
+        text: "Lihat profil saya di SAE.",
+        url: shareUrl
+      });
+    } else if (navigator.clipboard) {
+      await navigator.clipboard.writeText(shareUrl);
+      alert("Link profil berhasil disalin.");
+    } else {
+      prompt("Salin link profil ini:", shareUrl);
+    }
+  } catch (error) {
+    if (error.name !== "AbortError") {
+      console.error("Gagal membagikan profil:", error);
+      alert("Tidak dapat membagikan profil.");
+    }
+  }
+}
+
+// =================================
+// POSTINGAN TERSIMPAN
+// =================================
+
+async function openSavedPosts() {
+  if (!currentUserId) {
+    alert("Silakan login untuk melihat postingan tersimpan.");
+    return;
+  }
+
+  const modal = document.getElementById("savedPostsModal");
+  const list = document.getElementById("savedPostsList");
+
+  modal.hidden = false;
+  list.textContent = "Memuat postingan tersimpan...";
+
+  try {
+    const { data: saved, error } = await db
+      .from("saved_posts")
+      .select("id, post_id, created_at")
+      .eq("user_id", currentUserId)
+      .order("created_at", { ascending: false });
+
+    if (error) throw error;
+
+    list.replaceChildren();
+
+    if (!saved || saved.length === 0) {
+      list.textContent = "Belum ada postingan yang disimpan.";
+      return;
+    }
+
+    const postIds = saved.map(item => item.post_id);
+
+    const { data: posts, error: postError } = await db
+      .from("posts")
+      .select("id,user_id,author_name,avatar_url,content,media_url,media_type,created_at")
+      .in("id", postIds);
+
+    if (postError) throw postError;
+
+    const postMap = new Map((posts || []).map(post => [post.id, post]));
+
+    for (const item of saved) {
+      const post = postMap.get(item.post_id);
+      if (!post) continue;
+
+      const type = post.media_type === "image" ? "image" :
+        post.media_type === "video" ? "video" : "post";
+
+      const wrapper = document.createElement("div");
+      wrapper.className = "saved-post-item";
+
+      wrapper.appendChild(await createProfilePost(post, type));
+
+      const removeButton = document.createElement("button");
+      removeButton.type = "button";
+      removeButton.className = "saved-remove-btn";
+      removeButton.textContent = "HAPUS DARI SIMPANAN";
+      removeButton.addEventListener("click", () => {
+        removeSavedPost(item.post_id, wrapper, removeButton);
+      });
+
+      wrapper.appendChild(removeButton);
+      list.appendChild(wrapper);
+    }
+
+    if (!list.children.length) {
+      list.textContent = "Postingan tersimpan tidak ditemukan.";
+    }
+
+  } catch (error) {
+    console.error("Gagal membuka postingan tersimpan:", error);
+    list.textContent = "Gagal memuat postingan: " + error.message;
+  }
+}
+
+async function removeSavedPost(postId, wrapper, button) {
+  if (!currentUserId) return;
+  if (!confirm("Hapus postingan ini dari daftar simpanan?")) return;
+
+  button.disabled = true;
+  button.textContent = "MENGHAPUS...";
+
+  try {
+    const { error } = await db
+      .from("saved_posts")
+      .delete()
+      .eq("user_id", currentUserId)
+      .eq("post_id", postId);
+
+    if (error) throw error;
+
+    wrapper.remove();
+
+    const list = document.getElementById("savedPostsList");
+    if (!list.children.length) {
+      list.textContent = "Belum ada postingan yang disimpan.";
+    }
+  } catch (error) {
+    console.error("Gagal menghapus simpanan:", error);
+    alert("Gagal menghapus: " + error.message);
+    button.disabled = false;
+    button.textContent = "HAPUS DARI SIMPANAN";
+  }
+}
+
+function closeSavedPosts() {
+  document.getElementById("savedPostsModal").hidden = true;
+}
+
+// =================================
+// PENGATURAN AKUN
+// =================================
+
+async function openAccountSettings() {
+  if (!currentUserId || currentUserId !== viewedUserId) {
+    alert("Silakan login terlebih dahulu.");
+    return;
+  }
+
+  const modal = document.getElementById("accountSettingsModal");
+  const status = document.getElementById("accountSettingsStatus");
+
+  status.textContent = "Memuat informasi akun...";
+  document.getElementById("newAccountEmail").value = "";
+  document.getElementById("newAccountPassword").value = "";
+  document.getElementById("confirmAccountPassword").value = "";
+  modal.hidden = false;
+
+  try {
+    const { data, error } = await db.auth.getUser();
+    if (error) throw error;
+    if (!data.user) throw new Error("Akun tidak ditemukan. Silakan login kembali.");
+
+    document.getElementById("currentAccountEmail").value =
+      data.user.email || "";
+
+    status.textContent = "";
+  } catch (error) {
+    console.error("Gagal membuka pengaturan akun:", error);
+    status.textContent = error.message;
+  }
+}
+
+function closeAccountSettings() {
+  document.getElementById("accountSettingsModal").hidden = true;
+  document.getElementById("accountSettingsStatus").textContent = "";
+  document.getElementById("newAccountEmail").value = "";
+  document.getElementById("newAccountPassword").value = "";
+  document.getElementById("confirmAccountPassword").value = "";
+}
+
+async function changeAccountEmail() {
+  const button = document.getElementById("changeEmailButton");
+  const status = document.getElementById("accountSettingsStatus");
+  const newEmail = document.getElementById("newAccountEmail").value.trim();
+
+  if (!newEmail) {
+    status.textContent = "Masukkan email baru terlebih dahulu.";
+    return;
+  }
+
+  if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(newEmail)) {
+    status.textContent = "Format email tidak valid.";
+    return;
+  }
+
+  button.disabled = true;
+  button.textContent = "MEMPROSES...";
+
+  try {
+    const { data, error } = await db.auth.updateUser({ email: newEmail });
+    if (error) throw error;
+
+    status.textContent =
+      "Permintaan perubahan email berhasil. Periksa email baru untuk konfirmasi jika diminta Supabase.";
+
+    document.getElementById("newAccountEmail").value = "";
+
+    if (data.user?.email) {
+      document.getElementById("currentAccountEmail").value = data.user.email;
+    }
+  } catch (error) {
+    console.error("Gagal mengganti email:", error);
+    status.textContent = "Gagal mengganti email: " + error.message;
+  } finally {
+    button.disabled = false;
+    button.textContent = "GANTI EMAIL";
+  }
+}
+
+async function changeAccountPassword() {
+  const button = document.getElementById("changePasswordButton");
+  const status = document.getElementById("accountSettingsStatus");
+
+  const password = document.getElementById("newAccountPassword").value;
+  const confirmPassword =
+    document.getElementById("confirmAccountPassword").value;
+
+  if (!password || !confirmPassword) {
+    status.textContent = "Isi kedua kolom password.";
+    return;
+  }
+
+  if (password.length < 6) {
+    status.textContent = "Password minimal 6 karakter.";
+    return;
+  }
+
+  if (password !== confirmPassword) {
+    status.textContent = "Konfirmasi password tidak sama.";
+    return;
+  }
+
+  button.disabled = true;
+  button.textContent = "MEMPROSES...";
+
+  try {
+    const { error } = await db.auth.updateUser({ password });
+    if (error) throw error;
+
+    document.getElementById("newAccountPassword").value = "";
+    document.getElementById("confirmAccountPassword").value = "";
+    status.textContent = "Password berhasil diperbarui.";
+  } catch (error) {
+    console.error("Gagal mengganti password:", error);
+    status.textContent = "Gagal mengganti password: " + error.message;
+  } finally {
+    button.disabled = false;
+    button.textContent = "GANTI PASSWORD";
+  }
+}
+
+// =================================
+// MENU DAN LOGOUT
+// =================================
+
+function showMenuNotice(menuName) {
+  alert(menuName + " akan tersedia pada pembaruan berikutnya.");
+}
+
+async function logoutProfile() {
+  if (!currentUserId) return;
+  if (!confirm("Apakah kamu yakin ingin logout?")) return;
+
+  try {
+    const { error } = await db.auth.signOut();
+    if (error) throw error;
+    window.location.href = "index.html";
+  } catch (error) {
+    console.error("Logout gagal:", error);
+    alert("Logout gagal: " + error.message);
+  }
+}
+
+  function openPrivacySettings() {
+  if (!currentUserId || currentUserId !== viewedUserId) {
+    alert("Silakan login untuk membuka pengaturan privasi.");
+    return;
+  }
+
+  window.location.href = "privasi.html";
+}
+
+// =================================
+// STATISTIK PENGIKUT
+// =================================
+async function loadFollowStats() {
+  console.log("viewedUserId:", viewedUserId);
+
+  const followerElement = document.getElementById("followerCount");
+  const followingElement = document.getElementById("followingCount");
+
+  const { data, error } = await db.rpc(
+    "get_profile_follow_stats",
+    { target_user_id: viewedUserId }
+  );
+
+  console.log("Hasil RPC:", data);
+  console.log("Error RPC:", error);
+
+  if (error) {
+    console.error("Gagal memuat statistik:", error);
+    return;
+  }
+
+  const stats = data?.[0];
+
+  followerElement.textContent = stats?.followers_count ?? 0;
+  followingElement.textContent = stats?.following_count ?? 0;
+}
+
+// =================================
+// KARTU POSTINGAN PROFIL
+// =================================
+
+async function createProfilePost(post, type) {
+  const card = document.createElement("article");
+  card.className = "profile-post-card";
+  card.id = "post-" + post.id;
+
+  if (type === "video") card.classList.add("video-post-card");
+
+  if (post.content) {
+    const caption = document.createElement("p");
+    caption.className = "profile-post-caption";
+    caption.textContent = post.content;
+    card.appendChild(caption);
+  }
+
+  if (post.media_url && type === "image") {
+    const tile = document.createElement("div");
+    tile.className = "image-tile";
+
+    const img = document.createElement("img");
+    img.className = "profile-post-media";
+    img.src = post.media_url;
+    img.alt = "Foto unggahan";
+    img.loading = "lazy";
+
+    const hint = document.createElement("span");
+    hint.className = "image-expand-hint";
+    hint.textContent = "⌕";
+
+    const closeButton = document.createElement("button");
+    closeButton.type = "button";
+    closeButton.className = "image-close-btn";
+    closeButton.textContent = "×";
+    closeButton.setAttribute("aria-label", "Tutup foto");
+
+    tile.append(img, hint, closeButton);
+    card.appendChild(tile);
+
+    tile.addEventListener("click", function() {
+      if (card.classList.contains("expanded")) return;
+
+      document.querySelectorAll("#images .profile-post-card.expanded")
+        .forEach(otherCard => {
+          if (otherCard !== card) closeExpandedImage(otherCard);
+        });
+
+      card.classList.add("expanded");
+      hint.style.display = "none";
+      card.scrollIntoView({ behavior: "smooth", block: "nearest" });
+    });
+
+    closeButton.addEventListener("click", function(event) {
+      event.stopPropagation();
+      closeExpandedImage(card);
+    });
+  }
+
+  if (post.media_url && type === "video") {
+    const tile = document.createElement("div");
+    tile.className = "video-tile";
+
+    const video = document.createElement("video");
+    video.className = "profile-post-media";
+    video.src = post.media_url;
+    video.controls = false;
+    video.playsInline = true;
+    video.preload = "metadata";
+
+    const hint = document.createElement("span");
+    hint.className = "video-expand-hint";
+    hint.textContent = "▶";
+
+    const closeButton = document.createElement("button");
+    closeButton.type = "button";
+    closeButton.className = "video-close-btn";
+    closeButton.textContent = "×";
+    closeButton.setAttribute("aria-label", "Tutup video");
+
+    tile.append(video, hint, closeButton);
+    card.appendChild(tile);
+
+    tile.addEventListener("click", function() {
+      if (card.classList.contains("expanded")) return;
+
+      document.querySelectorAll(".video-post-card.expanded")
+        .forEach(otherCard => {
+          if (otherCard !== card) closeExpandedVideo(otherCard);
+        });
+
+      card.classList.add("expanded");
+      video.controls = true;
+      hint.style.display = "none";
+      card.scrollIntoView({ behavior: "smooth", block: "nearest" });
+    });
+
+    closeButton.addEventListener("click", function(event) {
+      event.stopPropagation();
+      closeExpandedVideo(card);
+    });
+  }
+
+  const date = document.createElement("small");
+  date.className = "profile-post-date";
+  date.textContent = post.created_at
+    ? new Date(post.created_at).toLocaleString("id-ID")
+    : "";
+  card.appendChild(date);
+
+  const { count: likeCount, error: likeError } = await db
+    .from("post_likes")
+    .select("*", { count: "exact", head: true })
+    .eq("post_id", post.id);
+
+  if (likeError) console.error("Like:", likeError);
+
+  let isLiked = false;
+
+  if (currentUserId) {
+    const { data: myLike, error: myLikeError } = await db
+      .from("post_likes")
+      .select("post_id")
+      .eq("post_id", post.id)
+      .eq("user_id", currentUserId)
+      .maybeSingle();
+
+    if (myLikeError) console.error("Cek Like:", myLikeError);
+    isLiked = !!myLike;
+  }
+
+  const { count: commentCount, error: commentError } = await db
+    .from("post_comments")
+    .select("*", { count: "exact", head: true })
+    .eq("post_id", post.id);
+
+  if (commentError) console.error("Komentar:", commentError);
+
+  const { count: shareCount, error: shareError } = await db
+    .from("post_shares")
+    .select("*", { count: "exact", head: true })
+    .eq("post_id", post.id);
+
+  if (shareError) console.error("Share:", shareError);
+
+  const actions = document.createElement("div");
+  actions.className = "actions";
+
+  const likeButton = document.createElement("button");
+  likeButton.type = "button";
+  likeButton.className = "action-btn";
+  if (isLiked) likeButton.classList.add("liked");
+  likeButton.innerHTML = actionHTML("like", likeCount, "Like");
+  likeButton.onclick = () => toggleLike(post.id, likeButton);
+
+  const commentButton = document.createElement("button");
+  commentButton.type = "button";
+  commentButton.className = "action-btn";
+  commentButton.innerHTML = actionHTML("comment", commentCount, "Komentar");
+  commentButton.onclick = () => openComments(post.id, commentButton);
+
+  const shareButton = document.createElement("button");
+  shareButton.type = "button";
+  shareButton.className = "action-btn";
+  shareButton.innerHTML = actionHTML("share", shareCount, "Share");
+  shareButton.onclick = () => sharePost(post, shareButton);
+
+  const saveButton = document.createElement("button");
+  saveButton.type = "button";
+  saveButton.className = "action-btn";
+
+  let isSaved = false;
+
+  if (currentUserId) {
+    const { data: savedData, error: savedError } = await db
+      .from("saved_posts")
+      .select("id")
+      .eq("user_id", currentUserId)
+      .eq("post_id", post.id)
+      .maybeSingle();
+
+    if (savedError) console.error("Cek simpanan:", savedError);
+    isSaved = !!savedData;
+  }
+
+  saveButton.textContent = isSaved ? "✓ Disimpan" : "▢ Simpan";
+  saveButton.onclick = () => toggleSavePost(post.id, saveButton);
+
+  actions.append(likeButton, commentButton, shareButton, saveButton);
+  card.appendChild(actions);
+
+  return card;
+}
+
+// =================================
+// MEMUAT POSTINGAN PROFIL
+// =================================
+
+async function loadUserPosts() {
+  if (!viewedUserId) return;
+
+  const postsContainer = document.getElementById("posts");
+  const imagesContainer = document.getElementById("images");
+  const videosContainer = document.getElementById("videos");
+  const postCountElement = document.getElementById("postCount");
+
+  // Bersihkan isi tab sebelumnya.
+  postsContainer.replaceChildren();
+  imagesContainer.replaceChildren();
+  videosContainer.replaceChildren();
+
+  try {
+    const { data: userPosts, error } = await db
+      .from("posts")
+      .select(`
+        id,
+        user_id,
+        content,
+        media_url,
+        media_type,
+        created_at,
+        author_name,
+        avatar_url
+      `)
+      .eq("user_id", viewedUserId)
+      .order("created_at", { ascending: false });
+
+    if (error) throw error;
+
+    const posts = userPosts || [];
+
+    // Perbarui jumlah seluruh postingan.
+    postCountElement.textContent = posts.length;
+
+    // Pisahkan postingan berdasarkan jenisnya.
+    const textPosts = posts.filter(post =>
+      post.media_type !== "image" &&
+      post.media_type !== "video"
+    );
+
+    const imagePosts = posts.filter(post =>
+      post.media_type === "image"
+    );
+
+    const videoPosts = posts.filter(post =>
+      post.media_type === "video"
+    );
+
+    // Tampilkan postingan teks.
+    for (const post of textPosts) {
+      const card = await createProfilePost(post, "post");
+      postsContainer.appendChild(card);
+    }
+
+    // Tampilkan foto.
+    for (const post of imagePosts) {
+      const card = await createProfilePost(post, "image");
+      imagesContainer.appendChild(card);
+    }
+
+    // Tampilkan video.
+    for (const post of videoPosts) {
+      const card = await createProfilePost(post, "video");
+      videosContainer.appendChild(card);
+    }
+
+    // Tampilkan pesan jika tab kosong.
+    if (textPosts.length === 0) {
+      showProfileEmpty(
+        postsContainer,
+        "▤",
+        "Postingan Teks",
+        "Belum ada postingan teks."
+      );
+    }
+
+    if (imagePosts.length === 0) {
+      showProfileEmpty(
+        imagesContainer,
+        "▧",
+        "Foto Saya",
+        "Belum ada foto yang dibagikan."
+      );
+    }
+
+    if (videoPosts.length === 0) {
+      showProfileEmpty(
+        videosContainer,
+        "▷",
+        "Video Saya",
+        "Belum ada video yang dibagikan."
+      );
+    }
+
+  } catch (error) {
+    console.error("Gagal memuat postingan profil:", error);
+
+    postCountElement.textContent = "0";
+
+    showProfileEmpty(
+      postsContainer,
+      "!",
+      "Gagal Memuat Postingan",
+      error.message
+    );
+  }
+}
+
+  
+
+// =================================
+// TUTUP FOTO / VIDEO YANG MEMBESAR
+// =================================
+
+function closeExpandedImage(card) {
+  if (!card) return;
+
+  const hint = card.querySelector(".image-expand-hint");
+  if (hint) hint.style.display = "";
+
+  card.classList.remove("expanded");
+}
+
+function closeExpandedVideo(card) {
+  if (!card) return;
+
+  const video = card.querySelector("video");
+  const hint = card.querySelector(".video-expand-hint");
+
+  if (video) {
+    video.pause();
+    video.controls = false;
+    try {
+      video.currentTime = 0;
+    } catch (error) {
+      console.warn("Video belum siap direset:", error);
+    }
+  }
+
+  if (hint) hint.style.display = "";
+  card.classList.remove("expanded");
+}
+
+// =================================
+// SIMPAN POSTINGAN
+// =================================
+
+async function toggleSavePost(postId, button) {
+  if (!currentUserId) {
+    alert("Silakan login untuk menyimpan postingan.");
+    return;
+  }
+
+  button.disabled = true;
+
+  try {
+    const { data: existing, error: checkError } = await db
+      .from("saved_posts")
+      .select("id")
+      .eq("user_id", currentUserId)
+      .eq("post_id", postId)
+      .maybeSingle();
+
+    if (checkError) throw checkError;
+
+    if (existing) {
+      const { error } = await db.from("saved_posts")
+        .delete().eq("id", existing.id);
+
+      if (error) throw error;
+      button.textContent = "▢ Simpan";
+    } else {
+      const { error } = await db.from("saved_posts")
+        .insert({ user_id: currentUserId, post_id: postId });
+
+      if (error) throw error;
+      button.textContent = "✓ Disimpan";
+    }
+  } catch (error) {
+    console.error("Gagal menyimpan postingan:", error);
+    alert("Gagal menyimpan: " + error.message);
+  } finally {
+    button.disabled = false;
+  }
+}
+
+// =================================
+// LIKE
+// =================================
+
+async function toggleLike(postId, button) {
+  if (!currentUserId) {
+    alert("Silakan login untuk menyukai postingan.");
+    return;
+  }
+
+  button.disabled = true;
+
+  try {
+    const { data: existing, error: checkError } = await db
+      .from("post_likes")
+      .select("post_id")
+      .eq("post_id", postId)
+      .eq("user_id", currentUserId)
+      .maybeSingle();
+
+    if (checkError) throw checkError;
+
+    if (existing) {
+      const { error } = await db.from("post_likes")
+        .delete()
+        .eq("post_id", postId)
+        .eq("user_id", currentUserId);
+
+      if (error) throw error;
+      button.classList.remove("liked");
+    } else {
+      const { error } = await db.from("post_likes")
+        .insert({ post_id: postId, user_id: currentUserId });
+
+      if (error) throw error;
+      button.classList.add("liked");
+    }
+
+    const { count, error: countError } = await db
+      .from("post_likes")
+      .select("*", { count: "exact", head: true })
+      .eq("post_id", postId);
+
+    if (countError) throw countError;
+
+    button.innerHTML = actionHTML("like", count, "Like");
+    button.classList.toggle("liked", !existing);
+  } catch (error) {
+    console.error("Gagal Like:", error);
+    alert("Like gagal: " + error.message);
+  } finally {
+    button.disabled = false;
+  }
+}
+
+// =================================
+// KOMENTAR
+// =================================
+
+async function openComments(postId, button) {
+  const card = button.closest(".profile-post-card");
+  let panel = card.querySelector(".profile-comments");
+
+  if (panel) {
+    panel.remove();
+    return;
+  }
+
+  panel = document.createElement("div");
+  panel.className = "profile-comments";
+
+  const heading = document.createElement("strong");
+  heading.textContent = "Komentar";
+
+  const list = document.createElement("div");
+  list.className = "profile-comment-list";
+  list.textContent = "Memuat komentar...";
+
+  panel.append(heading, list);
+  card.appendChild(panel);
+
+  try {
+    const { data, error } = await db
+      .from("post_comments")
+      .select("id,user_id,content,created_at")
+      .eq("post_id", postId)
+      .order("created_at", { ascending: true });
+
+    if (error) throw error;
+
+    list.replaceChildren();
+
+    if (!data || data.length === 0) {
+      list.textContent = "Belum ada komentar.";
+    } else {
+      data.forEach(comment => {
+        const item = document.createElement("div");
+        item.className = "profile-comment-item";
+
+        const name = document.createElement("strong");
+        name.textContent =
+          comment.user_id === currentUserId ? "Kamu" : "Pengguna";
+
+        const content = document.createElement("p");
+        content.textContent = comment.content;
+
+        item.append(name, content);
+        list.appendChild(item);
+      });
+    }
+
+    if (currentUserId) {
+      const form = document.createElement("form");
+      form.className = "profile-comment-form";
+
+      const input = document.createElement("input");
+      input.type = "text";
+      input.placeholder = "Tulis komentar...";
+      input.maxLength = 1000;
+      input.required = true;
+
+      const send = document.createElement("button");
+      send.type = "submit";
+      send.textContent = "KIRIM";
+
+      form.append(input, send);
+      panel.appendChild(form);
+
+      form.addEventListener("submit", async function(event) {
+        event.preventDefault();
+
+        const content = input.value.trim();
+        if (!content) return;
+
+        send.disabled = true;
+
+        try {
+          const { error: insertError } = await db
+            .from("post_comments")
+            .insert({
+              post_id: postId,
+              user_id: currentUserId,
+              content
+            });
+
+          if (insertError) throw insertError;
+
+          await refreshCommentCount(postId, button);
+          panel.remove();
+          await openComments(postId, button);
+        } catch (error) {
+          alert("Komentar gagal dikirim: " + error.message);
+        } finally {
+          send.disabled = false;
+        }
+      });
+    } else {
+      const loginMessage = document.createElement("p");
+      loginMessage.textContent = "Login untuk menulis komentar.";
+      panel.appendChild(loginMessage);
+    }
+  } catch (error) {
+    console.error("Gagal memuat komentar:", error);
+    list.textContent = "Gagal memuat komentar.";
+  }
+}
+
+async function refreshCommentCount(postId, button) {
+  const { count, error } = await db
+    .from("post_comments")
+    .select("*", { count: "exact", head: true })
+    .eq("post_id", postId);
+
+  if (error) throw error;
+  button.innerHTML = actionHTML("comment", count, "Komentar");
+}
+
+// =================================
+// SHARE POSTINGAN
+// =================================
+
+async function sharePost(post, button) {
+  if (!currentUserId) {
+    alert("Silakan login untuk membagikan postingan.");
+    return;
+  }
+
+  button.disabled = true;
+
+  try {
+    const { error } = await db.from("post_shares").insert({
+      post_id: post.id,
+      user_id: currentUserId
+    });
+
+    if (error) throw error;
+
+    const { count, error: countError } = await db
+      .from("post_shares")
+      .select("*", { count: "exact", head: true })
+      .eq("post_id", post.id);
+
+    if (countError) throw countError;
+
+    button.innerHTML = actionHTML("share", count, "Share");
+
+    const shareUrl = window.location.origin +
+      window.location.pathname +
+      "?user=" + encodeURIComponent(post.user_id) +
+      "#post-" + encodeURIComponent(post.id);
+
+    if (navigator.share) {
+      await navigator.share({
+        title: "SHARE POST",
+        text: post.content || "Lihat postingan ini",
+        url: shareUrl
+      });
+    } else if (navigator.clipboard) {
+      await navigator.clipboard.writeText(shareUrl);
+      alert("Link postingan berhasil disalin.");
+    } else {
+      prompt("Salin link postingan ini:", shareUrl);
+    }
+  } catch (error) {
+    if (error.name !== "AbortError") {
+      console.error("Gagal Share:", error);
+      alert("Share gagal: " + error.message);
+    }
+  } finally {
+    button.disabled = false;
+  }
+}
+
+// =================================
+// PESAN KOSONG
+// =================================
+
+function showProfileEmpty(container, icon, title, description) {
+  const empty = document.createElement("div");
+  empty.className = "empty-state";
+
+  const symbol = document.createElement("div");
+  symbol.className = "empty-icon";
+  symbol.textContent = icon;
+
+  const heading = document.createElement("strong");
+  heading.textContent = title;
+
+  const paragraph = document.createElement("p");
+  paragraph.textContent = description;
+
+  empty.append(symbol, heading, paragraph);
+  container.appendChild(empty);
+}
+
+// =================================
+// PINDAH TAB
+// =================================
+
+function showTab(tabId, button) {
+  document.querySelectorAll(".tab-content").forEach(tab => {
+    tab.hidden = true;
+  });
+
+  document.getElementById(tabId).hidden = false;
+
+  document.querySelectorAll(".tab-btn").forEach(btn => {
+    btn.classList.remove("active");
+  });
+
+  button.classList.add("active");
+}
+
+// =================================
+// EDIT PROFIL
+// =================================
+
+function editProfile() {
+  if (currentUserId !== viewedUserId || !loadedProfile) return;
+
+  document.getElementById("editFullName").value =
+    loadedProfile.full_name || "";
+
+  document.getElementById("editUsername").value =
+    loadedProfile.username || "";
+
+  document.getElementById("editBio").value =
+    loadedProfile.bio || "";
+
+  document.getElementById("editWebsite").value =
+    loadedProfile.website || "";
+
+  document.getElementById("editCity").value =
+    loadedProfile.city || "";
+
+  document.getElementById("editGender").value =
+    loadedProfile.gender || "";
+
+  selectedAvatarFile = null;
+  showEditPhoto(loadedProfile.avatar_url);
+
+  document.getElementById("editStatus").textContent = "";
+  document.getElementById("editProfileModal").hidden = false;
+}
+
+function showEditPhoto(imageUrl) {
+  const preview = document.getElementById("editPhotoPreview");
+  preview.replaceChildren();
+
+  if (imageUrl) {
+    const img = document.createElement("img");
+    img.src = imageUrl;
+    img.alt = "Pratinjau foto profil";
+
+    img.onerror = function() {
+      preview.textContent =
+        (loadedProfile?.full_name || loadedProfile?.username || "U")
+          .charAt(0).toUpperCase();
+    };
+
+    preview.appendChild(img);
+  } else {
+    preview.textContent =
+      (loadedProfile?.full_name || loadedProfile?.username || "U")
+        .charAt(0).toUpperCase();
+  }
+}
+
+// =================================
+// PILIH FOTO
+// =================================
+
+document.getElementById("avatarInput").addEventListener("change", function() {
+  const file = this.files[0];
+  if (!file) return;
+
+  const status = document.getElementById("editStatus");
+
+  if (!file.type.startsWith("image/")) {
+    status.textContent = "File harus berupa gambar.";
+    this.value = "";
+    return;
+  }
+
+  if (file.size > 5 * 1024 * 1024) {
+    status.textContent = "Ukuran foto maksimal 5 MB.";
+    this.value = "";
+    return;
+  }
+
+  selectedAvatarFile = file;
+
+  const preview = document.getElementById("editPhotoPreview");
+  const imageUrl = URL.createObjectURL(file);
+  preview.replaceChildren();
+
+  const img = document.createElement("img");
+  img.src = imageUrl;
+  img.alt = "Foto baru";
+  preview.appendChild(img);
+
+  status.textContent = "Foto siap diunggah.";
+});
+
+// =================================
+// TUTUP EDIT PROFIL
+// =================================
+
+function closeEditProfile() {
+  document.getElementById("editProfileModal").hidden = true;
+  document.getElementById("avatarInput").value = "";
+  selectedAvatarFile = null;
+}
+
+// =================================
+// SIMPAN PROFIL
+// =================================
+
+async function saveProfile() {
+  if (!currentUserId || currentUserId !== viewedUserId) return;
+
+  const button = document.getElementById("saveProfileButton");
+  const status = document.getElementById("editStatus");
+
+  const fullName = document.getElementById("editFullName").value.trim();
+
+  const username = document.getElementById("editUsername")
+    .value.trim().replace(/^@/, "");
+
+  const bio = document.getElementById("editBio").value.trim();
+  let website = document.getElementById("editWebsite").value.trim();
+  const city = document.getElementById("editCity").value.trim();
+  const gender = document.getElementById("editGender").value;
+
+  if (website && !/^https?:\/\//i.test(website)) {
+    website = "https://" + website;
+  }
+
+  if (website) {
+    try {
+      const websiteUrl = new URL(website);
+      if (!["http:", "https:"].includes(websiteUrl.protocol) || !websiteUrl.hostname.includes(".")) {
+        throw new Error("URL tidak valid");
+      }
+      website = websiteUrl.href;
+    } catch (error) {
+      status.textContent = "Alamat website tidak valid. Gunakan contoh.com atau https://contoh.com.";
+      return;
+    }
+  }
+
+  if (!username) {
+    status.textContent = "Username wajib diisi.";
+    return;
+  }
+
+  if (!/^[a-zA-Z0-9_.]+$/.test(username)) {
+    status.textContent =
+      "Username hanya boleh menggunakan huruf, angka, titik, dan garis bawah.";
+    return;
+  }
+
+  button.disabled = true;
+  button.textContent = "MENYIMPAN...";
+  status.textContent = "Sedang menyimpan profil...";
+
+  let newAvatarUrl = loadedProfile?.avatar_url || null;
+
+  try {
+    if (selectedAvatarFile) {
+      const extension =
+        selectedAvatarFile.name.split(".").pop().toLowerCase();
+
+      const filePath =
+        currentUserId + "/avatar_" + Date.now() + "." + extension;
+
+      const { error: uploadError } = await db.storage
+        .from("post-media")
+        .upload(filePath, selectedAvatarFile, {
+          cacheControl: "3600",
+          upsert: false,
+          contentType: selectedAvatarFile.type
+        });
+
+      if (uploadError) throw uploadError;
+
+      const { data: publicData } = db.storage
+        .from("post-media")
+        .getPublicUrl(filePath);
+
+      newAvatarUrl = publicData.publicUrl;
+    }
+
+    // UPSERT: buat profil jika belum ada, perbarui jika sudah ada.
+    const { data, error } = await db
+      .from("profiles")
+      .upsert({
+        id: currentUserId,
+        full_name: fullName,
+        username: username,
+        bio: bio,
+        website: website || null,
+        city: city || null,
+        gender: gender || null,
+        registered_at: loadedProfile?.registered_at || null,
+        avatar_url: newAvatarUrl
+      }, {
+        onConflict: "id"
+      })
+      .select("id, username, full_name, avatar_url, bio, website, city, gender, registered_at")
+      .single();
+
+    if (error) throw error;
+
+    loadedProfile = data;
+
+    const { error: postUpdateError } = await db
+      .from("posts")
+      .update({
+        avatar_url: data.avatar_url,
+        author_name: data.full_name || data.username || "Pengguna"
+      })
+      .eq("user_id", currentUserId);
+
+    if (postUpdateError) {
+      console.error(
+        "Gagal memperbarui informasi postingan:",
+        postUpdateError
+      );
+    }
+
+    document.getElementById("profileName").textContent =
+      data.full_name || data.username || "Pengguna";
+
+    document.getElementById("profileUsername").textContent =
+      "@" + (data.username || "");
+
+    renderProfileBio(data.bio);
+    renderProfileWebsite(data.website);
+    renderProfileExtraInfo(data);
+
+    const photo = document.getElementById("profilePhoto");
+    photo.replaceChildren();
+
+    if (data.avatar_url) {
+      const img = document.createElement("img");
+      img.src = data.avatar_url;
+      img.alt = "Foto profil";
+      photo.appendChild(img);
+    } else {
+      photo.textContent =
+        (data.full_name || data.username || "U")
+          .charAt(0).toUpperCase();
+    }
+
+    await loadUserPosts();
+
+    closeEditProfile();
+
+    document.getElementById("profileStatus").textContent =
+      "Profil berhasil diperbarui.";
+
+  } catch (error) {
+    console.error("Gagal menyimpan profil:", error);
+
+    status.textContent =
+      "Gagal menyimpan profil: " + error.message;
+
+  } finally {
+    button.disabled = false;
+    button.textContent = "SIMPAN";
+  }
+}
+
+// =================================
+// NOTIFIKASI SHARE POST
+// =================================
+
+function closeNotifications() {
+  document.getElementById("notificationsModal").style.display = "none";
+}
+
+function escapeNotificationText(value) {
+  return String(value || "").replace(/[&<>"']/g, function(char) {
+    return {
+      "&": "&amp;",
+      "<": "&lt;",
+      ">": "&gt;",
+      '"': "&quot;",
+      "'": "&#039;"
+    }[char];
+  });
+}
+
+function getNotificationInfo(type) {
+  const info = {
+    like: { icon: "♥", text: "menyukai postingan Anda" },
+    comment: { icon: "💬", text: "mengomentari postingan Anda" },
+    follow: { icon: "＋", text: "mulai mengikuti Anda" },
+    share: { icon: "↗", text: "membagikan postingan Anda" }
+  };
+
+  return info[type] || { icon: "●", text: "melakukan aktivitas" };
+}
+
+function formatNotificationTime(dateValue) {
+  const date = new Date(dateValue);
+  if (isNaN(date.getTime())) return "";
+
+  return date.toLocaleString("id-ID", {
+    day: "numeric",
+    month: "short",
+    year: "numeric",
+    hour: "2-digit",
+    minute: "2-digit"
+  });
+}
+
+async function openNotifications() {
+  const modal = document.getElementById("notificationsModal");
+  const list = document.getElementById("notificationsList");
+
+  modal.style.display = "flex";
+  list.innerHTML =
+    '<p class="notifications-empty">Memuat notifikasi...</p>';
+
+  try {
+    // Periksa sesi login langsung ke Supabase.
+    const { data: authData, error: authError } =
+      await db.auth.getUser();
+
+    if (authError) throw authError;
+
+    currentUserId = authData.user?.id || null;
+
+    // Hanya periksa apakah akun sudah login.
+    if (!currentUserId) {
+      list.innerHTML =
+        '<p class="notifications-empty">Silakan login untuk melihat notifikasi.</p>';
+      return;
+    }
+
+    const { data, error } = await db
+      .from("share_post_notifications")
+      .select("id, actor_name, notification_type, post_id, created_at, is_read")
+      .eq("recipient_id", currentUserId)
+      .order("created_at", { ascending: false })
+      .limit(100);
+
+    if (error) throw error;
+
+    if (!data || data.length === 0) {
+      list.innerHTML =
+        '<p class="notifications-empty">Belum ada notifikasi.</p>';
+      await refreshNotificationBadge();
+      return;
+    }
+
+    list.innerHTML = data.map(item => {
+      const info = getNotificationInfo(item.notification_type);
+      const actor = escapeNotificationText(item.actor_name);
+      const time = formatNotificationTime(item.created_at);
+
+      return `
+        <div class="notification-item ${item.is_read ? "" : "notification-unread"}">
+          <div class="notification-icon">${info.icon}</div>
+          <div class="notification-text">
+            <strong>${actor}</strong> ${info.text}
+            <div class="notification-time">${time}</div>
+          </div>
+        </div>
+      `;
+    }).join("");
+
+    const { error: updateError } = await db
+      .from("share_post_notifications")
+      .update({ is_read: true })
+      .eq("recipient_id", currentUserId)
+      .eq("is_read", false);
+
+    if (updateError) {
+      console.error("Gagal memperbarui status:", updateError);
+    }
+
+    await refreshNotificationBadge();
+
+  } catch (error) {
+    console.error("Gagal membuka notifikasi:", error);
+
+    list.innerHTML =
+      '<p class="notifications-empty">Notifikasi gagal dimuat: ' +
+      escapeNotificationText(error.message) +
+      '</p>';
+  }
+}
+
+// =================================
+// JALANKAN PROFIL
+// =================================
+
+loadProfile().then(() => {
+  const params = new URLSearchParams(window.location.search);
+
+  if (
+    params.get("openNotifications") === "1" &&
+    currentUserId &&
+    currentUserId === viewedUserId
+  ) {
+    window.history.replaceState({}, document.title, "profil.html");
+    openNotifications();
+  }
+});
+
+</script>
+</body>
+</html>
