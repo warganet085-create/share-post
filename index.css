@@ -1,0 +1,2009 @@
+/* SHARE POST - index.css */
+/* Tema hitam dan emas, diselaraskan dengan index.html */
+
+:root {
+  --gold: #ffc400;
+  --black: #050505;
+  --card: #101010;
+  --muted: #999;
+  --line: #292929;
+  --panel: #0b0b0b;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  min-height: 100%;
+  background: var(--black);
+  color-scheme: dark;
+}
+
+body {
+  min-height: 100vh;
+  background: var(--black);
+  color: #fff;
+  font-family: Arial, Helvetica, sans-serif;
+  padding-bottom: 86px;
+}
+
+button, input, textarea {
+  font: inherit;
+}
+
+button {
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.app {
+  width: 100%;
+  max-width: 430px;
+  min-height: 100vh;
+  margin: 0 auto;
+  background: var(--black);
+  position: relative;
+}
+
+/* HEADER */
+.header {
+  height: 62px;
+  padding: 0 16px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background: #080808;
+  border-bottom: 1px solid #1e1e1e;
+  position: sticky;
+  top: 0;
+  z-index: 100;
+}
+
+.logo {
+  color: #fff;
+  font-size: 19px;
+  font-weight: 900;
+  letter-spacing: .5px;
+  display: flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.gold {
+  color: var(--gold);
+}
+
+.plane {
+  color: var(--gold);
+  font-size: 19px;
+  margin-right: 3px;
+}
+
+.header-icons {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.search,
+.profile-icon {
+  width: 36px;
+  height: 36px;
+  border: 1px solid #333;
+  border-radius: 50%;
+  background: #111;
+  color: var(--gold);
+  font-size: 22px;
+  display: grid;
+  place-items: center;
+}
+
+.search:active,
+.profile-icon:active {
+  transform: scale(.94);
+}
+
+/* PENCARIAN PENGGUNA */
+.user-search {
+  padding: 12px;
+  background: #090909;
+  border-bottom: 1px solid var(--line);
+}
+
+#user-search-input {
+  width: 100%;
+  min-height: 42px;
+  padding: 10px 13px;
+  border: 1px solid #333;
+  border-radius: 12px;
+  outline: none;
+  background: #151515;
+  color: #fff;
+}
+
+#user-search-input:focus {
+  border-color: var(--gold);
+}
+
+#user-search-results {
+  display: grid;
+  gap: 7px;
+  margin-top: 9px;
+  color: #aaa;
+  font-size: 13px;
+}
+
+.search-user-item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 9px;
+  border: 1px solid #242424;
+  border-radius: 12px;
+  background: #111;
+}
+
+.search-user-item img {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  object-fit: cover;
+}
+
+.search-user-info {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.search-user-info strong {
+  color: #fff;
+  font-size: 13px;
+}
+
+.search-user-info small {
+  color: #999;
+  font-size: 11px;
+  overflow-wrap: anywhere;
+}
+
+/* FEED DAN POSTINGAN */
+.feed {
+  width: 100%;
+  padding: 10px 12px 18px;
+}
+
+.post-card {
+  width: 100%;
+  margin: 12px 0;
+  padding: 13px;
+  border: 1px solid #252525;
+  border-radius: 15px;
+  background: var(--card);
+  overflow: hidden;
+}
+
+.post-card .user {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  min-width: 0;
+}
+
+.post-card .avatar {
+  width: 42px;
+  height: 42px;
+  flex: 0 0 42px;
+  border-radius: 50%;
+  object-fit: cover;
+  background: #252525;
+  border: 1px solid #393939;
+}
+
+.post-card .user-info {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.post-card .user-info strong {
+  color: #fff;
+  font-size: 13px;
+  overflow-wrap: anywhere;
+}
+
+.post-card .user-info small {
+  color: #888;
+  font-size: 10px;
+}
+
+.post-card .user-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-shrink: 0;
+}
+
+.follow-btn {
+  padding: 6px 10px;
+  border: 1px solid var(--gold);
+  border-radius: 18px;
+  background: transparent;
+  color: var(--gold);
+  font-size: 11px;
+  font-weight: 700;
+}
+
+.follow-btn:disabled {
+  opacity: .5;
+  cursor: not-allowed;
+}
+
+.post-card .more {
+  width: 28px;
+  height: 30px;
+  border: 0;
+  background: transparent;
+  color: #aaa;
+  font-size: 22px;
+}
+
+.post-card .post-text {
+  margin-top: 12px;
+  color: #eee;
+  font-size: 14px;
+  line-height: 1.55;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+.post-card .post-media {
+  display: block;
+  width: 100%;
+  max-height: 450px;
+  margin: 11px 0;
+  border-radius: 11px;
+  background: #080808;
+  object-fit: contain;
+}
+
+.post-card video.post-media {
+  height: auto;
+}
+
+.post-card .actions {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 5px;
+  padding-top: 8px;
+  border-top: 1px solid #242424;
+}
+
+.post-card .actions button {
+  min-width: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  padding: 7px 4px;
+  border: 0;
+  background: transparent;
+  color: var(--gold);
+}
+
+.post-card .actions .action-icon {
+  width: 21px;
+  height: 21px;
+  flex-shrink: 0;
+  color: var(--gold);
+  fill: none;
+}
+
+.post-card .actions button span {
+  color: #ccc;
+  font-size: 10px;
+  white-space: nowrap;
+}
+
+.post-card .actions button.liked .action-icon {
+  fill: var(--gold);
+  transform: scale(1.07);
+}
+
+.post-card .actions button.liked span {
+  color: var(--gold);
+}
+
+.post-card .actions button:active {
+  transform: scale(.95);
+}
+
+.post-card .actions button:disabled {
+  opacity: .55;
+}
+
+/* STORY */
+.story-section {
+  padding: 8px 0 13px;
+  border-bottom: 1px solid #242424;
+}
+
+.story-heading {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  margin: 0 2px 11px;
+}
+
+.story-heading strong {
+  color: #fff;
+  font-size: 15px;
+}
+
+.story-heading small {
+  color: #888;
+  font-size: 10px;
+}
+
+.story-list {
+  display: flex;
+  align-items: flex-start;
+  gap: 13px;
+  overflow-x: auto;
+  padding: 2px 1px 7px;
+  scrollbar-width: none;
+}
+
+.story-list::-webkit-scrollbar {
+  display: none;
+}
+
+.story-item {
+  min-width: 62px;
+  max-width: 70px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  border: 0;
+  background: transparent;
+  color: #ccc;
+}
+
+.story-item small {
+  max-width: 68px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-size: 10px;
+}
+
+.story-avatar {
+  width: 58px;
+  height: 58px;
+  padding: 3px;
+  display: grid;
+  place-items: center;
+  border: 2px solid var(--gold);
+  border-radius: 50%;
+  background: #171717;
+}
+
+.story-avatar img {
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  object-fit: cover;
+}
+
+.story-add .story-avatar {
+  border: 1px dashed #777;
+}
+
+.story-plus {
+  color: var(--gold);
+  font-size: 29px;
+  line-height: 1;
+}
+
+.story-loading {
+  align-self: center;
+  color: #777;
+  font-size: 11px;
+  white-space: nowrap;
+}
+
+/* KOMENTAR */
+.comment-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 100000;
+  display: none;
+  align-items: flex-end;
+  justify-content: center;
+  padding-top: 30px;
+  background: rgba(0,0,0,.75);
+}
+
+.comment-overlay.show {
+  display: flex;
+}
+
+.comment-panel {
+  width: 100%;
+  max-width: 600px;
+  max-height: 82vh;
+  display: flex;
+  flex-direction: column;
+  padding: 10px 15px 16px;
+  border: 1px solid #3a3219;
+  border-bottom: 0;
+  border-radius: 22px 22px 0 0;
+  background: #0b0b0b;
+}
+
+.comment-handle,
+.create-handle {
+  width: 34px;
+  height: 4px;
+  margin: 0 auto 14px;
+  border-radius: 5px;
+  background: var(--gold);
+}
+
+.comment-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-bottom: 10px;
+  border-bottom: 1px solid #292929;
+}
+
+.comment-header h3 {
+  font-size: 16px;
+}
+
+.comment-close {
+  border: 0;
+  background: transparent;
+  color: #fff;
+  font-size: 26px;
+}
+
+.comment-list {
+  min-height: 100px;
+  overflow-y: auto;
+  padding: 12px 0;
+}
+
+.comment-empty {
+  padding: 20px 5px;
+  color: #888;
+  text-align: center;
+  font-size: 12px;
+}
+
+.comment-item {
+  display: flex;
+  gap: 9px;
+  margin-bottom: 14px;
+}
+
+.comment-avatar {
+  width: 34px;
+  height: 34px;
+  flex: 0 0 34px;
+  border-radius: 50%;
+  object-fit: cover;
+}
+
+.comment-body {
+  min-width: 0;
+  flex: 1;
+}
+
+.comment-author {
+  margin-bottom: 4px;
+  color: var(--gold);
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.comment-content {
+  color: #eee;
+  font-size: 13px;
+  line-height: 1.45;
+  overflow-wrap: anywhere;
+}
+
+.comment-meta {
+  display: flex;
+  gap: 12px;
+  margin-top: 5px;
+  color: #777;
+  font-size: 10px;
+}
+
+.comment-delete {
+  border: 0;
+  background: transparent;
+  color: #d6a900;
+  font-size: 10px;
+}
+
+.comment-status {
+  min-height: 17px;
+  color: var(--gold);
+  font-size: 11px;
+}
+
+.comment-form {
+  display: flex;
+  gap: 8px;
+  padding-top: 9px;
+  border-top: 1px solid #292929;
+}
+
+.comment-form input {
+  min-width: 0;
+  flex: 1;
+  padding: 11px 12px;
+  border: 1px solid #333;
+  border-radius: 20px;
+  outline: none;
+  background: #171717;
+  color: #fff;
+  font-size: 13px;
+}
+
+.comment-form input:focus {
+  border-color: var(--gold);
+}
+
+.comment-send {
+  width: 42px;
+  border: 0;
+  border-radius: 50%;
+  background: var(--gold);
+  color: #111;
+  font-weight: 700;
+}
+
+/* LIGHTBOX FOTO */
+.image-lightbox {
+  position: fixed;
+  inset: 0;
+  z-index: 100001;
+  display: none;
+  align-items: center;
+  justify-content: center;
+  padding: 45px 12px;
+  background: rgba(0,0,0,.96);
+}
+
+.image-lightbox.show {
+  display: flex;
+}
+
+.image-lightbox img {
+  display: block;
+  max-width: 100%;
+  max-height: 88vh;
+  object-fit: contain;
+}
+
+.lightbox-close {
+  position: absolute;
+  top: 12px;
+  right: 15px;
+  width: 40px;
+  height: 40px;
+  border: 1px solid #555;
+  border-radius: 50%;
+  background: #111;
+  color: #fff;
+  font-size: 27px;
+}
+
+/* STORY PICKER DAN STORY VIEWER */
+.story-picker-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 100002;
+  display: none;
+  align-items: flex-end;
+  justify-content: center;
+  background: rgba(0,0,0,.8);
+}
+
+.story-picker-overlay.show {
+  display: flex;
+}
+
+.story-picker-panel {
+  width: 100%;
+  max-width: 600px;
+  padding: 16px;
+  border: 1px solid #493c16;
+  border-bottom: 0;
+  border-radius: 22px 22px 0 0;
+  background: #0b0b0b;
+}
+
+.story-picker-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 12px;
+}
+
+.story-picker-head strong {
+  color: var(--gold);
+  font-size: 17px;
+}
+
+.story-picker-head button {
+  border: 0;
+  background: transparent;
+  color: #fff;
+  font-size: 26px;
+}
+
+.story-picker-panel p {
+  margin-bottom: 12px;
+  color: #aaa;
+  font-size: 12px;
+  line-height: 1.5;
+}
+
+.story-picker-panel input[type="file"],
+.story-picker-panel input[type="text"] {
+  width: 100%;
+  margin: 7px 0;
+  padding: 11px;
+  border: 1px solid #333;
+  border-radius: 10px;
+  background: #151515;
+  color: #ddd;
+}
+
+#storyPreviewBox {
+  max-height: 260px;
+  overflow: hidden;
+}
+
+#storyPreviewBox img,
+#storyPreviewBox video {
+  display: block;
+  max-width: 100%;
+  max-height: 250px;
+  margin: 8px auto;
+  object-fit: contain;
+}
+
+#storyPublishButton {
+  width: 100%;
+  margin-top: 12px;
+  padding: 13px;
+  border: 0;
+  border-radius: 12px;
+  background: var(--gold);
+  color: #111;
+  font-weight: 800;
+}
+
+.story-viewer {
+  position: fixed;
+  inset: 0;
+  z-index: 100003;
+  display: none;
+  overflow: hidden;
+  background: #000;
+}
+
+.story-viewer.show {
+  display: block;
+}
+
+.story-viewer-top {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 3;
+  padding: 12px;
+  background: linear-gradient(rgba(0,0,0,.65), transparent);
+}
+
+.story-progress {
+  height: 3px;
+  margin-bottom: 12px;
+  border-radius: 5px;
+  background: var(--gold);
+  transform-origin: left;
+}
+
+.story-viewer-user {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+}
+
+.story-viewer-user img {
+  width: 34px;
+  height: 34px;
+  border: 1px solid var(--gold);
+  border-radius: 50%;
+  object-fit: cover;
+}
+
+.story-viewer-user strong {
+  flex: 1;
+  color: #fff;
+  font-size: 13px;
+}
+
+.story-viewer-user button {
+  border: 0;
+  background: transparent;
+  color: #fff;
+  font-size: 28px;
+}
+
+.story-viewer-media {
+  width: 100%;
+  height: 100%;
+  display: grid;
+  place-items: center;
+}
+
+.story-viewer-media img,
+.story-viewer-media video {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+.story-viewer-caption {
+  position: absolute;
+  right: 15px;
+  bottom: 35px;
+  left: 15px;
+  z-index: 3;
+  color: #fff;
+  text-align: center;
+  font-size: 14px;
+  text-shadow: 0 1px 5px #000;
+}
+
+.story-prev,
+.story-next {
+  position: absolute;
+  top: 18%;
+  bottom: 12%;
+  z-index: 2;
+  width: 30%;
+  border: 0;
+  background: transparent;
+}
+
+.story-prev { left: 0; }
+.story-next { right: 0; }
+
+/* NAVIGASI BAWAH */
+.bottom-nav {
+  position: fixed;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  z-index: 500;
+  width: 100%;
+  max-width: 430px;
+  min-height: 68px;
+  margin: 0 auto;
+  padding: 7px 5px calc(7px + env(safe-area-inset-bottom));
+  display: flex;
+  align-items: center;
+  justify-content: space-around;
+  gap: 2px;
+  border-top: 1px solid #292929;
+  background: rgba(7,7,7,.98);
+}
+
+.nav-item,
+.nav-create {
+  min-width: 0;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 3px;
+  border: 0;
+  background: transparent;
+  color: #888;
+  text-decoration: none;
+}
+
+.nav-item span {
+  font-size: 20px;
+  line-height: 1.2;
+}
+
+.nav-item small,
+.nav-create small {
+  font-size: 9px;
+  color: inherit;
+}
+
+.nav-item.active {
+  color: var(--gold);
+}
+
+.nav-create {
+  color: #aaa;
+}
+
+.nav-create-btn {
+  width: 34px;
+  height: 31px;
+  display: grid;
+  place-items: center;
+  border: 1px solid #666;
+  border-radius: 10px;
+  background: #111;
+  color: var(--gold);
+  font-size: 23px;
+  line-height: 1;
+}
+
+.nav-create:active .nav-create-btn {
+  transform: scale(.94);
+}
+
+/* RESPONSIVE */
+@media (min-width: 600px) {
+  .app {
+    border-right: 1px solid #1d1d1d;
+    border-left: 1px solid #1d1d1d;
+  }
+}
+
+@media (max-width: 360px) {
+  .feed {
+    padding-right: 8px;
+    padding-left: 8px;
+  }
+
+  .post-card {
+    padding: 10px;
+  }
+
+  .post-card .actions button {
+    gap: 3px;
+    padding-right: 2px;
+    padding-left: 2px;
+  }
+
+  .post-card .actions button span {
+    font-size: 9px;
+  }
+
+  .nav-item small,
+  .nav-create small {
+    font-size: 8px;
+  }
+}
+
+/* =====================================
+   MENU TITIK TIGA - INDEX SAMA DENGAN FOTO
+   ===================================== */
+
+.user-actions {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.more {
+  width: 34px;
+  height: 34px;
+  border: 1px solid #444;
+  border-radius: 50%;
+  background: #111;
+  color: #ffc400;
+  font-size: 23px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.more:hover {
+  background: #222;
+}
+
+/* Kotak menu */
+.image-menu {
+  position: absolute;
+  top: 45px;
+  right: 0;
+  z-index: 100;
+  min-width: 150px;
+  padding: 6px;
+  background: #111;
+  border: 1px solid #ffc400;
+  border-radius: 10px;
+  box-shadow: 0 5px 18px rgba(0, 0, 0, 0.7);
+}
+
+/* Tombol menu */
+.image-menu button {
+  display: block;
+  width: 100%;
+  padding: 11px 14px;
+  border: 0;
+  border-radius: 6px;
+  background: transparent;
+  color: #fff;
+  text-align: left;
+  font-size: 14px;
+  cursor: pointer;
+}
+
+.image-menu button:hover {
+  background: #292929;
+}
+
+/* Tombol hapus */
+.image-menu button:first-child {
+  color: #ff5252;
+}
+
+/* Tombol batal */
+.image-menu button:last-child {
+  color: #ffc400;
+}
+
+/* MENU TITIK TIGA - POST */
+.post-menu-popup {
+  position: fixed;
+  z-index: 99999;
+  width: 125px;
+  min-width: 125px;
+  padding: 4px 0;
+  background: #111;
+  border: 1px solid #303020;
+  border-radius: 10px;
+  box-shadow: 0 5px 14px rgba(0,0,0,.4);
+}
+
+.post-menu-popup button {
+  display: block;
+  width: 100%;
+  padding: 8px 11px;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  color: #eee;
+  text-align: left;
+  font-size: 11px;
+  font-weight: 400;
+  cursor: pointer;
+}
+
+.post-menu-popup button:active {
+  background: #252525;
+}
+
+.post-menu-popup .delete-option {
+  color: #e98282;
+}
+
+/* HILANGKAN BULATAN TOMBOL TITIK TIGA */
+.post-card .more,
+.user-actions .more {
+  width: 28px;
+  height: 30px;
+  border: none !important;
+  border-radius: 0 !important;
+  background: transparent !important;
+  box-shadow: none !important;
+  color: #aaa;
+  font-size: 22px;
+}
+
+.post-card .more:hover,
+.user-actions .more:hover {
+  background: transparent !important;
+}
+
+/* =====================================
+   IKON HEADER PENCARIAN DAN NOTIFIKASI
+===================================== */
+
+.header-icons {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 5px;
+}
+
+.header-icons button {
+  margin: 0;
+}
+
+.header-notification {
+  position: relative; /* INI PERBAIKAN UTAMA */
+  width: 38px;
+  height: 38px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 8px;
+  border: 1px solid #493c16;
+  border-radius: 50%;
+  background: #17130a;
+  color: #ffc400;
+  cursor: pointer;
+  flex-shrink: 0;
+}
+
+.header-notification svg {
+  width: 17px;
+  height: 17px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.header-notification:active {
+  transform: scale(.92);
+}
+
+/* ANGKA NOTIFIKASI */
+#notificationBadge {
+  position: absolute;
+  top: -4px;
+  right: -4px;
+  min-width: 17px;
+  height: 17px;
+  padding: 0 4px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid #050505;
+  border-radius: 50px;
+  background: #ff3030;
+  color: #fff;
+  font-size: 10px;
+  font-weight: bold;
+}
+
+#notificationBadge[hidden] {
+  display: none !important;
+}
+
+/* =====================================
+   MODAL NOTIFIKASI
+===================================== */
+
+.feature-modal {
+  position: fixed;
+  inset: 0;
+  z-index: 100010;
+  display: none;
+  align-items: center;
+  justify-content: center;
+  padding: 18px;
+  background: rgba(0, 0, 0, .82);
+}
+
+.feature-modal-content {
+  width: 100%;
+  max-width: 420px;
+  max-height: 80vh;
+  overflow-y: auto;
+  border: 1px solid #493c16;
+  border-radius: 16px;
+  background: #0b0b0b;
+  box-shadow: 0 8px 30px rgba(0, 0, 0, .7);
+}
+
+.notifications-content {
+  width: 100%;
+}
+
+.feature-modal-header {
+  position: sticky;
+  top: 0;
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 15px;
+  border-bottom: 1px solid #292929;
+  background: #0b0b0b;
+}
+
+.feature-modal-header h3 {
+  color: #ffc400;
+  font-size: 16px;
+}
+
+.feature-modal-header button {
+  width: 32px;
+  height: 32px;
+  border: 1px solid #493c16;
+  border-radius: 50%;
+  background: #17130a;
+  color: #ffc400;
+  font-size: 19px;
+}
+
+/* ISI NOTIFIKASI */
+.notifications-list {
+  padding: 12px;
+}
+
+.notification-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  padding: 13px 8px;
+  border-bottom: 1px solid #292929;
+}
+
+.notification-icon {
+  width: 38px;
+  height: 38px;
+  min-width: 38px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  background: #29220b;
+  color: #ffc400;
+  font-size: 18px;
+}
+
+.notification-text {
+  flex: 1;
+  color: #fff;
+  font-size: 13px;
+  line-height: 1.5;
+}
+
+.notification-time {
+  margin-top: 4px;
+  color: #999;
+  font-size: 11px;
+}
+
+.notification-unread {
+  background: rgba(255, 196, 0, .07);
+}
+
+.notifications-empty {
+  padding: 25px 10px;
+  color: #999;
+  text-align: center;
+  font-size: 13px;
+}
+
+/* PENANDA PILIHAN MASUK / DAFTAR */
+.auth-actions button.auth-active {
+  background: #ffc400 !important;
+  color: #050505 !important;
+  border-color: #ffc400 !important;
+}
+
+/* INPUT KATA SANDI DAN TOMBOL MATA */
+.password-wrapper {
+  position: relative;
+  width: 100%;
+}
+
+.password-wrapper input {
+  width: 100%;
+  padding-right: 48px;
+}
+
+.password-toggle {
+  position: absolute;
+  right: 10px;
+  top: 50%;
+  transform: translateY(-50%);
+  border: none;
+  background: transparent;
+  color: #ffc400;
+  cursor: pointer;
+  font-size: 19px;
+}
+
+/* RAPikan tombol login dan daftar */
+.auth-actions {
+  display: flex;
+  gap: 12px;
+  width: 100%;
+}
+
+.auth-actions button {
+  flex: 1;
+  min-width: 0;
+  min-height: 54px;
+  padding: 12px;
+  border-radius: 12px;
+  font-size: 16px;
+}
+
+/* Lupa kata sandi sebagai tulisan kecil */
+.forgot-password {
+  display: block;
+  width: auto;
+  min-height: auto;
+  margin: 12px 0 20px auto;
+  padding: 6px 0;
+  border: none;
+  background: transparent;
+  color: #ffc400;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+/* POPUP KONFIRMASI LUPA KATA SANDI */
+.reset-notice-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 100001;
+  display: none;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  background: rgba(0,0,0,.82);
+  backdrop-filter: blur(4px);
+}
+
+.reset-notice-overlay.show {
+  display: flex;
+}
+
+.reset-notice-box {
+  width: 100%;
+  max-width: 360px;
+  padding: 25px 20px;
+  text-align: center;
+  background: #101010;
+  border: 1px solid #ffc400;
+  border-radius: 20px;
+  color: #fff;
+  box-shadow: 0 10px 35px rgba(0,0,0,.6);
+}
+
+.reset-notice-icon {
+  font-size: 42px;
+  margin-bottom: 12px;
+}
+
+.reset-notice-box h3 {
+  color: #ffc400;
+  font-size: 19px;
+  margin: 0 0 12px;
+}
+
+.reset-notice-box p {
+  color: #ccc;
+  font-size: 13px;
+  line-height: 1.6;
+  margin: 0 0 18px;
+  overflow-wrap: anywhere;
+}
+
+.reset-notice-box button {
+  width: 100%;
+  padding: 12px;
+  border: 0;
+  border-radius: 11px;
+  background: #ffc400;
+  color: #111;
+  font-size: 14px;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+/* POST FULL WIDTH - PINGGIRAN RAPAT */
+
+.app {
+  width: 100%;
+  max-width: 100%;
+}
+
+.feed {
+  display: block;
+  width: 100%;
+  padding: 4px 3px 18px;
+}
+
+.post-card {
+  display: block;
+  width: 100%;
+  margin: 6px 0;
+  padding: 13px 12px;
+  border-radius: 12px;
+  box-sizing: border-box;
+}
+
+/* Media tetap lebar */
+.post-card .post-media {
+  width: 100%;
+  max-height: 450px;
+}
+
+/* KARTU AKUN PROMOSI */
+.promotion-card {
+  display:flex;
+  align-items:center;
+  gap:12px;
+  margin:12px 0;
+  padding:14px;
+  background:#101010;
+  border:1px solid rgba(255,196,0,.55);
+  border-radius:15px;
+  color:#fff;
+}
+
+.promotion-card .promotion-avatar {
+  width:48px;
+  height:48px;
+  border-radius:50%;
+  object-fit:cover;
+}
+
+.promotion-card .promotion-info {
+  flex:1;
+  min-width:0;
+}
+
+.promotion-card .promotion-info strong {
+  display:block;
+  color:#fff;
+}
+
+.promotion-card .promotion-info small {
+  color:#ffc400;
+  font-size:11px;
+}
+
+.promotion-card .promotion-follow {
+  background:#ffc400;
+  color:#111;
+  border:0;
+  border-radius:20px;
+  padding:9px 12px;
+  font-weight:bold;
+}
+
+/* =====================================
+   UKURAN TOMBOL POST LEBIH RINGKAS
+   LOVE - KOMENTAR - SHARE - SIMPAN
+===================================== */
+
+.post-card .actions {
+  gap: 2px;
+  padding-top: 7px;
+}
+
+.post-card .actions button {
+  flex: 1 1 0;
+  min-width: 0;
+  gap: 4px;
+  padding: 5px 2px;
+}
+
+.post-card .actions .action-icon {
+  width: 18px;
+  height: 18px;
+  flex-shrink: 0;
+}
+
+.post-card .actions button span {
+  font-size: 9px;
+  line-height: 1.2;
+}
+
+/* TOMBOL IKUTI LEBIH KECIL */
+.post-card .follow-btn,
+.user-actions .follow-btn {
+  padding: 5px 9px;
+  font-size: 10px;
+  border-radius: 18px;
+}
+
+/* TOMBOL IKUTI KARTU PROMOSI */
+.promotion-card .promotion-follow {
+  padding: 7px 10px;
+  font-size: 11px;
+}
+
+/* HP LAYAR KECIL */
+@media (max-width: 360px) {
+  .post-card .actions button {
+    gap: 3px;
+    padding: 5px 1px;
+  }
+
+  .post-card .actions .action-icon {
+    width: 17px;
+    height: 17px;
+  }
+
+  .post-card .actions button span {
+    font-size: 8px;
+  }
+}
+
+.create-overlay,.auth-overlay{
+  position:fixed;inset:0;background:rgba(0,0,0,.78);
+  backdrop-filter:blur(3px);display:none;align-items:flex-end;
+  justify-content:center;z-index:99999
+}
+.create-overlay.show,.auth-overlay.show{display:flex}
+.create-panel,.auth-panel{
+  width:100%;max-width:600px;max-height:82vh;overflow-y:auto;
+  background:#080808;border:1px solid rgba(255,196,0,.45);
+  border-bottom:0;border-radius:24px 24px 0 0;
+  padding:12px 16px 20px;color:#fff;
+  animation:slideUp .22s ease
+}
+@keyframes slideUp{
+  from{transform:translateY(100%)}
+  to{transform:translateY(0)}
+}
+.create-handle{
+  width:32px;height:4px;background:#ffc400;
+  border-radius:10px;margin:0 auto 18px
+}
+.create-heading{display:flex;align-items:center;gap:12px;margin-bottom:15px}
+.create-heading-icon{width:40px;height:40px;flex-shrink:0;color:#ffc400}
+.create-title{font-size:20px;line-height:1.2;font-weight:800;margin:0}
+.gold{color:#ffc400}
+.create-subtitle{display:none}
+.create-options{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px}
+.create-option{
+  min-height:105px;padding:9px 4px;border-radius:16px;
+  background:#111;border:1px solid #39321b;color:#fff;
+  display:flex;flex-direction:column;align-items:center;
+  justify-content:center;text-align:center;cursor:pointer
+}
+.create-option.selected{border-color:#ffc400;background:#191506}
+.option-icon{width:34px;height:34px;color:#ffc400;margin-bottom:7px}
+.create-option strong{font-size:15px;margin-bottom:4px}
+.create-option small{font-size:10px;color:#aaa;line-height:1.3}
+.create-cancel{
+  width:100%;padding:10px;margin-top:14px;
+  border:1px solid #ffc400;border-radius:14px;
+  background:#050505;color:#ffc400;font-weight:700;
+  font-size:14px;cursor:pointer
+}
+.post-editor{display:none;margin-top:12px}
+.post-editor.show{display:block}
+.editor-back{
+  border:0;background:none;color:#ffc400;
+  margin:0 0 14px;padding:0;font-size:14px
+}
+.post-editor textarea,.auth-panel input{
+  display:block;width:100%;box-sizing:border-box;
+  background:#191919;color:#fff;border:1px solid #383838;
+  border-radius:12px;padding:13px;font:15px Arial;outline:none
+}
+.post-editor textarea{min-height:120px;resize:vertical}
+.post-editor textarea:focus,.auth-panel input:focus{border-color:#ffc400}
+.media-picker{display:none;margin-top:14px}
+.media-picker.show{display:block}
+.media-picker input{width:100%;color:#ccc;padding:12px 0}
+.media-preview{
+  display:none;width:100%;max-height:300px;
+  object-fit:contain;background:#080808;
+  border-radius:12px;margin-top:10px
+}
+.media-preview.show{display:block}
+.editor-note,.auth-note{
+  font-size:12px;color:#999;margin-top:9px;line-height:1.5
+}
+.create-main-btn{
+  width:100%;padding:14px;margin-top:16px;
+  background:#ffc400;color:#111;border:0;
+  border-radius:12px;font-size:15px;font-weight:bold
+}
+.create-main-btn:disabled{opacity:.6}
+.editor-title{font-size:18px;font-weight:bold;margin-bottom:12px}
+.auth-panel h2{font-size:20px;margin:4px 0 8px}
+.auth-panel input{margin-top:10px}
+.auth-actions{display:flex;gap:9px;margin-top:14px}
+.auth-actions button{
+  flex:1;padding:12px;border-radius:10px;
+  border:1px solid #ffc400;background:#ffc400;
+  color:#111;font-weight:bold
+}
+.auth-actions .secondary{background:#111;color:#ffc400}
+.auth-status{font-size:12px;color:#ffc400;margin-top:12px;min-height:16px}
+.post-card[data-supabase-post="true"]{border-color:#292929}
+.post-card .post-media{
+  display:block;width:100%;max-height:450px;
+  object-fit:contain;background:#080808;
+  border-radius:12px;margin:10px 0
+}
+.post-card video.post-media{height:auto}
+.nav-create{color:#bdbdbd}
+.nav-create small{color:#bdbdbd}
+.nav-create-btn{
+  width:38px;height:38px;border:1.5px solid #555;
+  background:#080808;color:#bdbdbd;font-size:25px;
+  transition:.2s ease
+}
+.nav-create.is-active,.nav-create.is-active small{color:#ffc400}
+.nav-create.is-active .nav-create-btn{
+  background:#ffc400;color:#000;border-color:#ffc400
+}
+.post-card .actions button:disabled{opacity:.65}
+  /* TOMBOL SIMPAN POSTINGAN */
+.post-card .actions .save-post-btn{
+  color:#ffc400;
+}
+
+.post-card .actions .save-post-btn .action-icon{
+  width:21px;
+  height:21px;
+}
+
+.post-card .actions .save-post-btn.saved{
+  color:#ffc400;
+}
+
+.post-card .actions .save-post-btn.saved .action-icon{
+  fill:#ffc400;
+}
+
+.post-card .actions .save-post-btn.saved span{
+  color:#ffc400;
+}
+@media(max-width:420px){
+  .create-panel,.auth-panel{padding:12px 13px 18px}
+  .create-option{min-height:100px}
+}
+.post-card .actions{
+  display:flex;align-items:center;justify-content:space-between;gap:5px
+}
+.post-card .actions button{
+  display:inline-flex;align-items:center;justify-content:center;
+  gap:6px;padding:5px 4px;background:transparent;
+  border:0;color:#ffc400;cursor:pointer;
+  -webkit-tap-highlight-color:transparent
+}
+.post-card .actions .action-icon{
+  width:22px;height:22px;flex-shrink:0;color:#ffc400;
+  fill:none;transition:transform .2s ease,color .2s ease
+}
+.post-card .actions button span{color:#ccc;font-size:11px}
+.post-card .actions button.liked .action-icon{
+  fill:#ffc400;color:#ffc400;transform:scale(1.08)
+}
+.post-card .actions button.liked span{color:#ffc400}
+.post-card .actions button:active{transform:scale(.95)}
+.follow-btn:disabled{opacity:.55;cursor:not-allowed}
+
+/* STORY VIEWER: progress animasi dan kontrol jeda */
+.story-progress { display:flex; width:100%; gap:4px; padding:8px 10px; box-sizing:border-box; }
+.story-progress-bar { flex:1; height:3px; background:rgba(255,255,255,.35); border-radius:10px; overflow:hidden; position:relative; }
+.story-progress-fill { display:block; width:0; height:100%; background:#ffc400; border-radius:10px; }
+.story-progress-fill.completed { width:100%; }
+.story-viewer-media { touch-action: manipulation; }
+.story-viewer-user .story-delete-btn{
+  margin-left:auto !important;
+  display:inline-flex !important; align-items:center !important; justify-content:center !important;
+  gap:7px !important; min-height:36px !important; padding:0 13px !important;
+  border:1px solid rgba(255,196,0,.78) !important;
+  border-radius:999px !important;
+  background:rgba(255,196,0,.10) !important;
+  color:#ffd54a !important; font-size:13px !important; line-height:1 !important;
+  font-weight:800 !important; letter-spacing:.2px !important;
+  box-shadow:0 3px 12px rgba(0,0,0,.38),inset 0 1px 0 rgba(255,255,255,.10) !important;
+  cursor:pointer !important; white-space:nowrap !important;
+  transition:transform .18s ease,background .18s ease,box-shadow .18s ease !important;
+}
+/* Atribut hidden harus tetap menyembunyikan tombol pada Story orang lain. */
+.story-viewer-user .story-delete-btn[hidden]{display:none !important;}
+.story-viewer-user .story-delete-btn::before{content:"♲";font-size:15px;color:#ffd54a}
+.story-viewer-user .story-delete-btn:active{transform:scale(.94) !important;background:rgba(255,196,0,.22) !important}
+.story-viewer-user .story-delete-btn:disabled{opacity:.55 !important;cursor:not-allowed !important}
+@media (hover:hover){.story-viewer-user .story-delete-btn:hover{background:rgba(255,196,0,.20) !important;box-shadow:0 4px 16px rgba(255,196,0,.16) !important}}
+
+/* KARTU PROMOSI AKUN - TATA LETAK MINIMALIS */
+.promotion-card{
+  display:block!important;width:100%;box-sizing:border-box;
+  margin:12px 0 16px;padding:14px!important;
+  background:#0d0d0d!important;border:1px solid #292929!important;
+  border-radius:16px!important;color:#fff;overflow:hidden
+}
+.promotion-heading{font-size:12px;font-weight:800;letter-spacing:.45px;color:#aaa;margin:0 0 13px}
+.promotion-main{display:flex;align-items:center;gap:12px;min-width:0}
+.promotion-avatar{width:66px!important;height:66px!important;flex:0 0 66px;object-fit:cover;border-radius:50%;border:2px solid #ffc400;padding:2px;background:#080808}
+.promotion-info{flex:1;min-width:0;display:flex;flex-direction:column;gap:4px;cursor:pointer}
+.promotion-name{font-size:15px;font-weight:800;color:#fff;overflow-wrap:anywhere}
+.promotion-username{font-size:11px;color:#aaa}
+.promotion-bio{font-size:11px;line-height:1.4;color:#bdbdbd;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.promotion-follow{flex:0 0 auto;min-width:76px;padding:8px 11px!important;border:0!important;border-radius:9px!important;background:#ffc400!important;color:#111!important;font-size:12px!important;font-weight:800!important}
+.promotion-divider{height:1px;background:#292929;margin:13px 0 10px}
+.promotion-stats{display:flex;gap:26px;align-items:center;flex-wrap:nowrap;min-width:0}
+.promotion-stat{display:flex;gap:5px;align-items:baseline;font-size:12px;color:#aaa}
+.promotion-stat strong{font-size:14px;color:#fff}
+.promotion-cta{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:13px;padding-top:12px;border-top:1px solid #292929}
+.promotion-cta-text{font-size:11px;line-height:1.45;color:#bdbdbd;flex:1}
+.promotion-cta-text strong{display:block;color:#fff;font-size:12px;margin-bottom:2px}
+.promotion-start{flex:0 0 auto;padding:8px 10px;border:1px solid #ffc400;border-radius:9px;background:transparent;color:#ffc400;font-size:11px;font-weight:800;white-space:nowrap;cursor:pointer}
+@media(max-width:360px){.promotion-card{padding:11px!important}.promotion-avatar{width:56px!important;height:56px!important;flex-basis:56px}.promotion-follow{min-width:65px;padding:7px 8px!important}.promotion-cta{align-items:flex-start;flex-direction:column}.promotion-start{align-self:flex-end}}
+
+.promotion-stats .promotion-follow{margin-left:auto;align-self:center}
+
+/* ==============================
+   PILIH KATEGORI POSTINGAN
+============================== */
+.category-picker {
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+  margin: 14px 0 18px;
+}
+
+.category-picker label {
+  color: #ffc400;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.category-picker select {
+  width: 100%;
+  padding: 13px 14px;
+  background: #111;
+  color: #fff;
+  border: 1px solid #806500;
+  border-radius: 9px;
+  font-size: 15px;
+  outline: none;
+}
+
+.category-picker select:focus {
+  border-color: #ffc400;
+  box-shadow: 0 0 0 2px rgba(255, 196, 0, 0.15);
+}
+
+/* LABEL KATEGORI POSTINGAN */
+.post-category {
+  display: inline-block;
+  width: fit-content;
+  margin: 10px 0;
+  padding: 6px 11px;
+  color: #ffc400;
+  background: #171300;
+  border: 1px solid #806500;
+  border-radius: 20px;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+/* PERBAIKAN FOTO STORY AGAR SELALU BULAT */
+.story-item .story-avatar {
+  position: relative;
+  width: 58px !important;
+  height: 58px !important;
+  min-width: 58px;
+  min-height: 58px;
+  flex: 0 0 58px;
+  box-sizing: border-box;
+  overflow: hidden !important;
+  border-radius: 50% !important;
+  padding: 3px;
+}
+
+.story-item .story-avatar img {
+  display: block;
+  width: 100% !important;
+  height: 100% !important;
+  min-width: 0;
+  min-height: 0;
+  max-width: 100%;
+  max-height: 100%;
+  object-fit: cover !important;
+  object-position: center;
+  border-radius: 50% !important;
+}
+
+/* KATEGORI DI SAMPING TOMBOL IKUTI */
+.post-card .post-category {
+  display: inline-flex;
+  align-items: center;
+  width: auto;
+  margin: 0;
+  padding: 5px 8px;
+  border-radius: 16px;
+  font-size: 10px;
+  white-space: nowrap;
+}
+
+.split-letter {
+  background: linear-gradient(to right, #ffc400 50%, #ffffff 50%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+/* =====================================
+   FINAL OVERRIDE - HEADER DAN FOTO PROFIL SAE
+   Mencegah tombol/foto profil header tampil ganda.
+   ===================================== */
+.header-icons {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 8px;
+}
+
+.header-icons > .profile-icon:not(:last-of-type) {
+  display: none !important;
+}
+
+.header-icons > .profile-icon {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 38px;
+  height: 38px;
+  min-width: 38px;
+  max-width: 38px;
+  padding: 0;
+  flex: 0 0 38px;
+  overflow: hidden;
+  border: 1px solid #333;
+  border-radius: 50%;
+  background: #111;
+  color: #ffc400;
+}
+
+.header-icons > .profile-icon img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  max-width: 100%;
+  max-height: 100%;
+  object-fit: cover;
+  border-radius: 50%;
+}
+
+.header-icons > .profile-icon img ~ img {
+  display: none !important;
+}
+
+.header-icons > .profile-icon::before,
+.header-icons > .profile-icon::after {
+  content: none !important;
+}
+
+/* =====================================
+   LOGO + CATEGORY BAR DI BAWAH STORY
+===================================== */
+.split-letter {
+  background: linear-gradient(to right, #ffc400 50%, #ffffff 50%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+/* CATEGORY BAR DI BAWAH STORY */
+.category-bar { display:flex; gap:8px; overflow-x:auto; padding:12px 0 14px; margin:0 0 4px; scrollbar-width:none; -webkit-overflow-scrolling:touch; }
+.category-bar::-webkit-scrollbar { display:none; }
+.category-chip { flex:0 0 auto; border:1px solid #393939; background:#101010; color:#bdbdbd; border-radius:18px; padding:8px 14px; font-size:12px; font-weight:600; white-space:nowrap; cursor:pointer; transition:background .18s,border-color .18s,color .18s; }
+.category-chip.active { color:#080808; background:#ffc400; border-color:#ffc400; }
+.category-chip:focus-visible { outline:2px solid #ffc400; outline-offset:2px; }
+
+/* =========================================
+   KOMENTAR BOTTOM SHEET - RESPONSIVE / KEYBOARD
+   Tambahan aman: tidak mengubah gaya komponen lain.
+========================================= */
+.comment-overlay {
+  position: fixed;
+  inset: 0;
+  height: 100dvh;
+  min-height: 0;
+  padding-top: 18px;
+  box-sizing: border-box;
+  overflow: hidden;
+  overscroll-behavior: contain;
+}
+
+.comment-panel {
+  width: 100%;
+  max-width: 600px;
+  max-height: min(82dvh, 760px);
+  height: min(680px, 82dvh);
+  min-height: 240px;
+  display: flex;
+  flex-direction: column;
+  box-sizing: border-box;
+  padding: 10px 15px calc(12px + env(safe-area-inset-bottom));
+  overflow: hidden;
+  animation: commentSheetUp .22s ease-out;
+}
+
+@keyframes commentSheetUp {
+  from { transform: translateY(35px); opacity: .7; }
+  to { transform: translateY(0); opacity: 1; }
+}
+
+.comment-list {
+  flex: 1 1 auto;
+  min-height: 80px;
+  overscroll-behavior: contain;
+  -webkit-overflow-scrolling: touch;
+}
+
+.comment-status {
+  flex: 0 0 auto;
+}
+
+.comment-form {
+  flex: 0 0 auto;
+  padding-bottom: 2px;
+}
+
+.comment-form input {
+  min-height: 42px;
+  box-sizing: border-box;
+}
+
+.comment-send {
+  min-width: 42px;
+  min-height: 42px;
+  flex: 0 0 42px;
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+}
+
+.comment-send:disabled {
+  opacity: .55;
+  cursor: wait;
+}
+
+@media (max-height: 500px) {
+  .comment-panel {
+    height: 96dvh;
+    max-height: 96dvh;
+    min-height: 180px;
+  }
+  .comment-handle {
+    margin-bottom: 8px;
+  }
+  .comment-list {
+    min-height: 50px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .comment-panel { animation: none; }
+}
+
+
+/* Tombol hapus komentar */
+.comment-delete {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  margin-left: 10px;
+  padding: 3px 7px;
+  border: 1px solid rgba(214, 169, 0, .35);
+  border-radius: 6px;
+  background: rgba(214, 169, 0, .08);
+  color: #e0b52b;
+  font-size: 11px;
+  font-weight: 600;
+  cursor: pointer;
+}
+.comment-delete:active {
+  opacity: .65;
+}
+
+
+/* BULATAN HEADER 32PX */
+.header-icons > button {
+  width: 32px !important;
+  height: 32px !important;
+  min-width: 32px !important;
+  min-height: 32px !important;
+  flex: 0 0 32px !important;
+
+  border: 1px solid #b99524 !important;
+  border-radius: 50% !important;
+  background: #090909 !important;
+  color: #ffc400 !important;
+
+  padding: 0 !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  box-sizing: border-box !important;
+}
+
+.header-icons > button svg {
+  width: 17px !important;
+  height: 17px !important;
+  stroke: #ffc400 !important;
+}
+
+
+/* UKURAN IKON LIKE, KOMENTAR, SHARE */
+.post-card .actions svg.action-icon,
+.post-card .actions button svg,
+.post-card .actions .action-icon,
+.image-card .actions svg.action-icon,
+.image-card .actions button svg,
+.image-card .actions .action-icon,
+.video-card .actions svg.action-icon,
+.video-card .actions button svg,
+.video-card .actions .action-icon {
+  width: 16px !important;
+  height: 16px !important;
+  min-width: 16px !important;
+  min-height: 16px !important;
+  max-width: 16px !important;
+  max-height: 16px !important;
+  flex: 0 0 16px !important;
+  display: inline-block !important;
+}
+
+/* JARAK IKON DAN TULISAN */
+.post-card .actions button,
+.image-card .actions button,
+.video-card .actions button {
+  display: inline-flex !important;
+  align-items: center !important;
+  gap: 4px !important;
+}
+
+
+/* SAE HASHTAG */
+.sae-hashtag {
+    color: #e8c547;
+    font-weight: 700;
+    text-decoration: none;
+    cursor: pointer;
+}
+
+.sae-hashtag:hover {
+    color: #ffe58a;
+    text-decoration: underline;
+}
+
+
+/* =================================
+   SAE - UKURAN HASHTAG BERANDA
+================================= */
+
+.post-text .sae-hashtag,
+.post-text .sae-hashtag:visited,
+.post-text .sae-hashtag:hover {
+    font-size: 12px !important;
+    font-weight: 500 !important;
+    line-height: inherit !important;
+    color: #e8c547 !important;
+    text-decoration: none !important;
+}
