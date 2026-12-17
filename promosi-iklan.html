@@ -1,0 +1,739 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#050505">
+  <title>Promosi Iklan - SHARE POST</title>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <style>
+    :root{
+      --gold:#ffc400;--gold2:#e0a900;--bg:#050505;--panel:#101010;--panel2:#0b0b0b;
+      --line:#292929;--muted:#a5a5a5;--white:#f7f7f7;--red:#ff5656;--green:#35cf83;
+      --radius:17px;
+    }
+    *{box-sizing:border-box;margin:0;padding:0}
+    body{background:var(--bg);color:var(--white);font-family:Arial,Helvetica,sans-serif;min-height:100vh;padding-bottom:35px}
+    button,input,select{font:inherit}
+    button{cursor:pointer}
+    .topbar{height:64px;display:flex;align-items:center;justify-content:space-between;padding:0 18px;border-bottom:1px solid #202020;background:#080808;position:sticky;top:0;z-index:20}
+    .brand{font-weight:900;letter-spacing:.5px;font-size:19px}.brand span{color:var(--gold)}
+    .top-actions{display:flex;gap:9px;align-items:center}
+    .icon-btn{width:38px;height:38px;border-radius:50%;border:1px solid #353535;background:#111;color:var(--gold);font-size:17px}
+    .page{width:100%;max-width:1100px;margin:0 auto;padding:20px 18px 50px}
+    .heading{margin:4px 0 18px}.eyebrow{color:var(--gold);font-size:11px;font-weight:800;letter-spacing:2px;text-transform:uppercase;margin-bottom:7px}
+    h1{font-size:25px;line-height:1.2;margin-bottom:7px}.subtitle{color:var(--muted);font-size:13px;line-height:1.6}
+    .grid{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:14px}
+    .card{background:linear-gradient(145deg,#121212,#0b0b0b);border:1px solid var(--line);border-radius:var(--radius);padding:17px;min-width:0}
+    .balance-card{grid-column:span 5;border-color:#665000;background:linear-gradient(135deg,#1c1705,#0d0d0d 75%)}
+    .quick-card{grid-column:span 7}
+    .section-card{grid-column:span 6}
+    .full-card{grid-column:1/-1}
+    .card-title{font-size:14px;font-weight:800;margin-bottom:13px;display:flex;align-items:center;justify-content:space-between;gap:8px}
+    .muted{color:var(--muted)}.small{font-size:11px;color:var(--muted);line-height:1.5}
+    .balance-label{font-size:12px;color:#d9c77e}.balance-value{font-size:31px;font-weight:900;color:var(--gold);margin:8px 0 5px;overflow-wrap:anywhere}
+    .balance-sub{font-size:11px;color:#b6a66b}
+    .rate-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:9px}
+    .rate{background:#090909;border:1px solid #282828;border-radius:12px;padding:12px}
+    .rate b{display:block;color:var(--gold);font-size:16px;margin-bottom:5px}.rate span{font-size:10px;color:var(--muted)}
+    .btn{border:0;border-radius:10px;padding:11px 14px;font-size:12px;font-weight:800;transition:.15s}
+    .btn-gold{background:var(--gold);color:#090909}.btn-gold:hover{background:#ffda4a}
+    .btn-dark{background:#191919;color:#eee;border:1px solid #3a3a3a}
+    .btn-red{background:#351313;color:#ff7777;border:1px solid #6a2929}
+    .btn:disabled{opacity:.45;cursor:not-allowed}
+    .btn-row{display:flex;gap:8px;flex-wrap:wrap;margin-top:13px}
+    .field{margin-bottom:13px}.field label{display:block;font-size:11px;color:#cfcfcf;margin-bottom:7px;font-weight:700}
+    .field input,.field select{width:100%;background:#080808;border:1px solid #343434;border-radius:10px;color:#fff;padding:12px 12px;outline:none;min-height:43px}
+    .field input:focus,.field select:focus{border-color:var(--gold)}
+    .field input::placeholder{color:#666}
+    .form-grid{display:grid;grid-template-columns:1fr 1fr;gap:11px}
+    .note{background:#171300;border:1px solid #4e3d00;border-radius:11px;padding:11px;color:#d7c77e;font-size:11px;line-height:1.6;margin:10px 0}
+    .status{display:inline-flex;align-items:center;border-radius:30px;padding:5px 9px;font-size:10px;font-weight:800;background:#242424;color:#ddd;white-space:nowrap}
+    .status.active{background:#103322;color:#6ff0ad}.status.paused{background:#30290e;color:#ffdc65}
+    .status.completed,.status.stopped,.status.rejected{background:#351919;color:#ff8888}
+    .status.pending,.status.pending_upload{background:#30290e;color:#ffdc65}
+    .status.insufficient_balance{background:#351919;color:#ff9999}
+    .list{display:flex;flex-direction:column;gap:10px}
+    .item{border:1px solid #292929;background:#090909;border-radius:13px;padding:13px}
+    .item-head{display:flex;align-items:flex-start;justify-content:space-between;gap:10px;margin-bottom:9px}
+    .item-name{font-size:13px;font-weight:800;overflow-wrap:anywhere}
+    .item-meta{display:flex;gap:12px;flex-wrap:wrap;color:var(--muted);font-size:10px;line-height:1.7}
+    .item-actions{display:flex;gap:7px;flex-wrap:wrap;margin-top:10px}
+    .item-actions .btn{padding:8px 10px;font-size:10px}
+    .empty{border:1px dashed #373737;border-radius:12px;padding:22px;text-align:center;color:#888;font-size:12px;line-height:1.6}
+    .modal{position:fixed;inset:0;background:#000c;display:none;align-items:center;justify-content:center;padding:16px;z-index:50;overflow:auto}
+    .modal.show{display:flex}
+    .modal-box{width:100%;max-width:480px;background:#101010;border:1px solid #665000;border-radius:18px;padding:18px;max-height:92vh;overflow:auto}
+    .modal-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:14px}
+    .modal-head h2{font-size:17px}.close{background:none;border:0;color:#aaa;font-size:25px}
+    .qris-wrap{background:#fff;border-radius:12px;padding:10px;display:flex;justify-content:center;margin:12px auto;max-width:300px;min-height:180px;align-items:center}
+    .qris-wrap img{width:100%;height:auto;max-height:300px;object-fit:contain}
+    .deposit-info{background:#090909;border:1px solid #333;border-radius:10px;padding:11px;font-size:11px;line-height:1.7;color:#ddd}
+    .toast{position:fixed;left:50%;bottom:22px;transform:translate(-50%,20px);opacity:0;pointer-events:none;z-index:100;background:#171717;border:1px solid #555;border-radius:11px;padding:12px 16px;font-size:12px;max-width:90%;transition:.2s;text-align:center}
+    .toast.show{opacity:1;transform:translate(-50%,0)}.toast.error{border-color:#8a3333;color:#ff9c9c}.toast.success{border-color:#2c8056;color:#8cf0b6}
+    .loading{opacity:.6;pointer-events:none}
+    .divider{height:1px;background:#282828;margin:13px 0}
+    .table-wrap{overflow-x:auto}
+    .tx-row{display:grid;grid-template-columns:1.2fr .8fr .8fr 1.2fr;gap:8px;padding:10px 2px;border-bottom:1px solid #222;font-size:10px;min-width:490px}
+    .tx-row.header{color:var(--muted);font-weight:800}
+    .positive{color:var(--green)}.negative{color:#ff8888}
+    .footer{text-align:center;color:#666;font-size:10px;padding:22px 0 0}
+    @media(max-width:700px){
+      .page{padding:17px 12px 35px}.balance-card,.quick-card,.section-card{grid-column:1/-1}
+      .rate-grid{gap:6px}.rate{padding:10px 8px}.rate b{font-size:14px}
+      h1{font-size:22px}.card{padding:14px}
+    }
+    @media(max-width:380px){.form-grid{grid-template-columns:1fr}.balance-value{font-size:27px}.topbar{padding:0 12px}}
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">SHARE <span>➤</span> POST</div>
+    <div class="top-actions">
+      <button class="icon-btn" title="Kembali" onclick="history.back()">‹</button>
+      <button class="icon-btn" title="Muat ulang" onclick="loadDashboard()">↻</button>
+    </div>
+  </header>
+
+  <main class="page" id="mainPage">
+    <div class="heading">
+      <div class="eyebrow">SHARE POST ADVERTISING</div>
+      <h1>Promosi Iklan</h1>
+      <p class="subtitle">Kelola saldo iklan, buat kampanye, dan pantau performa iklan Anda.</p>
+    </div>
+
+    <section class="grid">
+      <div class="card balance-card">
+        <div class="balance-label">SALDO PROMOSI IKLAN</div>
+        <div class="balance-value" id="walletBalance">US$ 0.00</div>
+        <div class="balance-sub" id="walletIdr">Memuat saldo...</div>
+        <div class="btn-row">
+          <button class="btn btn-gold" onclick="openDepositModal()">＋ Isi Saldo</button>
+          <button class="btn btn-dark" onclick="loadDashboard()">↻ Perbarui</button>
+        </div>
+      </div>
+
+      <div class="card quick-card">
+        <div class="card-title">TARIF IKLAN <span class="status active">AKTIF</span></div>
+        <div class="rate-grid">
+          <div class="rate"><b id="cpcRate">Rp325</b><span>Per klik valid (CPC)</span></div>
+          <div class="rate"><b id="cpmRate">Rp18.000</b><span>Per 1.000 tayangan (CPM)</span></div>
+          <div class="rate"><b id="fxRate">Rp18.393</b><span>Kurs per 1 USD</span></div>
+        </div>
+        <div class="note">Anggaran kampanye adalah batas maksimal pengeluaran, bukan potongan saldo di awal. Saldo hanya dipotong untuk klik atau tayangan yang valid.</div>
+      </div>
+
+      <div class="card section-card">
+        <div class="card-title">BUAT KAMPANYE</div>
+        <form id="campaignForm">
+          <div class="field">
+            <label for="campaignName">Nama kampanye</label>
+            <input id="campaignName" type="text" minlength="3" maxlength="100" placeholder="Contoh: Promosi Produk Baru" required>
+          </div>
+          <div class="form-grid">
+            <div class="field">
+              <label for="campaignType">Jenis kampanye</label>
+              <select id="campaignType" required>
+                <option value="cpc">CPC - Bayar per klik</option>
+                <option value="cpm">CPM - Bayar per 1.000 tayangan</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="campaignBudget">Anggaran (USD)</label>
+              <input id="campaignBudget" type="number" min="0.01" step="0.01" placeholder="10.00" required>
+            </div>
+          </div>
+          <div class="field">
+            <label for="campaignUrl">URL tujuan iklan</label>
+            <input id="campaignUrl" type="url" maxlength="2048" placeholder="https://contoh.com/produk" required>
+          </div>
+          <div class="small">Kampanye aktif selama saldo iklan tersedia dan anggaran belum habis. Anggaran tidak dikunci saat kampanye dibuat.</div>
+          <div class="btn-row"><button class="btn btn-gold" id="createCampaignBtn" type="submit">Buat Kampanye</button></div>
+        </form>
+      </div>
+
+      <div class="card section-card">
+        <div class="card-title">RINGKASAN PERFORMA</div>
+        <div class="rate-grid">
+          <div class="rate"><b id="totalImpressions">0</b><span>Tayangan valid</span></div>
+          <div class="rate"><b id="totalClicks">0</b><span>Klik valid</span></div>
+          <div class="rate"><b id="totalCtr">0%</b><span>CTR</span></div>
+        </div>
+        <div class="divider"></div>
+        <div class="item-meta"><span>Total pengeluaran</span><strong id="totalSpent" style="color:var(--gold)">US$ 0.00</strong></div>
+        <p class="small" style="margin-top:10px">Statistik dihitung dari event yang tercatat valid oleh sistem.</p>
+      </div>
+
+      <div class="card full-card">
+        <div class="card-title">KAMPANYE SAYA <button class="btn btn-dark" onclick="loadCampaigns()">↻ Segarkan</button></div>
+        <div class="list" id="campaignList"><div class="empty">Memuat kampanye...</div></div>
+      </div>
+
+      <div class="card section-card">
+        <div class="card-title">DEPOSIT SAYA <button class="btn btn-dark" onclick="loadDeposits()">↻</button></div>
+        <div class="list" id="depositList"><div class="empty">Memuat deposit...</div></div>
+      </div>
+
+      <div class="card section-card">
+        <div class="card-title">RIWAYAT TRANSAKSI <button class="btn btn-dark" onclick="loadTransactions()">↻</button></div>
+        <div id="transactionList"><div class="empty">Memuat transaksi...</div></div>
+      </div>
+    </section>
+    <div class="footer">SHARE POST • PROMOSI IKLAN • Saldo iklan terpisah dari saldo promosi akun</div>
+  </main>
+
+  <!-- MODAL DEPOSIT -->
+  <div class="modal" id="depositModal">
+    <div class="modal-box">
+      <div class="modal-head"><h2>Isi Saldo Promosi Iklan</h2><button class="close" onclick="closeDepositModal()">×</button></div>
+      <div id="depositStepCreate">
+        <div class="field">
+          <label for="depositAmount">Pilih nominal deposit</label>
+          <select id="depositAmount">
+            <option value="5">US$ 5</option>
+            <option value="10">US$ 10</option>
+            <option value="20">US$ 20</option>
+            <option value="50">US$ 50</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="paymentMethod">Metode pembayaran</label>
+          <select id="paymentMethod"><option value="">Memuat metode pembayaran...</option></select>
+        </div>
+        <div class="deposit-info" id="depositEstimate">Estimasi pembayaran: memuat kurs...</div>
+        <div class="btn-row"><button class="btn btn-gold" id="createDepositBtn" onclick="createDeposit()">Buat Deposit</button></div>
+        <p class="small" style="margin-top:10px">Nominal dan konversi rupiah dihitung kembali oleh server/database saat deposit dibuat.</p>
+      </div>
+      <div id="depositStepProof" style="display:none">
+        <div class="deposit-info" id="depositDetail"></div>
+        <div class="qris-wrap" id="qrisWrap"><span style="color:#333">Memuat QRIS...</span></div>
+        <div class="field">
+          <label for="transferReference">Nomor referensi transfer (opsional)</label>
+          <input id="transferReference" maxlength="120" placeholder="Nomor referensi pembayaran">
+        </div>
+        <div class="field">
+          <label for="proofFile">Unggah bukti transfer (JPG, PNG, WebP - maks. 5 MB)</label>
+          <input id="proofFile" type="file" accept="image/jpeg,image/png,image/webp">
+        </div>
+        <div class="btn-row">
+          <button class="btn btn-gold" id="submitProofBtn" onclick="submitDepositProof()">Kirim Bukti Transfer</button>
+          <button class="btn btn-dark" onclick="backToDepositCreate()">Kembali</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL MATERI IKLAN -->
+  <div class="modal" id="creativeModal">
+    <div class="modal-box">
+      <div class="modal-head"><h2>Materi Iklan Kampanye</h2><button class="close" type="button" onclick="closeCreativeModal()">×</button></div>
+      <form id="creativeForm">
+        <input type="hidden" id="creativeCampaignId">
+        <div class="field">
+          <label for="creativeTitle">Judul iklan (3–120 karakter)</label>
+          <input id="creativeTitle" type="text" minlength="3" maxlength="120" required placeholder="Judul yang tampil pada iklan">
+        </div>
+        <div class="field">
+          <label for="creativeDescription">Deskripsi (maks. 500 karakter)</label>
+          <input id="creativeDescription" type="text" maxlength="500" placeholder="Deskripsi singkat iklan">
+        </div>
+        <div class="field">
+          <label for="creativeMedia">Gambar atau video (maks. 50 MB)</label>
+          <input id="creativeMedia" type="file" accept="image/jpeg,image/png,image/webp,video/mp4,video/webm,video/quicktime">
+          <p class="small" id="creativeCurrentMedia" style="margin-top:7px">Belum ada materi yang diunggah. Pilih gambar atau video.</p>
+        </div>
+        <div class="note">Format gambar: JPG, PNG, WebP. Format video: MP4, WebM, MOV. Jika mengganti materi, file baru akan diunggah ke penyimpanan iklan.</div>
+        <div class="btn-row">
+          <button class="btn btn-gold" id="saveCreativeBtn" type="submit">Simpan Materi Iklan</button>
+          <button class="btn btn-dark" type="button" onclick="closeCreativeModal()">Batal</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <div class="toast" id="toast"></div>
+
+<script>
+(() => {
+  'use strict';
+
+  // Konfigurasi SHARE POST - gunakan project dan storage key yang sama dengan halaman utama.
+  const SUPABASE_URL = 'https://pjkekzxdmybjasevwwpn.supabase.co';
+  const SUPABASE_ANON_KEY = 'sb_publishable_VWeC_bKfkvnETZ78kH2lYA_ueajOmzg';
+  const STORAGE_BUCKET = 'sp-ad-deposit-proofs';
+  const QRIS_BUCKET = 'sp-promotion-qris';
+  const QRIS_FILE = 'qris.jpeg';
+
+  const { createClient } = supabase;
+  const db = createClient(SUPABASE_URL, SUPABASE_ANON_KEY, {
+    auth: {
+      persistSession: true,
+      autoRefreshToken: true,
+      detectSessionInUrl: true,
+      storage: window.localStorage,
+      storageKey: 'sb-pjkekzxdmybjasevwwpn-auth-token'
+    }
+  });
+
+  let currentUser = null;
+  let currentDepositId = null;
+  let currentFxRate = 18393.40;
+  let currentAdSettings = { cpc_rate_idr: 325, cpm_rate_idr: 18000 };
+  let paymentMethods = [];
+  let toastTimer = null;
+
+  const $ = (id) => document.getElementById(id);
+  const money = (value, digits=2) => Number(value || 0).toLocaleString('id-ID',{minimumFractionDigits:digits,maximumFractionDigits:digits});
+  const usd = (value) => 'US$ ' + money(value,2);
+  const idr = (value) => 'Rp' + money(value,0);
+  const escapeHtml = (value) => String(value ?? '').replace(/[&<>"']/g, ch => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]));
+  const statusText = (status) => ({
+    active:'Aktif',paused:'Dijeda',pending:'Menunggu',pending_upload:'Menunggu bukti',
+    completed:'Selesai',insufficient_balance:'Saldo tidak cukup',stopped:'Dihentikan',rejected:'Ditolak',approved:'Disetujui'
+  }[status] || status || '-');
+
+  function toast(message, type='') {
+    const el = $('toast');
+    el.textContent = message;
+    el.className = 'toast show ' + type;
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => el.className = 'toast', 3200);
+  }
+
+  function setBusy(buttonId, busy, text) {
+    const el = $(buttonId);
+    if (!el) return;
+    if (busy) {
+      el.dataset.oldText = el.textContent;
+      el.textContent = text || 'Memproses...';
+      el.disabled = true;
+    } else {
+      el.textContent = el.dataset.oldText || text || 'Simpan';
+      el.disabled = false;
+    }
+  }
+
+  function showCurrencyEstimate() {
+    const amount = Number($('depositAmount').value || 0);
+    $('depositEstimate').textContent = 'Estimasi pembayaran: ' + idr(amount * currentFxRate) +
+      ' (kurs database: ' + idr(currentFxRate) + ' / USD). Nilai final mengikuti hasil pembuatan deposit di server.';
+  }
+
+  async function requireLogin() {
+    const { data, error } = await db.auth.getSession();
+    if (error) throw error;
+    currentUser = data.session?.user || null;
+    if (!currentUser) {
+      toast('Silakan login terlebih dahulu melalui halaman utama SHARE POST.', 'error');
+      setTimeout(() => location.href = 'index.html', 900);
+      return false;
+    }
+    return true;
+  }
+
+  async function loadSettings() {
+    const [settingsRes, fxRes] = await Promise.all([
+      db.from('sp_ad_settings').select('cpc_rate_idr,cpm_rate_idr').eq('id',1).single(),
+      db.from('sp_deposit_settings').select('usd_to_idr').eq('id',1).single()
+    ]);
+    if (settingsRes.error) throw settingsRes.error;
+    if (fxRes.error) throw fxRes.error;
+    currentAdSettings = settingsRes.data;
+    currentFxRate = Number(fxRes.data.usd_to_idr);
+    $('cpcRate').textContent = idr(currentAdSettings.cpc_rate_idr);
+    $('cpmRate').textContent = idr(currentAdSettings.cpm_rate_idr);
+    $('fxRate').textContent = idr(currentFxRate);
+    showCurrencyEstimate();
+  }
+
+  async function loadWallet() {
+    const { data, error } = await db.from('sp_ad_wallets').select('balance_usd').eq('user_id',currentUser.id).maybeSingle();
+    if (error) throw error;
+    const balance = Number(data?.balance_usd || 0);
+    $('walletBalance').textContent = usd(balance);
+    $('walletIdr').textContent = 'Perkiraan setara ' + idr(balance * currentFxRate);
+  }
+
+  async function loadPaymentMethods() {
+    const { data, error } = await db.from('sp_payment_methods')
+      .select('id,method_name,account_name,account_number,instructions')
+      .eq('is_active',true).order('created_at',{ascending:true});
+    if (error) throw error;
+    paymentMethods = data || [];
+    const select = $('paymentMethod');
+    select.innerHTML = paymentMethods.length
+      ? paymentMethods.map(m => `<option value="${escapeHtml(m.id)}">${escapeHtml(m.method_name)} - ${escapeHtml(m.account_name)}</option>`).join('')
+      : '<option value="">Tidak ada metode pembayaran aktif</option>';
+  }
+
+  async function loadCampaigns() {
+    const { data, error } = await db.rpc('sp_get_my_ad_campaign_stats');
+    if (error) throw error;
+    const campaigns = data || [];
+    // Statistik RPC tidak mengembalikan URL; ambil URL dari tabel kampanye milik user (RLS).
+    if (campaigns.length) {
+      const ids = campaigns.map(c => c.campaign_id);
+      const { data: urlRows, error: urlError } = await db.from('sp_ad_campaigns')
+        .select('id,target_url,creative_title,creative_media_url,creative_media_type').in('id', ids);
+      if (urlError) throw urlError;
+      const campaignMap = new Map((urlRows || []).map(row => [row.id, row]));
+      campaigns.forEach(c => {
+        const detail = campaignMap.get(c.campaign_id) || {};
+        c.target_url = detail.target_url || '';
+        c.creative_title = detail.creative_title || '';
+        c.creative_media_url = detail.creative_media_url || '';
+        c.creative_media_type = detail.creative_media_type || '';
+      });
+    }
+    const list = $('campaignList');
+    if (!campaigns.length) {
+      list.innerHTML = '<div class="empty">Belum ada kampanye. Buat kampanye pertama Anda melalui formulir di atas.</div>';
+      $('totalImpressions').textContent = '0';
+      $('totalClicks').textContent = '0';
+      $('totalCtr').textContent = '0%';
+      $('totalSpent').textContent = usd(0);
+      return;
+    }
+    let impressions=0, clicks=0, spent=0;
+    campaigns.forEach(c => { impressions += Number(c.valid_impressions||0); clicks += Number(c.valid_clicks||0); spent += Number(c.spent_usd||0); });
+    $('totalImpressions').textContent = impressions.toLocaleString('id-ID');
+    $('totalClicks').textContent = clicks.toLocaleString('id-ID');
+    $('totalCtr').textContent = (impressions ? (clicks/impressions*100) : 0).toFixed(2) + '%';
+    $('totalSpent').textContent = usd(spent);
+
+    list.innerHTML = campaigns.map(c => {
+      const status = String(c.status || '').toLowerCase();
+      const canPause = status === 'active';
+      const canResume = status === 'paused' || status === 'insufficient_balance';
+      const canStop = ['active','paused','insufficient_balance','pending'].includes(status);
+      return `<article class="item">
+        <div class="item-head"><div class="item-name">${escapeHtml(c.campaign_name)}</div><span class="status ${escapeHtml(status)}">${escapeHtml(statusText(status))}</span></div>
+        <div class="item-meta">
+          <span>${String(c.campaign_type).toUpperCase()}</span>
+          <span>Anggaran: ${usd(c.budget_usd)}</span>
+          <span>Terpakai: ${usd(c.spent_usd)}</span>
+          <span>Sisa anggaran: ${usd(c.remaining_usd)}</span>
+        </div>
+        <div class="item-meta" style="margin-top:5px">
+          <span>Tayangan: ${Number(c.valid_impressions||0).toLocaleString('id-ID')}</span>
+          <span>Klik: ${Number(c.valid_clicks||0).toLocaleString('id-ID')}</span>
+          <span>CTR: ${Number(c.ctr_percent||0).toFixed(2)}%</span>
+        </div>
+        <div class="item-meta" style="margin-top:5px">
+          <span>Materi: ${c.creative_media_url ? 'Tersimpan (' + escapeHtml(c.creative_media_type || '-') + ')' : 'Belum diatur'}</span>
+          ${c.creative_title ? `<span>${escapeHtml(c.creative_title)}</span>` : ''}
+        </div>
+        <div class="item-actions">
+          <button class="btn btn-gold" onclick="openCreativeModal('${c.campaign_id}')">${c.creative_media_url ? 'Edit Materi Iklan' : 'Tambah Materi Iklan'}</button>
+          <button class="btn btn-dark" onclick="openCampaignUrl('${encodeURIComponent(c.campaign_id)}')">Buka URL</button>
+          ${canPause ? `<button class="btn btn-dark" onclick="changeCampaignStatus('${c.campaign_id}','pause')">Jeda</button>` : ''}
+          ${canResume ? `<button class="btn btn-gold" onclick="changeCampaignStatus('${c.campaign_id}','resume')">Lanjutkan</button>` : ''}
+          ${canStop ? `<button class="btn btn-red" onclick="changeCampaignStatus('${c.campaign_id}','stop')">Hentikan</button>` : ''}
+        </div>
+      </article>`;
+    }).join('');
+    window.__campaignRows = campaigns;
+  }
+
+  window.openCampaignUrl = (encodedId) => {
+    const id = decodeURIComponent(encodedId);
+    const row = (window.__campaignRows || []).find(x => x.campaign_id === id);
+    if (row?.target_url) window.open(row.target_url,'_blank','noopener,noreferrer');
+    else toast('URL kampanye tidak ditemukan.', 'error');
+  };
+
+  async function changeCampaignStatus(id, action) {
+    const labels = {pause:'menjeda',resume:'melanjutkan',stop:'menghentikan'};
+    if (!confirm('Yakin ingin ' + labels[action] + ' kampanye ini?')) return;
+    try {
+      const { data, error } = await db.rpc('sp_set_ad_campaign_status',{p_campaign_id:id,p_action:action});
+      if (error) throw error;
+      toast(data || 'Status kampanye berhasil diperbarui.','success');
+      await Promise.all([loadCampaigns(),loadWallet()]);
+    } catch(e) { toast(e.message || 'Gagal mengubah status kampanye.','error'); }
+  }
+  window.changeCampaignStatus = changeCampaignStatus;
+
+  async function loadTransactions() {
+    const { data, error } = await db.rpc('sp_get_my_ad_transactions',{p_limit:50,p_offset:0});
+    if (error) throw error;
+    const rows = data || [];
+    if (!rows.length) {
+      $('transactionList').innerHTML = '<div class="empty">Belum ada transaksi saldo iklan.</div>';
+      return;
+    }
+    $('transactionList').innerHTML = `<div class="table-wrap">
+      <div class="tx-row header"><span>Jenis</span><span>Arah</span><span>Nominal</span><span>Tanggal</span></div>
+      ${rows.map(r => `<div class="tx-row">
+        <span>${escapeHtml(r.description || r.transaction_type)}</span>
+        <span>${escapeHtml(r.direction)}</span>
+        <strong class="${r.direction==='credit'?'positive':'negative'}">${r.direction==='credit'?'+':'−'}${usd(r.amount_usd)}</strong>
+        <span>${new Date(r.created_at).toLocaleString('id-ID')}</span>
+      </div>`).join('')}
+    </div>`;
+  }
+
+  async function loadDeposits() {
+    const { data, error } = await db.from('sp_deposits')
+      .select('id,deposit_code,amount_usd,amount_idr,status,proof_storage_path,created_at,deposit_purpose')
+      .eq('user_id',currentUser.id).eq('deposit_purpose','ad_wallet')
+      .order('created_at',{ascending:false}).limit(10);
+    if (error) throw error;
+    const rows = data || [];
+    if (!rows.length) {
+      $('depositList').innerHTML = '<div class="empty">Belum ada deposit saldo iklan.</div>';
+      return;
+    }
+    $('depositList').innerHTML = rows.map(d => `<article class="item">
+      <div class="item-head"><div class="item-name">${escapeHtml(d.deposit_code || 'Deposit')}</div><span class="status ${escapeHtml(d.status)}">${escapeHtml(statusText(d.status))}</span></div>
+      <div class="item-meta"><span>${usd(d.amount_usd)}</span><span>${idr(d.amount_idr)}</span><span>${new Date(d.created_at).toLocaleDateString('id-ID')}</span></div>
+      ${['pending','pending_upload'].includes(String(d.status).toLowerCase()) && (!d.proof_storage_path || d.proof_storage_path==='PENDING_UPLOAD') ? `<div class="item-actions"><button class="btn btn-gold" onclick="resumeDeposit('${d.id}')">Unggah bukti</button></div>` : ''}
+    </article>`).join('');
+  }
+
+  async function openDepositModal() {
+    $('depositModal').classList.add('show');
+    $('depositStepCreate').style.display = 'block';
+    $('depositStepProof').style.display = 'none';
+    currentDepositId = null;
+    $('proofFile').value = '';
+    $('transferReference').value = '';
+    showCurrencyEstimate();
+    try { if (!paymentMethods.length) await loadPaymentMethods(); }
+    catch(e) { toast(e.message || 'Gagal memuat metode pembayaran.','error'); }
+  }
+  window.openDepositModal = openDepositModal;
+  window.closeDepositModal = () => $('depositModal').classList.remove('show');
+  window.backToDepositCreate = () => {
+    $('depositStepCreate').style.display = 'block';
+    $('depositStepProof').style.display = 'none';
+    currentDepositId = null;
+  };
+
+  async function createDeposit() {
+    const amount = Number($('depositAmount').value);
+    const methodId = $('paymentMethod').value;
+    if (!methodId) return toast('Pilih metode pembayaran terlebih dahulu.','error');
+    setBusy('createDepositBtn',true,'Membuat deposit...');
+    try {
+      const { data, error } = await db.rpc('sp_create_deposit',{
+        p_amount_usd:amount,
+        p_payment_method_id:methodId
+      });
+      if (error) throw error;
+      currentDepositId = data;
+      await showDepositProofStep(data);
+      await loadDeposits();
+      toast('Deposit berhasil dibuat. Silakan lakukan pembayaran dan unggah bukti.','success');
+    } catch(e) { toast(e.message || 'Gagal membuat deposit.','error'); }
+    finally { setBusy('createDepositBtn',false); }
+  }
+  window.createDeposit = createDeposit;
+
+  async function showDepositProofStep(depositId) {
+    const { data:dep, error } = await db.from('sp_deposits')
+      .select('id,deposit_code,amount_usd,amount_idr,exchange_rate,status')
+      .eq('id',depositId).eq('user_id',currentUser.id).single();
+    if (error) throw error;
+    currentDepositId = dep.id;
+    $('depositStepCreate').style.display = 'none';
+    $('depositStepProof').style.display = 'block';
+    $('depositDetail').innerHTML = `<strong>Deposit ${escapeHtml(dep.deposit_code || '')}</strong><br>
+      Nominal: <strong>${usd(dep.amount_usd)}</strong><br>
+      Total pembayaran: <strong>${idr(dep.amount_idr)}</strong><br>
+      Kurs: ${idr(dep.exchange_rate)} / USD<br>
+      Status: ${escapeHtml(statusText(dep.status))}`;
+    const method = paymentMethods.find(x => x.id === $('paymentMethod').value) || paymentMethods[0];
+    const methodText = method ? `<div class="small" style="text-align:center;margin-top:7px">${escapeHtml(method.method_name)} • ${escapeHtml(method.account_name)}<br>${escapeHtml(method.instructions || '')}</div>` : '';
+    $('qrisWrap').innerHTML = '<span style="color:#333">Memuat QRIS...</span>';
+    try {
+      const { data:urlData, error:urlError } = await db.storage.from(QRIS_BUCKET).createSignedUrl(QRIS_FILE,3600);
+      if (urlError) throw urlError;
+      $('qrisWrap').innerHTML = `<img src="${escapeHtml(urlData.signedUrl)}" alt="QRIS SHARE POST">`;
+      $('qrisWrap').insertAdjacentHTML('afterend',methodText);
+    } catch(e) {
+      $('qrisWrap').innerHTML = '<span style="color:#333;text-align:center;font-size:12px">Gambar QRIS tidak dapat dimuat. Silakan hubungi admin.</span>';
+    }
+  }
+
+  async function resumeDeposit(id) {
+    try {
+      if (!paymentMethods.length) await loadPaymentMethods();
+      $('depositModal').classList.add('show');
+      await showDepositProofStep(id);
+    } catch(e) { toast(e.message || 'Tidak dapat membuka deposit.','error'); }
+  }
+  window.resumeDeposit = resumeDeposit;
+
+  async function submitDepositProof() {
+    if (!currentDepositId) return toast('ID deposit tidak ditemukan.','error');
+    const file = $('proofFile').files[0];
+    if (!file) return toast('Pilih file bukti transfer terlebih dahulu.','error');
+    const allowed = ['image/jpeg','image/png','image/webp'];
+    if (!allowed.includes(file.type)) return toast('Format file harus JPG, PNG, atau WebP.','error');
+    if (file.size > 5 * 1024 * 1024) return toast('Ukuran file maksimal 5 MB.','error');
+    setBusy('submitProofBtn',true,'Mengunggah bukti...');
+    let path = null;
+    try {
+      const safeName = file.name.replace(/[^a-zA-Z0-9._-]/g,'_');
+      path = `${currentUser.id}/${currentDepositId}/${Date.now()}-${safeName}`;
+      const { error:uploadError } = await db.storage.from(STORAGE_BUCKET).upload(path,file,{
+        cacheControl:'3600',upsert:false,contentType:file.type
+      });
+      if (uploadError) throw uploadError;
+      const { error:submitError } = await db.rpc('sp_submit_deposit_proof',{
+        p_deposit_id:currentDepositId,
+        p_proof_storage_path:path,
+        p_transfer_reference:$('transferReference').value.trim() || null
+      });
+      if (submitError) throw submitError;
+      toast('Bukti transfer berhasil dikirim. Menunggu verifikasi admin.','success');
+      closeDepositModal();
+      await loadDeposits();
+    } catch(e) {
+      toast(e.message || 'Gagal mengirim bukti transfer.','error');
+    } finally { setBusy('submitProofBtn',false); }
+  }
+  window.submitDepositProof = submitDepositProof;
+
+  async function openCreativeModal(campaignId) {
+    try {
+      if (!await requireLogin()) return;
+      const { data, error } = await db.from('sp_ad_campaigns')
+        .select('id,creative_title,creative_description,creative_media_url,creative_media_type')
+        .eq('id', campaignId).eq('user_id', currentUser.id).single();
+      if (error) throw error;
+      $('creativeCampaignId').value = data.id;
+      $('creativeTitle').value = data.creative_title || '';
+      $('creativeDescription').value = data.creative_description || '';
+      $('creativeMedia').value = '';
+      $('creativeCurrentMedia').textContent = data.creative_media_url
+        ? 'Materi saat ini: ' + (data.creative_media_type || 'media') + '. Pilih file baru hanya jika ingin menggantinya.'
+        : 'Belum ada materi yang diunggah. Pilih gambar atau video.';
+      $('creativeModal').classList.add('show');
+    } catch (e) {
+      toast(e.message || 'Gagal membuka pengaturan materi iklan.', 'error');
+    }
+  }
+  window.openCreativeModal = openCreativeModal;
+  window.closeCreativeModal = () => $('creativeModal').classList.remove('show');
+
+  async function saveCampaignCreative(event) {
+    event.preventDefault();
+    const campaignId = $('creativeCampaignId').value;
+    const title = $('creativeTitle').value.trim();
+    const description = $('creativeDescription').value.trim();
+    const file = $('creativeMedia').files[0] || null;
+    if (title.length < 3 || title.length > 120) return toast('Judul iklan harus 3–120 karakter.', 'error');
+    if (description.length > 500) return toast('Deskripsi maksimal 500 karakter.', 'error');
+    if (file && file.size > 50 * 1024 * 1024) return toast('Ukuran file maksimal 50 MB.', 'error');
+
+    const allowedTypes = ['image/jpeg','image/png','image/webp','video/mp4','video/webm','video/quicktime'];
+    if (file && !allowedTypes.includes(file.type)) return toast('Format file tidak didukung. Gunakan JPG, PNG, WebP, MP4, WebM, atau MOV.', 'error');
+
+    setBusy('saveCreativeBtn', true, 'Menyimpan materi...');
+    let uploadedPath = null;
+    try {
+      const { data: existing, error: existingError } = await db.from('sp_ad_campaigns')
+        .select('creative_media_url,creative_media_type')
+        .eq('id', campaignId).eq('user_id', currentUser.id).single();
+      if (existingError) throw existingError;
+
+      let mediaUrl = existing.creative_media_url || null;
+      let mediaType = existing.creative_media_type || null;
+
+      if (file) {
+        const safeName = file.name.replace(/[^a-zA-Z0-9._-]/g, '_');
+        uploadedPath = `${currentUser.id}/${campaignId}/${Date.now()}-${safeName}`;
+        const { error: uploadError } = await db.storage.from('sp-ad-creatives').upload(uploadedPath, file, {
+          cacheControl: '3600', upsert: false, contentType: file.type
+        });
+        if (uploadError) throw uploadError;
+        const { data: publicData } = db.storage.from('sp-ad-creatives').getPublicUrl(uploadedPath);
+        mediaUrl = publicData?.publicUrl || null;
+        mediaType = file.type.startsWith('video/') ? 'video' : 'image';
+      }
+
+      if (!mediaUrl || !mediaType) throw new Error('Pilih gambar atau video terlebih dahulu.');
+
+      const { error: saveError } = await db.rpc('sp_set_ad_campaign_creative', {
+        p_campaign_id: campaignId,
+        p_creative_title: title,
+        p_creative_description: description || null,
+        p_creative_media_url: mediaUrl,
+        p_creative_media_type: mediaType
+      });
+      if (saveError) throw saveError;
+
+      toast('Materi iklan berhasil disimpan.', 'success');
+      closeCreativeModal();
+      await loadCampaigns();
+    } catch (e) {
+      if (uploadedPath) {
+        const { error: cleanupError } = await db.storage.from('sp-ad-creatives').remove([uploadedPath]);
+        if (cleanupError) console.warn('File materi iklan sementara gagal dibersihkan:', cleanupError);
+      }
+      toast(e.message || 'Gagal menyimpan materi iklan.', 'error');
+    } finally {
+      setBusy('saveCreativeBtn', false);
+    }
+  }
+
+  async function createCampaign(event) {
+    event.preventDefault();
+    const name = $('campaignName').value.trim();
+    const type = $('campaignType').value;
+    const budget = Number($('campaignBudget').value);
+    const target = $('campaignUrl').value.trim();
+    if (name.length < 3 || name.length > 100) return toast('Nama kampanye harus 3–100 karakter.','error');
+    if (!Number.isFinite(budget) || budget <= 0) return toast('Anggaran harus lebih besar dari 0 USD.','error');
+    try {
+      const parsed = new URL(target);
+      if (!['http:','https:'].includes(parsed.protocol)) throw new Error('URL harus menggunakan HTTP atau HTTPS.');
+    } catch(e) { return toast(e.message || 'Masukkan URL tujuan yang valid.','error'); }
+    setBusy('createCampaignBtn',true,'Membuat kampanye...');
+    try {
+      const { data, error } = await db.rpc('sp_create_ad_campaign',{
+        p_campaign_name:name,
+        p_campaign_type:type,
+        p_target_url:target,
+        p_budget_usd:budget
+      });
+      if (error) throw error;
+      $('campaignForm').reset();
+      toast('Kampanye berhasil dibuat. ID: ' + data,'success');
+      await Promise.all([loadCampaigns(),loadWallet(),loadTransactions()]);
+    } catch(e) { toast(e.message || 'Gagal membuat kampanye.','error'); }
+    finally { setBusy('createCampaignBtn',false); }
+  }
+
+  async function loadDashboard() {
+    $('mainPage').classList.add('loading');
+    try {
+      if (!await requireLogin()) return;
+      await loadSettings();
+      await Promise.all([
+        loadWallet(),loadPaymentMethods(),loadCampaigns(),loadTransactions(),loadDeposits()
+      ]);
+    } catch(e) {
+      console.error(e);
+      toast(e.message || 'Gagal memuat data promosi iklan.','error');
+    } finally { $('mainPage').classList.remove('loading'); }
+  }
+  window.loadDashboard = loadDashboard;
+  window.loadCampaigns = async () => { try { await loadCampaigns(); } catch(e) { toast(e.message,'error'); } };
+  window.loadDeposits = async () => { try { await loadDeposits(); } catch(e) { toast(e.message,'error'); } };
+  window.loadTransactions = async () => { try { await loadTransactions(); } catch(e) { toast(e.message,'error'); } };
+
+  $('campaignForm').addEventListener('submit',createCampaign);
+  $('creativeForm').addEventListener('submit',saveCampaignCreative);
+  $('creativeModal').addEventListener('click',e => { if (e.target === $('creativeModal')) closeCreativeModal(); });
+  $('depositAmount').addEventListener('change',showCurrencyEstimate);
+  $('depositModal').addEventListener('click',e => { if (e.target === $('depositModal')) closeDepositModal(); });
+
+  loadDashboard();
+})();
+</script>
+</body>
+</html>
