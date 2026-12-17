@@ -1,0 +1,1251 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#050505">
+
+  <title>SAE - PRIVASI DAN KEAMANAN</title>
+
+  <link rel="stylesheet" href="statistik.css">
+
+  <link rel="stylesheet"
+    href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      background: #050505;
+      color: #fff;
+    }
+
+    .privacy-content {
+      padding-bottom: 100px;
+    }
+
+    .privacy-intro {
+      margin: 15px 0 22px;
+    }
+
+    .privacy-intro h2 {
+      font-size: 21px;
+      margin-bottom: 7px;
+    }
+
+    .privacy-intro p {
+      color: #999;
+      font-size: 13px;
+    }
+
+    .privacy-section {
+      margin-top: 24px;
+    }
+
+    .privacy-heading {
+      color: #ffc400;
+      font-size: 12px;
+      letter-spacing: 1px;
+      font-weight: bold;
+      margin-bottom: 12px;
+    }
+
+    .privacy-card {
+      background: #101010;
+      border: 1px solid #292929;
+      border-radius: 13px;
+      overflow: hidden;
+    }
+
+    .privacy-row {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 16px 13px;
+      border-bottom: 1px solid #242424;
+    }
+
+    .privacy-row:last-child {
+      border-bottom: none;
+    }
+
+    .privacy-icon {
+      width: 38px;
+      height: 38px;
+      min-width: 38px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: #1b1b1b;
+      border-radius: 10px;
+      color: #ffc400;
+      font-size: 16px;
+    }
+
+    .privacy-info {
+      flex: 1;
+      min-width: 0;
+    }
+
+    .privacy-info strong {
+      display: block;
+      font-size: 14px;
+      margin-bottom: 5px;
+    }
+
+    .privacy-info small {
+      display: block;
+      color: #929292;
+      font-size: 11px;
+      line-height: 1.5;
+    }
+
+    .privacy-select {
+      background: #1b1b1b;
+      color: #ffc400;
+      border: 1px solid #393939;
+      border-radius: 7px;
+      padding: 8px 5px;
+      max-width: 125px;
+      font-size: 11px;
+      outline: none;
+    }
+
+    .privacy-switch {
+      position: relative;
+      width: 43px;
+      height: 24px;
+      flex-shrink: 0;
+    }
+
+    .privacy-switch input {
+      display: none;
+    }
+
+    .switch-slider {
+      position: absolute;
+      inset: 0;
+      background: #444;
+      border-radius: 30px;
+      cursor: pointer;
+      transition: .25s;
+    }
+
+    .switch-slider::before {
+      content: "";
+      position: absolute;
+      width: 18px;
+      height: 18px;
+      left: 3px;
+      top: 3px;
+      background: #fff;
+      border-radius: 50%;
+      transition: .25s;
+    }
+
+    .privacy-switch input:checked + .switch-slider {
+      background: #dca900;
+    }
+
+    .privacy-switch input:checked + .switch-slider::before {
+      transform: translateX(19px);
+      background: #111;
+    }
+
+    .privacy-switch input:disabled + .switch-slider {
+      opacity: .5;
+      cursor: wait;
+    }
+
+    .security-button {
+      background: #1b1b1b;
+      border: 1px solid #333;
+      color: #ffc400;
+      border-radius: 8px;
+      padding: 9px 11px;
+      font-size: 12px;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+
+    .security-button:disabled {
+      opacity: .5;
+    }
+
+    .password-panel {
+      padding: 15px;
+      background: #101010;
+      border: 1px solid #292929;
+      border-radius: 12px;
+      margin-top: 12px;
+    }
+
+    .password-panel input {
+      width: 100%;
+      padding: 12px;
+      margin: 7px 0;
+      border-radius: 8px;
+      border: 1px solid #333;
+      background: #080808;
+      color: white;
+      outline: none;
+    }
+
+    .save-button {
+      width: 100%;
+      border: none;
+      border-radius: 8px;
+      background: #ffc400;
+      color: #111;
+      padding: 12px;
+      font-weight: bold;
+      cursor: pointer;
+      margin-top: 10px;
+    }
+
+    .danger-button {
+      background: #321414;
+      border: 1px solid #702828;
+      color: #ff7373;
+    }
+
+    .privacy-status {
+      font-size: 12px;
+      text-align: center;
+      padding: 12px;
+      margin: 12px 0;
+      border-radius: 8px;
+      background: #151515;
+      color: #ffc400;
+    }
+
+    .privacy-status.error {
+      color: #ff6969;
+    }
+
+    .privacy-status.success {
+      color: #60dc8c;
+    }
+
+    .account-info {
+      color: #aaa;
+      font-size: 12px;
+      padding: 14px;
+      line-height: 1.7;
+    }
+
+    .hidden {
+      display: none !important;
+    }
+
+    .privacy-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .privacy-top button {
+      background: #151515;
+      border: 1px solid #333;
+      color: #ffc400;
+      border-radius: 50%;
+      width: 34px;
+      height: 34px;
+      cursor: pointer;
+    }
+
+    @media (max-width: 360px) {
+      .privacy-row {
+        gap: 8px;
+        padding: 13px 9px;
+      }
+
+      .privacy-select {
+        max-width: 105px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+<div class="app">
+
+  <header class="header">
+
+    <div class="logo">
+      <span class="plane">➤</span>
+      <span class="gold">SAE</span>
+      <div class="logo-line"></div>
+    </div>
+
+    <div class="header-icons privacy-top">
+      <span class="header-label">Privasi</span>
+
+      <button onclick="loadPrivacy()" title="Refresh">
+        <i class="fas fa-sync-alt"></i>
+      </button>
+    </div>
+
+  </header>
+
+  <main class="feed privacy-content">
+
+    <div class="privacy-intro">
+      <h2>PRIVASI DAN KEAMANAN</h2>
+
+      <p>
+        SAE menghargai privasi dan keamanan setiap pengguna.
+        Kami berkomitmen menjaga informasi akun dan data pribadi
+        yang digunakan saat kamu memakai layanan SAE.
+      </p>
+
+      <p style="margin-top:12px;">
+        <strong style="color:#ffc400;">KEBIJAKAN PRIVASI</strong><br>
+        Dengan menggunakan SAE, kamu menyetujui pengelolaan
+        data sesuai kebijakan privasi yang berlaku.
+      </p>
+    </div>
+
+    <!-- KEBIJAKAN PRIVASI -->
+
+    <section class="privacy-section">
+
+      <div class="privacy-heading">
+        KEBIJAKAN PRIVASI SAE
+      </div>
+
+      <div class="privacy-card">
+
+        <div class="account-info">
+
+          <p><strong>1. Informasi yang Dikumpulkan</strong></p>
+          <p>
+            SAE dapat mengelola informasi akun seperti email,
+            identitas pengguna, foto profil, postingan, komentar,
+            dan aktivitas penggunaan layanan.
+          </p>
+
+          <p><strong>2. Penggunaan Informasi</strong></p>
+          <p>
+            Informasi digunakan untuk menjalankan layanan,
+            mengelola akun, menampilkan konten, menjaga keamanan,
+            serta membantu mencegah penyalahgunaan.
+          </p>
+
+          <p><strong>3. Konten Pengguna</strong></p>
+          <p>
+            Foto, video, komentar, dan informasi profil yang
+            kamu bagikan dapat terlihat oleh pengguna lain
+            sesuai pengaturan privasi dan fitur yang tersedia.
+          </p>
+
+          <p><strong>4. Penyimpanan dan Keamanan</strong></p>
+          <p>
+            SAE menggunakan layanan Supabase untuk mendukung
+            autentikasi, database, dan penyimpanan konten.
+            Kami berupaya melindungi informasi pengguna
+            dari akses yang tidak sah.
+          </p>
+
+          <p><strong>5. Penghapusan Data</strong></p>
+          <p>
+            Pengguna dapat mengajukan penghapusan akun dan data
+            melalui mekanisme penghapusan akun yang disediakan SAE.
+          </p>
+
+          <p><strong>6. Perubahan Kebijakan</strong></p>
+          <p>
+            Kebijakan privasi dapat diperbarui sewaktu-waktu.
+            Perubahan akan ditampilkan melalui halaman ini.
+          </p>
+
+          <p><strong>7. Kontak</strong></p>
+          <p>
+            Untuk pertanyaan mengenai privasi, silakan hubungi
+            pengelola SAE melalui kontak resmi yang akan dicantumkan.
+          </p>
+
+        </div>
+
+      </div>
+
+    </section>
+
+    <div id="loadingStatus" class="privacy-status">
+      <i class="fas fa-spinner fa-spin"></i>
+      Memuat pengaturan...
+    </div>
+
+    <div id="statusMessage"
+      class="privacy-status hidden">
+    </div>
+
+    <div id="privacyContent" class="hidden">
+
+      <!-- PRIVASI AKUN -->
+
+      <section class="privacy-section">
+
+        <div class="privacy-heading">
+          PRIVASI AKUN
+        </div>
+
+        <div class="privacy-card">
+
+          <div class="privacy-row">
+
+            <div class="privacy-icon">
+              <i class="fas fa-lock"></i>
+            </div>
+
+            <div class="privacy-info">
+              <strong>Akun Privat</strong>
+              <small>
+                Aktifkan untuk membatasi siapa yang dapat melihat konten akun.
+              </small>
+            </div>
+
+            <label class="privacy-switch">
+              <input type="checkbox" id="privateAccount">
+              <span class="switch-slider"></span>
+            </label>
+
+          </div>
+
+          <div class="privacy-row">
+
+            <div class="privacy-icon">
+              <i class="fas fa-circle-dot"></i>
+            </div>
+
+            <div class="privacy-info">
+              <strong>Status Aktivitas</strong>
+              <small>
+                Izinkan orang lain melihat status aktivitas akun.
+              </small>
+            </div>
+
+            <label class="privacy-switch">
+              <input type="checkbox" id="showActivity">
+              <span class="switch-slider"></span>
+            </label>
+
+          </div>
+
+          <div class="privacy-row">
+
+            <div class="privacy-icon">
+              <i class="fas fa-user"></i>
+            </div>
+
+            <div class="privacy-info">
+              <strong>Siapa yang dapat melihat profil?</strong>
+              <small>
+                Atur siapa yang dapat mengakses profil kamu.
+              </small>
+            </div>
+
+            <select id="profileVisibility" class="privacy-select">
+              <option value="everyone">Semua orang</option>
+              <option value="followers">Pengikut</option>
+              <option value="nobody">Tidak seorang pun</option>
+            </select>
+
+          </div>
+
+        </div>
+
+      </section>
+
+      <!-- IZIN INTERAKSI -->
+
+      <section class="privacy-section">
+
+        <div class="privacy-heading">
+          KONTROL INTERAKSI
+        </div>
+
+        <div class="privacy-card">
+
+          <div class="privacy-row">
+
+            <div class="privacy-icon">
+              <i class="fas fa-comment"></i>
+            </div>
+
+            <div class="privacy-info">
+              <strong>Siapa yang dapat berkomentar?</strong>
+              <small>
+                Atur izin komentar pada postingan kamu.
+              </small>
+            </div>
+
+            <select id="commentPermission" class="privacy-select">
+              <option value="everyone">Semua orang</option>
+              <option value="followers">Pengikut</option>
+              <option value="nobody">Tidak seorang pun</option>
+            </select>
+
+          </div>
+
+          <div class="privacy-row">
+
+            <div class="privacy-icon">
+              <i class="fas fa-envelope"></i>
+            </div>
+
+            <div class="privacy-info">
+              <strong>Siapa yang dapat mengirim pesan?</strong>
+              <small>
+                Atur siapa yang diizinkan mengirim pesan.
+              </small>
+            </div>
+
+            <select id="messagePermission" class="privacy-select">
+              <option value="everyone">Semua orang</option>
+              <option value="followers">Pengikut</option>
+              <option value="nobody">Tidak seorang pun</option>
+            </select>
+
+          </div>
+
+        </div>
+
+      </section>
+
+      <!-- KEAMANAN -->
+
+      <section class="privacy-section">
+
+        <div class="privacy-heading">
+          KEAMANAN AKUN
+        </div>
+
+        <div class="privacy-card">
+
+          <div class="privacy-row">
+
+            <div class="privacy-icon">
+              <i class="fas fa-key"></i>
+            </div>
+
+            <div class="privacy-info">
+              <strong>Ubah Password</strong>
+              <small>
+                Perbarui kata sandi untuk menjaga keamanan akun.
+              </small>
+            </div>
+
+            <button class="security-button"
+              onclick="togglePasswordPanel()">
+              Ubah
+            </button>
+
+          </div>
+
+          <div id="passwordPanel" class="password-panel hidden">
+
+            <strong>GANTI PASSWORD</strong>
+
+            <input
+              type="password"
+              id="newPassword"
+              placeholder="Password baru"
+              autocomplete="new-password"
+            >
+
+            <input
+              type="password"
+              id="confirmPassword"
+              placeholder="Konfirmasi password baru"
+              autocomplete="new-password"
+            >
+
+            <button class="save-button"
+              id="changePasswordBtn"
+              onclick="changePassword()">
+              SIMPAN PASSWORD BARU
+            </button>
+
+          </div>
+
+          <div class="privacy-row">
+
+            <div class="privacy-icon">
+              <i class="fas fa-mobile-screen"></i>
+            </div>
+
+            <div class="privacy-info">
+              <strong>Sesi Perangkat</strong>
+              <small>
+                Akhiri sesi login pada perangkat lain.
+              </small>
+            </div>
+
+            <button class="security-button danger-button"
+              onclick="logoutAllDevices()">
+              Keluar
+            </button>
+
+          </div>
+
+          <div class="privacy-row">
+
+            <div class="privacy-icon">
+              <i class="fas fa-shield-halved"></i>
+            </div>
+
+            <div class="privacy-info">
+              <strong>Status Keamanan</strong>
+              <small>
+                Autentikasi akun melalui Supabase.
+              </small>
+            </div>
+
+            <span style="color:#60dc8c;font-size:12px;">
+              <i class="fas fa-check-circle"></i> Aktif
+            </span>
+
+          </div>
+
+        </div>
+
+      </section>
+
+      <!-- INFORMASI AKUN -->
+
+      <section class="privacy-section">
+
+        <div class="privacy-heading">
+          INFORMASI AKUN
+        </div>
+
+        <div class="privacy-card">
+
+          <div class="account-info">
+
+            <div>
+              <strong>Email:</strong>
+              <span id="accountEmail">-</span>
+            </div>
+
+            <div>
+              <strong>User ID:</strong>
+              <span id="accountId">-</span>
+            </div>
+
+            <div>
+              <strong>Platform:</strong>
+              SAE
+            </div>
+
+          </div>
+
+        </div>
+
+      </section>
+
+      <!-- ZONA BERBAHAYA -->
+
+      <section class="privacy-section">
+
+        <div class="privacy-heading">
+          ZONA BERBAHAYA
+        </div>
+
+        <div class="privacy-card"
+          style="border:1px solid #8b6d12; padding:15px;">
+
+          <strong style="color:#ffc400;">
+            PENGHAPUSAN AKUN
+          </strong>
+
+          <p style="color:#999; font-size:12px; line-height:1.6; margin:10px 0;">
+            Kamu dapat mengajukan penghapusan akun SAE.
+            Data pribadi dan konten terkait akan diproses sesuai
+            kebijakan penghapusan akun.
+          </p>
+
+
+<button
+  type="button"
+  id="deleteAccountBtn"
+  class="save-button danger-button"
+  style="border:1px solid #b58b00; margin-top:8px;">
+  AJUKAN PENGHAPUSAN AKUN
+</button>
+
+
+        </div>
+
+      </section>
+
+      <button class="save-button"
+        id="saveSettingsBtn"
+        onclick="savePrivacy()">
+
+        <i class="fas fa-save"></i>
+        SIMPAN PENGATURAN PRIVASI
+
+      </button>
+
+    </div>
+
+  </main>
+
+  <nav class="bottom-nav">
+
+    <a href="index.html" class="nav-item">
+      <span>⌂</span>
+      <small>Beranda</small>
+    </a>
+
+    <a href="foto.html" class="nav-item">
+      <span>▧</span>
+      <small>Foto</small>
+    </a>
+
+    <a href="video.html" class="nav-item">
+      <span>▶</span>
+      <small>Video</small>
+    </a>
+
+    <a href="statistik.html" class="nav-item">
+      <span>▥</span>
+      <small>Statistik</small>
+    </a>
+
+    <a href="profil.html" class="nav-item active">
+      <span>♙</span>
+      <small>Profil</small>
+    </a>
+
+  </nav>
+
+</div>
+
+<script>
+
+/* ==================================
+   SUPABASE CONFIGURATION
+================================== */
+
+const SUPABASE_URL =
+  "https://pjkekzxdmybjasevwwpn.supabase.co";
+
+const SUPABASE_ANON_KEY =
+  "sb_publishable_VWeC_bKfkvnETZ78kH2lYA_ueajOmzg";
+
+const db = window.supabase.createClient(
+  SUPABASE_URL,
+  SUPABASE_ANON_KEY,
+  {
+    auth: {
+      persistSession: true,
+      autoRefreshToken: true,
+      detectSessionInUrl: true
+    }
+  }
+);
+
+let currentUser = null;
+let settingsLoaded = false;
+
+
+/* ==================================
+   STATUS
+================================== */
+
+function showMessage(message, type = "") {
+
+  const status = document.getElementById("statusMessage");
+
+  status.textContent = message;
+  status.className = "privacy-status";
+
+  if (type) {
+    status.classList.add(type);
+  }
+
+  status.classList.remove("hidden");
+}
+
+function hideMessage() {
+
+  document.getElementById("statusMessage")
+    .classList.add("hidden");
+}
+
+
+/* ==================================
+   AUTHENTICATION
+================================== */
+
+async function getCurrentUser() {
+
+  const {
+    data: { session },
+    error: sessionError
+  } = await db.auth.getSession();
+
+  if (sessionError) throw sessionError;
+
+  if (!session) return null;
+
+  const {
+    data: { user },
+    error
+  } = await db.auth.getUser(session.access_token);
+
+  if (error) throw error;
+
+  return user || null;
+}
+
+
+/* ==================================
+   LOAD PRIVACY SETTINGS
+================================== */
+
+async function loadPrivacy() {
+
+  if (!settingsLoaded) {
+    document.getElementById("loadingStatus")
+      .classList.remove("hidden");
+  }
+
+  hideMessage();
+
+  try {
+
+    currentUser = await getCurrentUser();
+
+    if (!currentUser) {
+
+      document.getElementById("loadingStatus")
+        .classList.add("hidden");
+
+      document.getElementById("privacyContent")
+        .classList.add("hidden");
+
+      showMessage(
+        "Sesi login tidak ditemukan. Silakan login kembali.",
+        "error"
+      );
+
+      return;
+    }
+
+    const { data, error } = await db
+      .from("profiles")
+      .select(`
+        id,
+        is_private,
+        show_activity,
+        profile_visibility,
+        comment_permission,
+        message_permission
+      `)
+      .eq("id", currentUser.id)
+      .maybeSingle();
+
+    if (error) throw error;
+
+    if (!data) {
+      throw new Error(
+        "Profil akun belum ditemukan di tabel profiles."
+      );
+    }
+
+    /* ISI FORM */
+
+    document.getElementById("privateAccount").checked =
+      data.is_private ?? false;
+
+    document.getElementById("showActivity").checked =
+      data.show_activity ?? true;
+
+    document.getElementById("profileVisibility").value =
+      data.profile_visibility || "everyone";
+
+    document.getElementById("commentPermission").value =
+      data.comment_permission || "everyone";
+
+    document.getElementById("messagePermission").value =
+      data.message_permission || "everyone";
+
+    document.getElementById("accountEmail").textContent =
+      currentUser.email || "-";
+
+    document.getElementById("accountId").textContent =
+      currentUser.id;
+
+    document.getElementById("loadingStatus")
+      .classList.add("hidden");
+
+    document.getElementById("privacyContent")
+      .classList.remove("hidden");
+
+    settingsLoaded = true;
+
+  } catch (error) {
+
+    console.error("Privacy load error:", error);
+
+    document.getElementById("loadingStatus")
+      .classList.add("hidden");
+
+    showMessage(
+      "Gagal memuat pengaturan: " + error.message,
+      "error"
+    );
+  }
+}
+
+
+/* ==================================
+   SAVE PRIVACY SETTINGS
+================================== */
+
+async function savePrivacy() {
+
+  const button =
+    document.getElementById("saveSettingsBtn");
+
+  if (!currentUser || !settingsLoaded) {
+
+    showMessage(
+      "Akun belum siap. Muat ulang halaman.",
+      "error"
+    );
+
+    return;
+  }
+
+  button.disabled = true;
+
+  button.innerHTML =
+    '<i class="fas fa-spinner fa-spin"></i> MENYIMPAN...';
+
+  try {
+
+    const settings = {
+      is_private:
+        document.getElementById("privateAccount").checked,
+
+      show_activity:
+        document.getElementById("showActivity").checked,
+
+      profile_visibility:
+        document.getElementById("profileVisibility").value,
+
+      comment_permission:
+        document.getElementById("commentPermission").value,
+
+      message_permission:
+        document.getElementById("messagePermission").value
+    };
+
+    console.log("Pengaturan yang akan disimpan:", settings);
+    console.log("User ID:", currentUser.id);
+
+    const { data, error } = await db
+      .from("profiles")
+      .update(settings)
+      .eq("id", currentUser.id)
+      .select("id");
+
+    console.log("Hasil penyimpanan:", data);
+    console.log("Error penyimpanan:", error);
+
+    if (error) throw error;
+
+    if (!data || data.length === 0) {
+
+      throw new Error(
+        "Pengaturan tidak tersimpan. Periksa izin UPDATE RLS pada profiles."
+      );
+    }
+
+    showMessage(
+      "Pengaturan privasi berhasil disimpan!",
+      "success"
+    );
+
+  } catch (error) {
+
+    console.error("Privacy save error:", error);
+
+    showMessage(
+      "Gagal menyimpan: " + error.message,
+      "error"
+    );
+
+  } finally {
+
+    button.disabled = false;
+
+    button.innerHTML =
+      '<i class="fas fa-save"></i> SIMPAN PENGATURAN PRIVASI';
+  }
+}
+
+
+/* ==================================
+   PASSWORD PANEL
+================================== */
+
+function togglePasswordPanel() {
+
+  document.getElementById("passwordPanel")
+    .classList.toggle("hidden");
+}
+
+
+/* ==================================
+   CHANGE PASSWORD
+================================== */
+
+async function changePassword() {
+
+  const newPassword =
+    document.getElementById("newPassword").value;
+
+  const confirmPassword =
+    document.getElementById("confirmPassword").value;
+
+  const button =
+    document.getElementById("changePasswordBtn");
+
+  if (!newPassword || !confirmPassword) {
+
+    showMessage(
+      "Silakan isi kedua kolom password.",
+      "error"
+    );
+
+    return;
+  }
+
+  if (newPassword.length < 8) {
+
+    showMessage(
+      "Password minimal 8 karakter.",
+      "error"
+    );
+
+    return;
+  }
+
+  if (newPassword !== confirmPassword) {
+
+    showMessage(
+      "Konfirmasi password tidak cocok.",
+      "error"
+    );
+
+    return;
+  }
+
+  if (!confirm("Yakin ingin mengubah password akun?")) {
+    return;
+  }
+
+  button.disabled = true;
+  button.textContent = "MEMPROSES...";
+
+  try {
+
+    const user = await getCurrentUser();
+
+    if (!user) {
+      throw new Error("Sesi login sudah berakhir.");
+    }
+
+    const { error } = await db.auth.updateUser({
+      password: newPassword
+    });
+
+    if (error) throw error;
+
+    document.getElementById("newPassword").value = "";
+    document.getElementById("confirmPassword").value = "";
+
+    document.getElementById("passwordPanel")
+      .classList.add("hidden");
+
+    showMessage(
+      "Password berhasil diperbarui!",
+      "success"
+    );
+
+  } catch (error) {
+
+    console.error("Password update error:", error);
+
+    showMessage(
+      "Gagal mengubah password: " + error.message,
+      "error"
+    );
+
+  } finally {
+
+    button.disabled = false;
+    button.textContent = "SIMPAN PASSWORD BARU";
+  }
+}
+
+
+/* ==================================
+   LOGOUT ALL DEVICES
+================================== */
+
+async function logoutAllDevices() {
+
+  const confirmed = confirm(
+    "Keluar dari semua perangkat? Kamu harus login kembali."
+  );
+
+  if (!confirmed) return;
+
+  try {
+
+    const { error } = await db.auth.signOut({
+      scope: "global"
+    });
+
+    if (error) throw error;
+
+    alert(
+      "Sesi login telah diminta untuk diakhiri. Silakan login kembali."
+    );
+
+    window.location.replace("login.html");
+
+  } catch (error) {
+
+    console.error("Global logout error:", error);
+
+    showMessage(
+      "Gagal keluar: " + error.message,
+      "error"
+    );
+  }
+}
+
+  
+/* ==================================
+   PENGAJUAN PENGHAPUSAN AKUN
+================================== */
+
+async function loadDeletionRequest() {
+  const button = document.getElementById("deleteAccountBtn");
+
+  try {
+    const user = await getCurrentUser();
+    if (!user) return;
+
+    const { data, error } = await db
+      .from("account_deletion_requests")
+      .select("status")
+      .eq("user_id", user.id)
+      .maybeSingle();
+
+    if (error) throw error;
+
+    if (data) {
+      button.disabled = true;
+
+      if (data.status === "pending") {
+        button.textContent = "PENGHAPUSAN AKUN SEDANG DITINJAU";
+      } else if (data.status === "approved") {
+        button.textContent = "PENGHAPUSAN AKUN DISETUJUI";
+      } else if (data.status === "completed") {
+        button.textContent = "PENGHAPUSAN AKUN SELESAI";
+      } else if (data.status === "rejected") {
+        button.textContent = "PENGHAPUSAN AKUN DITOLAK";
+      }
+    }
+  } catch (error) {
+    console.error("Gagal memuat status penghapusan:", error);
+  }
+}
+
+async function submitDeletionRequest() {
+  const button = document.getElementById("deleteAccountBtn");
+
+  if (!confirm(
+    "Yakin ingin mengajukan penghapusan akun SAE? Permintaan akan ditinjau oleh admin."
+  )) return;
+
+  button.disabled = true;
+  button.textContent = "MENGIRIM PENGAJUAN...";
+
+  try {
+    const user = await getCurrentUser();
+
+    if (!user) {
+      throw new Error("Silakan login kembali.");
+    }
+
+    const { error } = await db
+      .from("account_deletion_requests")
+      .insert({
+        user_id: user.id,
+        status: "pending"
+      });
+
+    if (error) throw error;
+
+    button.textContent = "PENGHAPUSAN AKUN SEDANG DITINJAU";
+
+    showMessage(
+      "Pengajuan penghapusan akun berhasil dikirim. Silakan menunggu peninjauan admin.",
+      "success"
+    );
+
+  } catch (error) {
+    console.error("Pengajuan penghapusan gagal:", error);
+
+    button.disabled = false;
+    button.textContent = "AJUKAN PENGHAPUSAN AKUN";
+
+    showMessage(
+      "Pengajuan gagal: " + error.message,
+      "error"
+    );
+
+    await loadDeletionRequest();
+  }
+}
+
+document.addEventListener("DOMContentLoaded", () => {
+  const button = document.getElementById("deleteAccountBtn");
+
+  if (button) {
+    button.addEventListener("click", submitDeletionRequest);
+    loadDeletionRequest();
+  }
+});
+
+
+
+/* ==================================
+   AUTO LOAD
+================================== */
+
+document.addEventListener(
+  "DOMContentLoaded",
+  loadPrivacy
+);
+
+</script>
+
+</body>
+</html>
