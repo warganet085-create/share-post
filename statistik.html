@@ -1,0 +1,733 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#050505">
+  <title>SAE - STATISTIK</title>
+
+  <link rel="stylesheet" href="statistik.css">
+
+  <link rel="stylesheet"
+    href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+</head>
+
+<body>
+
+<div class="app">
+
+  <header class="header">
+
+    <div class="logo" aria-label="SAE">
+      <span class="plane">➤</span>
+      <span class="split-letter">S</span><span class="split-letter">A</span><span class="split-letter">E</span>
+      <div class="logo-line"></div>
+    </div>
+
+    <div class="header-icons">
+      <span class="header-label">Statistik</span>
+
+      <button
+        class="refresh-btn"
+        id="refreshBtn"
+        type="button"
+        onclick="loadStatistics()"
+        title="Refresh"
+        aria-label="Refresh statistik">
+        <i class="fas fa-sync-alt"></i>
+      </button>
+    </div>
+
+  </header>
+
+  <main class="feed">
+
+    <div class="section-title">
+      <h2>STATISTIK AKUN</h2>
+      <p>Ringkasan aktivitas akun SAE kamu</p>
+    </div>
+
+    <div id="loadingStatus" class="status">
+      Memuat statistik akun...
+    </div>
+
+    <div id="errorStatus" class="status error hidden"></div>
+
+    <div id="statisticsContent" class="hidden">
+
+      <section class="overview">
+
+        <div class="overview-header">
+          <div>
+            <div class="overview-label">TOTAL PENGIKUT</div>
+            <h1 id="followersCount">0</h1>
+            <p>Orang yang mengikuti akun kamu</p>
+          </div>
+
+          <div class="overview-icon">♙</div>
+        </div>
+
+        <div class="overview-footer">
+          <span>Status pengikut akun</span>
+          <strong>Data aktual</strong>
+        </div>
+
+      </section>
+
+      <h3 class="section-heading">POSTINGAN SAYA</h3>
+
+      <div class="stats-grid">
+
+        <div class="stat-card">
+          <div class="stat-icon">▣</div>
+          <span>Total Postingan</span>
+          <strong id="postsCount">0</strong>
+        </div>
+
+        <div class="stat-card">
+          <div class="stat-icon">▤</div>
+          <span>Postingan Teks</span>
+          <strong id="textCount">0</strong>
+        </div>
+
+        <div class="stat-card">
+          <div class="stat-icon">▧</div>
+          <span>Foto</span>
+          <strong id="imagesCount">0</strong>
+        </div>
+
+        <div class="stat-card">
+          <div class="stat-icon">▶</div>
+          <span>Video</span>
+          <strong id="videosCount">0</strong>
+        </div>
+
+      </div>
+
+      <h3 class="section-heading">INTERAKSI POSTINGAN</h3>
+
+      <div class="stats-grid">
+
+        <div class="stat-card">
+          <div class="stat-icon">♥</div>
+          <span>Total Suka</span>
+          <strong id="likesCount">0</strong>
+        </div>
+
+        <div class="stat-card">
+          <div class="stat-icon">▤</div>
+          <span>Total Komentar</span>
+          <strong id="commentsCount">0</strong>
+        </div>
+
+        <div class="stat-card">
+          <div class="stat-icon">↗</div>
+          <span>Aktivitas Berbagi</span>
+          <strong id="sharesCount">0</strong>
+        </div>
+
+        <div class="stat-card">
+          <div class="stat-icon">♙</div>
+          <span>Pengikut dari Promosi</span>
+          <strong id="promotionFollowersCount">0</strong>
+        </div>
+
+      </div>
+
+      <h3 class="section-heading">AKTIVITAS MINGGUAN</h3>
+
+      <section class="activity-card">
+
+        <div class="activity-header">
+          <div>
+            <strong>Postingan 7 Hari Terakhir</strong>
+            <small>Jumlah postingan setiap hari</small>
+          </div>
+
+          <span class="activity-badge">7 HARI</span>
+        </div>
+
+        <div class="chart" id="weeklyChart"></div>
+
+        <div class="chart-legend">
+          <span></span>
+          Jumlah postingan
+        </div>
+
+      </section>
+
+    </div>
+
+  </main>
+
+  <nav class="bottom-nav">
+
+    <a href="index.html" class="nav-item">
+      <span>⌂</span>
+      <small>Beranda</small>
+    </a>
+
+    <a href="foto.html" class="nav-item">
+      <span>▧</span>
+      <small>Foto</small>
+    </a>
+
+    <a href="video.html" class="nav-item">
+      <span>▶</span>
+      <small>Video</small>
+    </a>
+
+    <a href="statistik.html" class="nav-item active">
+      <span>▥</span>
+      <small>Statistik</small>
+    </a>
+
+    <a href="profil.html" class="nav-item">
+      <span>♙</span>
+      <small>Profil</small>
+    </a>
+
+  </nav>
+
+</div>
+
+<script>
+
+/* =====================================
+   SUPABASE CONFIGURATION
+===================================== */
+
+const SUPABASE_URL =
+  "https://pjkekzxdmybjasevwwpn.supabase.co";
+
+const SUPABASE_ANON_KEY =
+  "sb_publishable_VWeC_bKfkvnETZ78kH2lYA_ueajOmzg";
+
+const db = window.supabase.createClient(
+  SUPABASE_URL,
+  SUPABASE_ANON_KEY,
+  {
+    auth: {
+      persistSession: true,
+      autoRefreshToken: true,
+      detectSessionInUrl: true
+    }
+  }
+);
+
+
+/* =====================================
+   FORMAT ANGKA
+===================================== */
+
+function formatNumber(value) {
+  return Number(value || 0).toLocaleString("id-ID");
+}
+
+
+/* =====================================
+   STATUS HALAMAN
+===================================== */
+
+function showLoading(message) {
+
+  document.getElementById("loadingStatus").textContent =
+    message;
+
+  document.getElementById("loadingStatus")
+    .classList.remove("hidden");
+
+  document.getElementById("errorStatus")
+    .classList.add("hidden");
+
+  document.getElementById("statisticsContent")
+    .classList.add("hidden");
+
+}
+
+
+function showError(message) {
+
+  const error = document.getElementById("errorStatus");
+
+  error.textContent = message;
+
+  error.classList.remove("hidden");
+
+  document.getElementById("loadingStatus")
+    .classList.add("hidden");
+
+  document.getElementById("statisticsContent")
+    .classList.add("hidden");
+
+}
+
+
+/* =====================================
+   AMBIL POSTINGAN MILIK USER
+===================================== */
+
+async function getAllOwnPosts(userId) {
+
+  const allPosts = [];
+  const pageSize = 1000;
+
+  for (
+    let start = 0;
+    ;
+    start += pageSize
+  ) {
+
+    const { data, error } = await db
+      .from("posts")
+      .select("id,media_type,created_at")
+      .eq("user_id", userId)
+      .order("created_at", { ascending: false })
+      .range(start, start + pageSize - 1);
+
+    if (error) throw error;
+
+    const rows = data || [];
+
+    allPosts.push(...rows);
+
+    if (rows.length < pageSize) break;
+
+  }
+
+  return allPosts;
+
+}
+
+
+/* =====================================
+   HITUNG INTERAKSI
+===================================== */
+
+async function countInteractions(table, postIds) {
+
+  if (!postIds.length) return 0;
+
+  let total = 0;
+  const batchSize = 200;
+
+  for (
+    let i = 0;
+    i < postIds.length;
+    i += batchSize
+  ) {
+
+    const batch = postIds.slice(i, i + batchSize);
+
+    const { count, error } = await db
+      .from(table)
+      .select("post_id", {
+        count: "exact",
+        head: true
+      })
+      .in("post_id", batch);
+
+    if (error) throw error;
+
+    total += count || 0;
+
+  }
+
+  return total;
+
+}
+
+
+/* =====================================
+   HITUNG PENGIKUT
+===================================== */
+
+async function countFollowers(userId) {
+
+  const { count, error } = await db
+    .from("user_follows")
+    .select("id", {
+      count: "exact",
+      head: true
+    })
+    .eq("following_id", userId);
+
+  if (error) throw error;
+
+  return count || 0;
+
+}
+
+
+/* =====================================
+   HITUNG PENGIKUT DARI PROMOSI
+===================================== */
+
+async function countPromotionFollowers() {
+
+  const { data, error } = await db.rpc(
+    "sp_count_promotion_followers"
+  );
+
+  if (error) throw error;
+
+  return Number(data || 0);
+
+}
+
+
+/* =====================================
+   TANGGAL LOKAL
+===================================== */
+
+function localDateKey(date) {
+
+  const year = date.getFullYear();
+
+  const month = String(
+    date.getMonth() + 1
+  ).padStart(2, "0");
+
+  const day = String(
+    date.getDate()
+  ).padStart(2, "0");
+
+  return `${year}-${month}-${day}`;
+
+}
+
+
+/* =====================================
+   GRAFIK AKTIVITAS 7 HARI
+===================================== */
+
+function renderWeeklyChart(posts) {
+
+  const today = new Date();
+
+  today.setHours(0, 0, 0, 0);
+
+  const days = [];
+
+  for (let i = 6; i >= 0; i--) {
+
+    const date = new Date(today);
+
+    date.setDate(today.getDate() - i);
+
+    days.push({
+
+      key: localDateKey(date),
+
+      label: date.toLocaleDateString("id-ID", {
+        weekday: "short"
+      }),
+
+      count: 0
+
+    });
+
+  }
+
+  const dayMap = new Map(
+    days.map(day => [day.key, day])
+  );
+
+  posts.forEach(post => {
+
+    if (!post.created_at) return;
+
+    const date = new Date(post.created_at);
+
+    if (Number.isNaN(date.getTime())) return;
+
+    const day = dayMap.get(
+      localDateKey(date)
+    );
+
+    if (day) day.count++;
+
+  });
+
+  const maximum = Math.max(
+    1,
+    ...days.map(day => day.count)
+  );
+
+  const chart = document.getElementById("weeklyChart");
+
+  chart.innerHTML = "";
+
+  days.forEach(day => {
+
+    const height = day.count === 0
+      ? 4
+      : Math.max(
+          5,
+          (day.count / maximum) * 95
+        );
+
+    const column = document.createElement("div");
+
+    column.className = "chart-column";
+
+    const bar = document.createElement("div");
+
+    bar.className = "bar";
+
+    bar.style.height = height + "px";
+
+    bar.title = day.count + " postingan";
+
+    const label = document.createElement("small");
+
+    label.textContent = day.label;
+
+    column.append(bar, label);
+
+    chart.appendChild(column);
+
+  });
+
+}
+
+
+/* =====================================
+   VALIDASI SESI SUPABASE
+===================================== */
+
+async function getAuthenticatedUser() {
+
+  const {
+    data: { session },
+    error: sessionError
+  } = await db.auth.getSession();
+
+  if (sessionError) {
+    throw sessionError;
+  }
+
+  if (!session) {
+    return null;
+  }
+
+  const {
+    data: { user },
+    error: authError
+  } = await db.auth.getUser(session.access_token);
+
+  if (authError) {
+
+    if (
+      authError.status === 401 ||
+      authError.status === 403
+    ) {
+      return null;
+    }
+
+    throw authError;
+
+  }
+
+  return user || null;
+
+}
+
+
+/* =====================================
+   MUAT STATISTIK
+===================================== */
+
+let statisticsLoading = false;
+
+async function loadStatistics() {
+
+  if (statisticsLoading) return;
+
+  statisticsLoading = true;
+
+  const refreshButton =
+    document.getElementById("refreshBtn");
+
+  showLoading("Memuat statistik akun...");
+
+  refreshButton.disabled = true;
+
+  refreshButton.innerHTML =
+    '<i class="fas fa-sync-alt fa-spin"></i>';
+
+  try {
+
+    /* 1. VALIDASI LOGIN */
+
+    const user = await getAuthenticatedUser();
+
+    if (!user) {
+
+      showError(
+        "Sesi login tidak ditemukan atau sudah berakhir. Silakan login kembali."
+      );
+
+      return;
+
+    }
+
+    /* 2. AMBIL POSTINGAN */
+
+    const posts = await getAllOwnPosts(user.id);
+
+    const postIds = posts.map(
+      post => post.id
+    );
+
+    /* 3. HITUNG POSTINGAN */
+
+    const totalPosts = posts.length;
+
+    const textPosts = posts.filter(
+      post => post.media_type === null
+    ).length;
+
+    const imagePosts = posts.filter(
+      post => post.media_type === "image"
+    ).length;
+
+    const videoPosts = posts.filter(
+      post => post.media_type === "video"
+    ).length;
+
+    /* 4. HITUNG INTERAKSI DAN PENGIKUT PROMOSI */
+
+    const [
+      followers,
+      likes,
+      comments,
+      shares,
+      promotionFollowers
+    ] = await Promise.all([
+
+      countFollowers(user.id),
+
+      countInteractions(
+        "post_likes",
+        postIds
+      ),
+
+      countInteractions(
+        "post_comments",
+        postIds
+      ),
+
+      countInteractions(
+        "post_shares",
+        postIds
+      ),
+
+      countPromotionFollowers()
+
+    ]);
+
+    /* 5. TAMPILKAN DATA */
+
+    document.getElementById("followersCount").textContent =
+      formatNumber(followers);
+
+    document.getElementById("postsCount").textContent =
+      formatNumber(totalPosts);
+
+    document.getElementById("textCount").textContent =
+      formatNumber(textPosts);
+
+    document.getElementById("imagesCount").textContent =
+      formatNumber(imagePosts);
+
+    document.getElementById("videosCount").textContent =
+      formatNumber(videoPosts);
+
+    document.getElementById("likesCount").textContent =
+      formatNumber(likes);
+
+    document.getElementById("commentsCount").textContent =
+      formatNumber(comments);
+
+    document.getElementById("sharesCount").textContent =
+      formatNumber(shares);
+
+    document.getElementById("promotionFollowersCount").textContent =
+      formatNumber(promotionFollowers);
+
+    /* 6. GRAFIK MINGGUAN */
+
+    renderWeeklyChart(posts);
+
+    /* 7. TAMPILKAN HALAMAN */
+
+    document.getElementById("loadingStatus")
+      .classList.add("hidden");
+
+    document.getElementById("errorStatus")
+      .classList.add("hidden");
+
+    document.getElementById("statisticsContent")
+      .classList.remove("hidden");
+
+  } catch (error) {
+
+    console.error(
+      "Gagal memuat statistik:",
+      error
+    );
+
+    showError(
+      "Gagal memuat statistik. " +
+      (error.message || "Kesalahan tidak diketahui.")
+    );
+
+  } finally {
+
+    refreshButton.disabled = false;
+
+    refreshButton.innerHTML =
+      '<i class="fas fa-sync-alt"></i>';
+
+    statisticsLoading = false;
+
+  }
+
+}
+
+
+/* =====================================
+   PANTAU PERUBAHAN AUTENTIKASI
+===================================== */
+
+db.auth.onAuthStateChange((event, session) => {
+
+  console.log(
+    "Status autentikasi:",
+    event
+  );
+
+});
+
+
+/* =====================================
+   OTOMATIS MEMUAT HALAMAN
+===================================== */
+
+document.addEventListener(
+  "DOMContentLoaded",
+  () => {
+
+    loadStatistics();
+
+  }
+);
+
+</script>
+
+</body>
+</html>
