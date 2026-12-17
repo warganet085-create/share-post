@@ -1,0 +1,1287 @@
+
+/* =========================================
+   SHARE POST - ADMIN.CSS
+   BLACK & GOLD PREMIUM ADMIN PANEL
+========================================= */
+
+:root {
+  --gold: #ffc400;
+  --gold-hover: #ffda45;
+  --black: #050505;
+  --sidebar: #090909;
+  --card: #111111;
+  --panel: #0d0d0d;
+  --line: #292929;
+  --muted: #999999;
+  --white: #ffffff;
+  --green: #20c878;
+  --red: #ff4545;
+  --blue: #4da3ff;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  min-height: 100%;
+  scroll-behavior: smooth;
+}
+
+body {
+  min-height: 100vh;
+  background: var(--black);
+  color: var(--white);
+  font-family: Arial, Helvetica, sans-serif;
+  overflow-x: hidden;
+}
+
+[hidden] {
+  display: none !important;
+}
+
+button,
+input,
+select,
+textarea {
+  font: inherit;
+}
+
+button {
+  -webkit-tap-highlight-color: transparent;
+  cursor: pointer;
+}
+
+
+#refreshDeletions {
+  background: #050505;
+  color: #f5c400;
+  border: 1px solid #c49b00;
+  border-radius: 12px;
+  padding: 12px 20px;
+  font-size: 14px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: 0.2s ease;
+}
+
+#refreshDeletions:active {
+  background: #252000;
+  transform: scale(0.97);
+}
+
+
+
+/* =========================================
+   ADMIN APP
+========================================= */
+
+.admin-app {
+  display: flex;
+  min-height: 100vh;
+  width: 100%;
+  background: var(--black);
+}
+
+/* =========================================
+   SIDEBAR
+========================================= */
+
+.sidebar {
+  width: 250px;
+  min-width: 250px;
+  min-height: 100vh;
+  padding: 22px 15px;
+  display: flex;
+  flex-direction: column;
+  background: var(--sidebar);
+  border-right: 1px solid var(--line);
+  position: sticky;
+  top: 0;
+  align-self: flex-start;
+  height: 100vh;
+  overflow-y: auto;
+  z-index: 1000;
+}
+
+/* BRAND */
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 5px 7px 23px;
+  margin-bottom: 22px;
+  border-bottom: 1px solid var(--line);
+}
+
+.brand-logo {
+  width: 43px;
+  height: 43px;
+  min-width: 43px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #000;
+  background: var(--gold);
+  border-radius: 11px;
+  font-size: 19px;
+  font-weight: 900;
+}
+
+.brand strong {
+  display: block;
+  color: var(--gold);
+  font-size: 15px;
+  letter-spacing: .5px;
+}
+
+.brand small {
+  display: block;
+  color: var(--muted);
+  font-size: 10px;
+  margin-top: 4px;
+  letter-spacing: 1px;
+}
+
+/* MENU TITLE */
+
+.menu-title {
+  color: #777777;
+  font-size: 10px;
+  font-weight: 900;
+  letter-spacing: 1.3px;
+  padding: 0 10px;
+  margin: 13px 0 9px;
+}
+
+/* MENU BUTTON */
+
+.menu {
+  width: 100%;
+  min-height: 43px;
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  padding: 11px 13px;
+  margin-bottom: 5px;
+
+  color: #cccccc;
+  background: transparent;
+  border: 1px solid transparent;
+  border-radius: 9px;
+
+  font-size: 13px;
+  font-weight: 700;
+  text-align: left;
+
+  transition: background .2s, color .2s, border-color .2s;
+}
+
+.menu:hover {
+  color: var(--gold);
+  background: #171717;
+}
+
+.menu.active {
+  color: var(--gold);
+  background: #211b08;
+  border-color: #665000;
+  box-shadow: inset 3px 0 0 var(--gold);
+}
+
+/* LOGOUT */
+
+.logout {
+  width: 100%;
+  min-height: 42px;
+  padding: 11px 13px;
+  margin-top: 7px;
+
+  color: #ff7777;
+  background: #1b0909;
+  border: 1px solid #542020;
+  border-radius: 9px;
+
+  font-size: 13px;
+  font-weight: 800;
+  text-align: left;
+}
+
+.logout:hover {
+  color: white;
+  background: #8e1717;
+  border-color: #b52c2c;
+}
+
+/* =========================================
+   MAIN CONTENT
+========================================= */
+
+.main-content {
+  flex: 1;
+  min-width: 0;
+  padding: 25px;
+  background: var(--black);
+  overflow-x: hidden;
+}
+
+/* =========================================
+   TOPBAR
+========================================= */
+
+.topbar {
+  min-height: 65px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 15px;
+
+  padding-bottom: 18px;
+  margin-bottom: 25px;
+  border-bottom: 1px solid var(--line);
+}
+
+.topbar > div:first-of-type {
+  min-width: 0;
+}
+
+#pageTitle {
+  display: block;
+  color: var(--white);
+  font-size: 18px;
+  font-weight: 900;
+}
+
+#adminIdentity {
+  display: block;
+  color: var(--muted);
+  font-size: 11px;
+  margin-top: 5px;
+  overflow-wrap: anywhere;
+}
+
+.topbar-actions {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-shrink: 0;
+}
+
+/* OPEN SHARE POST */
+
+.open-sharepost-btn {
+  padding: 11px 15px;
+  color: var(--gold);
+  background: #171300;
+  border: 1px solid var(--gold);
+  border-radius: 9px;
+  font-size: 11px;
+  font-weight: 900;
+  transition: .2s;
+}
+
+.open-sharepost-btn:hover {
+  color: #000;
+  background: var(--gold);
+}
+
+/* OWNER BADGE */
+
+.owner-badge {
+  padding: 8px 12px;
+  color: var(--gold);
+  background: #211b08;
+  border: 1px solid #665000;
+  border-radius: 20px;
+  font-size: 10px;
+  font-weight: 900;
+  letter-spacing: .5px;
+}
+
+/* MOBILE MENU TOGGLE */
+
+.menu-toggle {
+  display: none;
+  width: 40px;
+  height: 40px;
+  min-width: 40px;
+
+  align-items: center;
+  justify-content: center;
+
+  color: var(--gold);
+  background: #171300;
+  border: 1px solid var(--gold);
+  border-radius: 9px;
+
+  font-size: 21px;
+}
+
+/* =========================================
+   CONTENT SECTION
+========================================= */
+
+.content-section {
+  width: 100%;
+  min-width: 0;
+}
+
+.content-section h2 {
+  color: var(--white);
+  font-size: 23px;
+  font-weight: 900;
+  margin-bottom: 8px;
+}
+
+.subtitle {
+  color: var(--muted);
+  font-size: 13px;
+  line-height: 1.6;
+  margin-bottom: 22px;
+}
+
+/* =========================================
+   DASHBOARD STATS
+========================================= */
+
+.stats-grid {
+  width: 100%;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 14px;
+  margin-bottom: 23px;
+}
+
+.stat-card {
+  min-width: 0;
+  min-height: 135px;
+  padding: 18px;
+
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 13px;
+
+  transition: border-color .2s;
+}
+
+.stat-card:hover {
+  border-color: #695400;
+}
+
+.stat-card span {
+  display: block;
+  color: #cccccc;
+  font-size: 12px;
+  line-height: 1.5;
+  margin-bottom: 12px;
+}
+
+.stat-card strong {
+  display: block;
+  color: var(--gold);
+  font-size: 25px;
+  font-weight: 900;
+  overflow-wrap: anywhere;
+}
+
+.stat-card small {
+  display: block;
+  color: var(--muted);
+  font-size: 11px;
+  margin-top: 8px;
+}
+
+/* =========================================
+   PANEL
+========================================= */
+
+.panel {
+  width: 100%;
+  min-width: 0;
+  padding: 21px;
+  margin-bottom: 18px;
+
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 14px;
+}
+
+.panel h3 {
+  color: var(--gold);
+  font-size: 16px;
+  font-weight: 900;
+  margin-bottom: 13px;
+}
+
+.panel p {
+  color: #aaaaaa;
+  font-size: 13px;
+  line-height: 1.8;
+  overflow-wrap: anywhere;
+}
+
+.status {
+  display: inline-block;
+  padding: 7px 11px;
+  margin-top: 12px;
+
+  color: var(--green);
+  background: #092719;
+  border: 1px solid #176b43;
+  border-radius: 7px;
+
+  font-size: 10px;
+  font-weight: 900;
+}
+
+/* =========================================
+   GENERAL BUTTON
+========================================= */
+
+.main-content button:not(.menu-toggle):not(.open-sharepost-btn) {
+  -webkit-tap-highlight-color: transparent;
+}
+
+#refreshUsers,
+#refreshPromotions,
+#refreshWithdrawals,
+#refreshAdDeposits,
+#closeUserDetail {
+  padding: 11px 15px;
+  margin: 12px 7px 12px 0;
+
+  color: #000;
+  background: var(--gold);
+  border: none;
+  border-radius: 8px;
+
+  font-size: 11px;
+  font-weight: 900;
+}
+
+#refreshUsers:hover,
+#refreshPromotions:hover,
+#refreshWithdrawals:hover,
+#refreshAdDeposits:hover,
+#closeUserDetail:hover {
+  background: var(--gold-hover);
+}
+
+/* =========================================
+   SELECT FILTER
+========================================= */
+
+#withdrawalStatusFilter,
+#adDepositStatusFilter {
+  width: auto;
+  min-width: 190px;
+  max-width: 100%;
+  padding: 11px 13px;
+  margin: 12px 8px 12px 0;
+
+  color: white;
+  background: #080808;
+  border: 1px solid #444444;
+  border-radius: 8px;
+
+  font-size: 12px;
+  outline: none;
+}
+
+#withdrawalStatusFilter:focus,
+#adDepositStatusFilter:focus {
+  border-color: var(--gold);
+}
+
+/* =========================================
+   MESSAGE
+========================================= */
+
+#userMessage,
+#promotionMessage,
+#withdrawalMessage,
+#adDepositMessage {
+  padding: 10px 0;
+  color: var(--muted);
+  font-size: 12px;
+  line-height: 1.7;
+  overflow-wrap: anywhere;
+}
+
+/* =========================================
+   USER LIST
+========================================= */
+
+#userList,
+#promotionList,
+#withdrawalList,
+#adDepositList {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  width: 100%;
+}
+
+.user-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+
+  padding: 15px;
+  background: #090909;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+}
+
+.user-item h4 {
+  color: white;
+  font-size: 13px;
+  margin-bottom: 6px;
+  overflow-wrap: anywhere;
+}
+
+.user-item p {
+  color: var(--muted);
+  font-size: 11px;
+  line-height: 1.7;
+  overflow-wrap: anywhere;
+}
+
+.user-item button {
+  flex-shrink: 0;
+  padding: 9px 12px;
+  color: #000;
+  background: var(--gold);
+  border: none;
+  border-radius: 7px;
+  font-size: 10px;
+  font-weight: 900;
+}
+
+/* =========================================
+   USER DETAIL
+========================================= */
+
+#userDetailPanel {
+  margin-top: 17px;
+  padding: 17px;
+  background: #090909;
+  border: 1px solid var(--gold);
+  border-radius: 11px;
+}
+
+#userDetailContent {
+  margin-top: 12px;
+}
+
+#userDetailContent p {
+  color: #cccccc;
+  font-size: 12px;
+  line-height: 1.8;
+  overflow-wrap: anywhere;
+}
+
+#userDetailContent button {
+  margin: 7px 5px 7px 0;
+}
+
+/* =========================================
+   WITHDRAWAL ITEM
+========================================= */
+
+.withdrawal-item {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+
+  padding: 17px;
+  background: #090909;
+  border: 1px solid var(--line);
+  border-radius: 11px;
+}
+
+.withdrawal-item h4 {
+  color: var(--gold);
+  font-size: 14px;
+  overflow-wrap: anywhere;
+}
+
+.withdrawal-item p {
+  color: #bbbbbb;
+  font-size: 12px;
+  line-height: 1.7;
+  overflow-wrap: anywhere;
+}
+
+.withdrawal-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.withdrawal-actions button {
+  padding: 9px 12px;
+  border: none;
+  border-radius: 7px;
+  font-size: 10px;
+  font-weight: 900;
+}
+
+.withdrawal-actions .approve {
+  color: #000;
+  background: var(--gold);
+}
+
+.withdrawal-actions .processing {
+  color: white;
+  background: #155b94;
+}
+
+.withdrawal-actions .paid {
+  color: #000;
+  background: var(--green);
+}
+
+.withdrawal-actions .reject {
+  color: white;
+  background: #a51d1d;
+}
+
+.payout-detail {
+  padding: 13px;
+  background: #050505;
+  border: 1px solid var(--line);
+  border-radius: 9px;
+}
+
+.payout-detail img {
+  display: block;
+  max-width: 100%;
+  max-height: 280px;
+  margin-top: 10px;
+  object-fit: contain;
+  border-radius: 8px;
+}
+
+/* =========================================
+   PROMOTION ITEM
+========================================= */
+
+.promotion-item {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+
+  padding: 17px;
+  background: #090909;
+  border: 1px solid var(--line);
+  border-radius: 11px;
+}
+
+.promotion-item h4 {
+  color: var(--gold);
+  font-size: 14px;
+  overflow-wrap: anywhere;
+}
+
+.promotion-item p {
+  color: #bbbbbb;
+  font-size: 12px;
+  line-height: 1.7;
+  overflow-wrap: anywhere;
+}
+
+.promotion-item img {
+  display: block;
+  max-width: 100%;
+  max-height: 300px;
+  object-fit: contain;
+  border-radius: 8px;
+}
+
+.promotion-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.promotion-actions button {
+  padding: 9px 12px;
+  border: none;
+  border-radius: 7px;
+  font-size: 10px;
+  font-weight: 900;
+}
+
+.promotion-actions .approve {
+  color: #000;
+  background: var(--gold);
+}
+
+.promotion-actions .reject {
+  color: white;
+  background: #a51d1d;
+}
+
+.promotion-actions .activate {
+  color: #000;
+  background: var(--green);
+}
+
+/* =========================================
+   AD WALLET DEPOSIT
+========================================= */
+
+.ad-deposit-item {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+
+  padding: 17px;
+  background: #090909;
+  border: 1px solid #514200;
+  border-radius: 12px;
+}
+
+.ad-deposit-header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.ad-deposit-header h4 {
+  color: var(--gold);
+  font-size: 14px;
+  overflow-wrap: anywhere;
+}
+
+.ad-deposit-code {
+  color: var(--gold);
+  font-size: 12px;
+  font-weight: 900;
+}
+
+.ad-deposit-info {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.ad-deposit-info div {
+  min-width: 0;
+  padding: 11px;
+  background: #050505;
+  border: 1px solid #292929;
+  border-radius: 8px;
+}
+
+.ad-deposit-info span {
+  display: block;
+  color: var(--muted);
+  font-size: 10px;
+  margin-bottom: 6px;
+}
+
+.ad-deposit-info strong {
+  display: block;
+  color: #eeeeee;
+  font-size: 12px;
+  line-height: 1.6;
+  overflow-wrap: anywhere;
+}
+
+.ad-deposit-info .amount-usd strong {
+  color: var(--gold);
+  font-size: 19px;
+}
+
+.ad-deposit-info .amount-idr strong {
+  color: var(--green);
+  font-size: 15px;
+}
+
+.ad-deposit-proof-box {
+  padding: 13px;
+  background: #050505;
+  border: 1px solid #554400;
+  border-radius: 9px;
+}
+
+.ad-deposit-proof-box h5 {
+  color: var(--gold);
+  font-size: 12px;
+  margin-bottom: 11px;
+}
+
+.ad-deposit-proof-image {
+  display: block;
+  width: 100%;
+  max-width: 320px;
+  max-height: 320px;
+  margin: 0 auto;
+
+  object-fit: contain;
+  background: #000;
+  border: 1px solid #333;
+  border-radius: 8px;
+
+  cursor: zoom-in;
+}
+
+.ad-deposit-proof-image:hover {
+  border-color: var(--gold);
+}
+
+.ad-deposit-no-proof {
+  padding: 12px;
+  color: #ffc477;
+  background: #241707;
+  border: 1px solid #70420b;
+  border-radius: 8px;
+  font-size: 12px;
+  line-height: 1.6;
+}
+
+.ad-deposit-note {
+  padding: 12px;
+  color: #cccccc;
+  background: #050505;
+  border-left: 3px solid var(--gold);
+  border-radius: 5px;
+  font-size: 12px;
+  line-height: 1.7;
+  overflow-wrap: anywhere;
+}
+
+.ad-deposit-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 9px;
+}
+
+.ad-deposit-actions button {
+  min-width: 120px;
+  padding: 11px 14px;
+  border: none;
+  border-radius: 8px;
+  font-size: 11px;
+  font-weight: 900;
+}
+
+.ad-deposit-actions .approve {
+  color: #000;
+  background: var(--gold);
+}
+
+.ad-deposit-actions .approve:hover {
+  background: var(--gold-hover);
+}
+
+.ad-deposit-actions .reject {
+  color: white;
+  background: #a51d1d;
+}
+
+.ad-deposit-actions .reject:hover {
+  background: #c52a2a;
+}
+
+/* =========================================
+   STATUS LABELS
+========================================= */
+
+.status-badge {
+  display: inline-block;
+  padding: 5px 9px;
+  border-radius: 20px;
+  font-size: 10px;
+  font-weight: 900;
+  text-transform: uppercase;
+}
+
+.status-pending {
+  color: #ffd75c;
+  background: #382d08;
+  border: 1px solid #796000;
+}
+
+.status-approved,
+.status-active,
+.status-paid {
+  color: #54e6a0;
+  background: #092719;
+  border: 1px solid #176b43;
+}
+
+.status-rejected,
+.status-suspended,
+.status-failed {
+  color: #ff7777;
+  background: #300d0d;
+  border: 1px solid #792323;
+}
+
+.status-processing {
+  color: #78baff;
+  background: #0b2037;
+  border: 1px solid #245b91;
+}
+
+/* =========================================
+   IMAGE LIGHTBOX
+========================================= */
+
+#imageLightbox,
+.image-lightbox {
+  position: fixed;
+  inset: 0;
+  z-index: 99999;
+
+  display: flex;
+  justify-content: center;
+  align-items: center;
+
+  padding: 20px;
+  background: rgba(0, 0, 0, .95);
+}
+
+#imageLightbox img,
+.image-lightbox img {
+  max-width: 100%;
+  max-height: 90vh;
+  object-fit: contain;
+}
+
+#imageLightbox button,
+.image-lightbox button {
+  position: absolute;
+  top: 18px;
+  right: 18px;
+
+  width: 42px;
+  height: 42px;
+
+  color: #000;
+  background: var(--gold);
+  border: none;
+  border-radius: 50%;
+
+  font-size: 21px;
+  font-weight: 900;
+}
+
+/* =========================================
+   EMPTY / ERROR / LOADING
+========================================= */
+
+.empty-message,
+.error-message,
+.loading-message {
+  padding: 18px;
+  background: #080808;
+  border: 1px dashed #383838;
+  border-radius: 9px;
+  text-align: center;
+  font-size: 12px;
+  line-height: 1.7;
+}
+
+.empty-message,
+.loading-message {
+  color: var(--muted);
+}
+
+.error-message {
+  color: #ff7777;
+  border-color: #752323;
+}
+
+/* =========================================
+   TABLET
+========================================= */
+
+@media (max-width: 1100px) {
+  .stats-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .main-content {
+    padding: 20px;
+  }
+}
+
+/* =========================================
+   MOBILE SIDEBAR
+========================================= */
+
+@media (max-width: 768px) {
+
+  .admin-app {
+    display: block;
+    width: 100%;
+  }
+
+  .sidebar {
+    position: fixed;
+    top: 0;
+    left: 0;
+
+    width: min(280px, 82vw);
+    min-width: 0;
+    height: 100dvh;
+    min-height: 100dvh;
+
+    padding: 20px 14px;
+    overflow-y: auto;
+
+    transform: translateX(-105%);
+    visibility: hidden;
+
+    transition:
+      transform .25s ease,
+      visibility .25s ease;
+
+    box-shadow: 12px 0 35px rgba(0, 0, 0, .65);
+    z-index: 10001;
+  }
+
+  /* Mendukung beberapa nama class toggle JS */
+  .sidebar.open,
+  .sidebar.active,
+  .sidebar.show {
+    transform: translateX(0);
+    visibility: visible;
+  }
+
+  .main-content {
+    width: 100%;
+    min-width: 0;
+    padding: 15px;
+  }
+
+  .menu-toggle {
+    display: inline-flex;
+    flex-shrink: 0;
+  }
+
+  .topbar {
+    align-items: center;
+    gap: 10px;
+  }
+
+  #pageTitle {
+    font-size: 16px;
+  }
+
+  #adminIdentity {
+    font-size: 10px;
+  }
+
+  .topbar-actions {
+    gap: 7px;
+  }
+
+  .open-sharepost-btn {
+    padding: 9px 10px;
+    font-size: 10px;
+  }
+
+  .owner-badge {
+    padding: 7px 9px;
+    font-size: 9px;
+  }
+
+  .content-section h2 {
+    font-size: 21px;
+  }
+
+  .stats-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 11px;
+  }
+
+  .stat-card {
+    min-height: 125px;
+    padding: 15px;
+  }
+
+  .stat-card strong {
+    font-size: 22px;
+  }
+
+  .panel {
+    padding: 17px;
+  }
+}
+
+/* =========================================
+   SMALL MOBILE
+========================================= */
+
+@media (max-width: 480px) {
+
+  .main-content {
+    padding: 12px;
+  }
+
+  .topbar {
+    flex-wrap: wrap;
+    padding-bottom: 14px;
+    margin-bottom: 20px;
+  }
+
+  .topbar > div:first-of-type {
+    flex: 1;
+  }
+
+  .topbar-actions {
+    width: 100%;
+    padding-left: 50px;
+    justify-content: flex-start;
+  }
+
+  .open-sharepost-btn {
+    font-size: 10px;
+  }
+
+  .content-section h2 {
+    font-size: 20px;
+  }
+
+  .subtitle {
+    font-size: 12px;
+  }
+
+  .stats-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 9px;
+  }
+
+  .stat-card {
+    min-height: 118px;
+    padding: 13px;
+    border-radius: 11px;
+  }
+
+  .stat-card span {
+    font-size: 11px;
+  }
+
+  .stat-card strong {
+    font-size: 20px;
+  }
+
+  .stat-card small {
+    font-size: 10px;
+  }
+
+  .panel {
+    padding: 15px;
+    margin-bottom: 14px;
+    border-radius: 12px;
+  }
+
+  .panel h3 {
+    font-size: 15px;
+  }
+
+  .panel p {
+    font-size: 12px;
+  }
+
+  .user-item {
+    align-items: flex-start;
+  }
+
+  .user-item button {
+    font-size: 9px;
+    padding: 8px;
+  }
+
+  .ad-deposit-info {
+    grid-template-columns: 1fr;
+  }
+
+  .ad-deposit-actions {
+    flex-direction: column;
+  }
+
+  .ad-deposit-actions button {
+    width: 100%;
+  }
+
+  #withdrawalStatusFilter,
+  #adDepositStatusFilter {
+    width: 100%;
+    min-width: 0;
+    margin-right: 0;
+  }
+
+  #refreshUsers,
+  #refreshPromotions,
+  #refreshWithdrawals,
+  #refreshAdDeposits {
+    width: 100%;
+    margin-right: 0;
+  }
+
+  .withdrawal-actions,
+  .promotion-actions {
+    gap: 7px;
+  }
+
+  .withdrawal-actions button,
+  .promotion-actions button {
+    flex: 1;
+  }
+}
+
+/* =========================================
+   ACCESSIBILITY
+========================================= */
+
+button:focus-visible,
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible {
+  outline: 2px solid var(--gold);
+  outline-offset: 2px;
+}
+
+button:disabled {
+  opacity: .5;
+  cursor: not-allowed;
+}
+
+img {
+  max-width: 100%;
+}
+
+
+  
+/* NOTIFIKASI SIDEBAR ADMIN */
+.menu-notification {
+  min-width: 20px;
+  height: 20px;
+  padding: 0 6px;
+  border-radius: 20px;
+  background: #e53935;
+  color: #ffffff;
+  font-size: 11px;
+  font-weight: 800;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  margin-left: auto;
+  box-sizing: border-box;
+}
+
+.menu-notification[hidden] {
+  display: none !important;
+}
