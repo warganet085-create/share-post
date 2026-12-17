@@ -1,0 +1,46 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#050505">
+
+  <title>SAE - HASHTAG</title>
+
+  <link rel="stylesheet" href="hashtag.css">
+
+  <!-- SUPABASE -->
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
+  <!-- HASHTAG SYSTEM -->
+  <script src="hashtag.js"></script>
+</head>
+
+<body>
+
+  <!-- HEADER -->
+  <header class="hashtag-header">
+    <button onclick="history.back()" aria-label="Kembali">‹</button>
+    <h2>Jelajahi Hashtag</h2>
+  </header>
+
+  <!-- MAIN CONTENT -->
+  <main class="hashtag-container">
+
+    <h2 id="hashtagTitle">#Hashtag</h2>
+
+    <p id="hashtagCount">Memuat postingan...</p>
+
+    <!-- FEED POSTINGAN -->
+    <div id="hashtagFeed">
+      <p class="loading">Memuat postingan...</p>
+    </div>
+
+  </main>
+
+  <!-- HASHTAG PAGE SCRIPT -->
+  <script src="hashtag-page.js"></script>
+
+</body>
+</html>
