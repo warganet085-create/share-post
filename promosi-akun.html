@@ -1,0 +1,540 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#050505">
+<title>Promosi Akun - SHARE POST</title>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#050505;color:#fff;font-family:Arial,sans-serif}
+header{position:sticky;top:0;z-index:10;display:flex;align-items:center;gap:14px;padding:16px;background:#050505;border-bottom:1px solid #292929}
+.back{color:#ffc400;font-size:28px;text-decoration:none}
+header h2{margin:0;font-size:18px}
+main{max-width:650px;margin:auto;padding:18px 15px 45px}
+.intro,.panel,.package,.order,.status{background:#101010;border:1px solid #292929;border-radius:14px;padding:17px}
+.intro{background:linear-gradient(145deg,#1b1b1b,#090909)}
+.intro h2{margin:0 0 9px;color:#ffc400;font-size:21px}
+p{color:#aaa;font-size:13px;line-height:1.7}
+.intro p{margin:0}
+.section-title{font-size:16px;margin:26px 0 13px}
+.status{font-size:13px;color:#aaa;line-height:1.7;overflow-wrap:anywhere}
+.gold{color:#ffc400}
+.packages{display:grid;grid-template-columns:1fr 1fr;gap:11px}
+.package h3{margin:0 0 8px;color:#ffc400;font-size:16px}
+.package .target{font-size:13px;color:#aaa}
+.price{font-size:19px;font-weight:bold;margin:12px 0 3px}
+.idr{font-size:12px;color:#888}
+button{border:0;border-radius:9px;padding:12px;background:#ffc400;color:#000;font-weight:bold;cursor:pointer}
+button:disabled{opacity:.5;cursor:not-allowed}
+.package button{width:100%;margin-top:13px}
+.panel{margin-top:14px}
+.panel h3{margin:0 0 12px;color:#ffc400;font-size:16px}
+.field{margin:13px 0}
+label{display:block;color:#aaa;font-size:12px;margin-bottom:7px}
+input,select{width:100%;padding:12px;background:#080808;color:#fff;border:1px solid #383838;border-radius:8px;font-size:14px}
+.primary{width:100%;margin-top:12px}
+.secondary{background:#292929;color:#fff}
+.qris{display:block;width:100%;max-width:300px;margin:15px auto;border-radius:10px;background:#fff;padding:8px}
+.payment-info{background:#080808;padding:13px;border-radius:9px;margin-top:12px;font-size:13px;line-height:1.8;overflow-wrap:anywhere}
+.order{margin-top:11px}
+.order-top{display:flex;justify-content:space-between;gap:10px;align-items:center}
+.order h4{margin:0;color:#ffc400;font-size:14px}
+.order p{margin:7px 0}
+.pill{font-size:10px;padding:5px 8px;border-radius:20px;background:#292929;color:#ffc400;white-space:nowrap}
+.empty{padding:18px;text-align:center;color:#777;font-size:13px;border:1px dashed #333;border-radius:12px}
+.note{font-size:11px;color:#777;line-height:1.7;margin-top:20px}
+.hidden{display:none!important}
+#message{margin-top:13px;font-size:13px;line-height:1.6;overflow-wrap:anywhere}
+@media(max-width:360px){.packages{grid-template-columns:1fr}}
+.promotion-avatar {
+  width: 58px !important;
+  height: 58px !important;
+  min-width: 58px;
+  min-height: 58px;
+  flex: 0 0 58px;
+  object-fit: cover;
+  border-radius: 50%;
+  border: 2px solid #ffc400;
+  padding: 2px;
+  background: #080808;
+}
+  
+</style>
+</head>
+
+<body>
+<header>
+<a class="back" href="profil.html" aria-label="Kembali">‹</a>
+<h2>Promosi Akun</h2>
+</header>
+
+<main>
+<section class="intro">
+<h2>Promosikan Akun Anda</h2>
+<p>Perkenalkan akun Anda kepada lebih banyak pengguna SHARE POST. Pilih paket promosi untuk mulai mengajukan promosi akun.</p>
+</section>
+
+<h3 class="section-title">Status Akun</h3>
+<div class="status" id="accountStatus">Memeriksa akun...</div>
+
+<h3 class="section-title">Pilih Paket Promosi</h3>
+<div class="packages" id="packageList">
+<div class="empty">Memuat paket promosi...</div>
+</div>
+
+<section class="panel hidden" id="paymentPanel">
+<h3>Detail Pembayaran</h3>
+<div id="paymentDetail"></div>
+
+<div id="proofSection" class="hidden">
+<div class="field">
+<label for="proofFile">Upload bukti pembayaran (JPG, PNG, WEBP, PDF — maksimal 5 MB)</label>
+<input type="file" id="proofFile" accept="image/jpeg,image/png,image/webp,application/pdf">
+</div>
+<div class="field">
+<label for="transferReference">Nomor referensi transaksi (opsional)</label>
+<input id="transferReference" type="text" maxlength="100" placeholder="Nomor referensi pembayaran">
+</div>
+<button class="primary" id="submitProofButton">Kirim Bukti Pembayaran</button>
+</div>
+</section>
+
+<div id="message" role="status"></div>
+
+<h3 class="section-title">Riwayat Promosi</h3>
+<div id="historyList"><div class="empty">Memuat riwayat...</div></div>
+
+<p class="note">
+Promosi baru diproses setelah pembayaran diperiksa dan disetujui admin. Pengaktifan promosi mengikuti ketentuan SHARE POST. Pembagian dana imbalan pengikut dan bagian platform mengikuti aturan promosi yang berlaku.
+</p>
+</main>
+
+<script>
+const SUPABASE_URL="https://pjkekzxdmybjasevwwpn.supabase.co";
+const SUPABASE_ANON_KEY="sb_publishable_VWeC_bKfkvnETZ78kH2lYA_ueajOmzg";
+const PROMOTION_PROOF_BUCKET="sp-promotion-proofs";
+const PROMOTION_QRIS_URL=SUPABASE_URL+"/storage/v1/object/public/sp-promotion-qris/qris.jpeg";
+
+const db=window.supabase.createClient(SUPABASE_URL,SUPABASE_ANON_KEY,{
+  auth:{
+    persistSession:true,
+    autoRefreshToken:true,
+    detectSessionInUrl:true,
+    storage:window.localStorage,
+    storageKey:"sb-pjkekzxdmybjasevwwpn-auth-token"
+  }
+});
+
+let currentUser=null;
+let packages=[];
+let paymentMethods=[];
+let exchangeRate=0;
+let activePromotionOrderId=null;
+let busy=false;
+
+const $=id=>document.getElementById(id);
+
+function escapeHTML(value){
+  return String(value??"").replace(/[&<>"']/g,c=>({
+    "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"
+  })[c]);
+}
+
+function moneyUSD(value){
+  return new Intl.NumberFormat("en-US",{
+    style:"currency",currency:"USD",minimumFractionDigits:2,maximumFractionDigits:4
+  }).format(Number(value)||0);
+}
+
+function moneyIDR(value){
+  return "Rp"+new Intl.NumberFormat("id-ID",{
+    maximumFractionDigits:0
+  }).format(Number(value)||0);
+}
+
+function showMessage(text,success=false){
+  $("message").textContent=text;
+  $("message").style.color=success?"#ffc400":"#ff7777";
+}
+
+function setBusy(value){
+  busy=value;
+  $("submitProofButton").disabled=value;
+  $("submitProofButton").textContent=value?"Memproses...":"Kirim Bukti Pembayaran";
+}
+
+function statusText(status){
+  const labels={
+    awaiting_payment:"Menunggu pembayaran",
+    pending_review:"Menunggu pemeriksaan admin",
+    approved:"Pembayaran disetujui",
+    active:"Promosi aktif",
+    rejected:"Pembayaran ditolak",
+    completed:"Promosi selesai",
+    cancelled:"Dibatalkan",
+    expired:"Kedaluwarsa"
+  };
+  return labels[status]||status||"Belum diketahui";
+}
+
+async function checkAccount(){
+  const {data,error}=await db.auth.getUser();
+  if(error) throw error;
+
+  currentUser=data.user||null;
+
+  if(!currentUser){
+    $("accountStatus").textContent="Silakan login terlebih dahulu untuk menggunakan layanan promosi akun.";
+    return false;
+  }
+
+  $("accountStatus").innerHTML=
+    '<span class="gold">● Akun terhubung</span><br>Email: '+
+    escapeHTML(currentUser.email||"-");
+
+  return true;
+}
+
+async function loadPackages(){
+  const [packageResult,rateResult,methodResult]=await Promise.all([
+    db.from("sp_promotion_packages")
+      .select("package_code,package_name,target_followers,price_idr,is_active")
+.order("price_idr",{ascending:true}),
+
+    db.from("sp_promotion_settings")
+      .select("usd_to_idr")
+      .eq("id",1)
+      .maybeSingle(),
+
+    db.from("sp_payment_methods")
+      .select("id,method_name,account_name,account_number,instructions")
+      .eq("is_active",true)
+      .order("created_at",{ascending:true})
+  ]);
+
+  if(packageResult.error) throw packageResult.error;
+  if(rateResult.error) throw rateResult.error;
+  if(methodResult.error) throw methodResult.error;
+
+  packages=packageResult.data||[];
+  paymentMethods=methodResult.data||[];
+  exchangeRate=Number(rateResult.data?.usd_to_idr||0);
+
+  if(!exchangeRate) throw new Error("Kurs USD/IDR belum tersedia di pengaturan promosi.");
+
+  renderPackages();
+}
+
+
+function renderPackages(){
+  const container=$("packageList");
+
+  if(!packages.length){
+    container.innerHTML='<div class="empty">Belum ada paket promosi.</div>';
+    return;
+  }
+
+  container.innerHTML=packages.map((p,i)=>{
+    const usd=Number(p.price_idr)/exchangeRate;
+
+    const button=p.is_active
+      ? `<button type="button" data-package-index="${i}">Pilih Paket</button>`
+      : `<button type="button" disabled style="opacity:.55;cursor:not-allowed;">SEGERA HADIR</button>`;
+
+    return `
+      <div class="package">
+        <h3>${escapeHTML(p.package_name)}</h3>
+        <div class="target">
+          Target ${Number(p.target_followers).toLocaleString("id-ID")} pengikut
+        </div>
+        <div class="price">${moneyUSD(usd)}</div>
+        <div class="idr">${moneyIDR(p.price_idr)}</div>
+        ${button}
+      </div>`;
+  }).join("");
+
+  container.querySelectorAll("button[data-package-index]").forEach(button=>{
+    button.addEventListener("click",()=>{
+      const p=packages[Number(button.dataset.packageIndex)];
+
+      if(!p || !p.is_active) return;
+
+      createOrder(p.package_code);
+    });
+  });
+}
+  
+async function createOrder(packageCode){
+  if(!currentUser){
+    showMessage("Silakan login terlebih dahulu.");
+    return;
+  }
+
+  if(!paymentMethods.length){
+    showMessage("Metode pembayaran belum tersedia. Silakan hubungi admin.");
+    return;
+  }
+
+  if(busy) return;
+
+  try{
+    busy=true;
+    showMessage("Membuat pesanan promosi...",true);
+
+    // Gunakan QRIS jika tersedia.
+    const method=paymentMethods.find(m=>
+      String(m.method_name).toUpperCase().includes("QRIS")
+    )||paymentMethods[0];
+
+    const {data,error}=await db.rpc("sp_create_promotion_order",{
+      p_package_code:packageCode,
+      p_payment_method_id:method.id
+    });
+
+    if(error) throw error;
+    if(!data) throw new Error("ID pesanan tidak diterima dari server.");
+
+    activePromotionOrderId=data;
+    await loadPaymentDetail(data);
+    await loadHistory();
+    showMessage("Pesanan berhasil dibuat. Silakan selesaikan pembayaran.",true);
+
+    $("paymentPanel").scrollIntoView({behavior:"smooth",block:"start"});
+  }catch(error){
+    console.error(error);
+    showMessage("Gagal membuat pesanan: "+error.message);
+  }finally{
+    busy=false;
+  }
+}
+
+async function loadPaymentDetail(promotionId){
+  const {data,error}=await db.from("sp_promotion_payments")
+    .select("promotion_id,amount_idr,amount_usd,exchange_rate,payment_method_name,payment_account_name,payment_account_number,payment_instructions,status,proof_storage_path")
+    .eq("promotion_id",promotionId)
+    .eq("user_id",currentUser.id)
+    .maybeSingle();
+
+  if(error) throw error;
+  if(!data) throw new Error("Detail pembayaran tidak ditemukan.");
+
+  activePromotionOrderId=promotionId;
+  renderPaymentDetail(data);
+}
+
+function renderPaymentDetail(payment){
+  const isQRIS=String(payment.payment_method_name||"").toUpperCase().includes("QRIS");
+  const canPay=payment.status==="awaiting_payment";
+
+  let html=`
+    <div class="payment-info">
+      <b>Nominal pembayaran</b><br>
+      <span class="gold" style="font-size:21px;font-weight:bold">${moneyUSD(payment.amount_usd)}</span><br>
+      Konversi: ${moneyIDR(payment.amount_idr)}<br>
+      Metode: ${escapeHTML(payment.payment_method_name)}<br>
+      Status: <span class="gold">${escapeHTML(statusText(payment.status))}</span>
+    </div>`;
+
+  if(isQRIS){
+    html+=`
+      <img class="qris" src="${PROMOTION_QRIS_URL}" alt="QRIS SHARE POST"
+        onerror="this.style.display='none'">
+      <p style="text-align:center">Scan QRIS di atas menggunakan aplikasi pembayaran Anda.</p>`;
+  }else{
+    html+=`
+      <div class="payment-info">
+        Nama penerima: ${escapeHTML(payment.payment_account_name)}<br>
+        Nomor rekening/akun: ${escapeHTML(payment.payment_account_number)}
+      </div>`;
+  }
+
+  if(payment.payment_instructions){
+    html+=`<p>${escapeHTML(payment.payment_instructions)}</p>`;
+  }
+
+  if(!canPay){
+    html+=`<p class="gold">Pesanan ini sudah dikirim atau sedang diproses. Silakan pantau status pada riwayat promosi.</p>`;
+  }
+
+  $("paymentDetail").innerHTML=html;
+  $("proofSection").classList.toggle("hidden",!canPay);
+  $("paymentPanel").classList.remove("hidden");
+  $("proofFile").value="";
+  $("transferReference").value="";
+}
+
+async function submitProof(){
+  if(!currentUser||!activePromotionOrderId||busy) return;
+
+  const file=$("proofFile").files[0];
+  if(!file){
+    showMessage("Pilih file bukti pembayaran terlebih dahulu.");
+    return;
+  }
+
+  const allowed=["image/jpeg","image/png","image/webp","application/pdf"];
+  if(!allowed.includes(file.type)){
+    showMessage("Format file harus JPG, PNG, WEBP, atau PDF.");
+    return;
+  }
+
+  if(file.size>5*1024*1024){
+    showMessage("Ukuran file maksimal 5 MB.");
+    return;
+  }
+
+  let uploadedPath=null;
+
+  try{
+    setBusy(true);
+    showMessage("Mengunggah bukti pembayaran...",true);
+
+    const extension=file.type==="application/pdf"?"pdf":
+      file.type==="image/png"?"png":
+      file.type==="image/webp"?"webp":"jpg";
+
+    uploadedPath=currentUser.id+"/"+activePromotionOrderId+"/"+
+      crypto.randomUUID()+"."+extension;
+
+    const {error:uploadError}=await db.storage
+      .from(PROMOTION_PROOF_BUCKET)
+      .upload(uploadedPath,file,{
+        contentType:file.type,
+        upsert:false
+      });
+
+    if(uploadError) throw uploadError;
+
+    const reference=$("transferReference").value.trim();
+
+    const {data,error}=await db.rpc("sp_submit_promotion_payment",{
+      p_promotion_id:activePromotionOrderId,
+      p_proof_storage_path:uploadedPath,
+      p_transfer_reference:reference||null
+    });
+
+    if(error) throw error;
+    if(data!==true) throw new Error("Bukti pembayaran belum berhasil dikirim.");
+
+    showMessage("Bukti pembayaran berhasil dikirim. Pesanan menunggu pemeriksaan admin.",true);
+
+    await loadPaymentDetail(activePromotionOrderId);
+    await loadHistory();
+
+  }catch(error){
+    console.error(error);
+
+    if(uploadedPath){
+      try{
+        await db.storage.from(PROMOTION_PROOF_BUCKET).remove([uploadedPath]);
+      }catch(removeError){
+        console.warn(removeError);
+      }
+    }
+
+    showMessage("Gagal mengirim bukti pembayaran: "+error.message);
+  }finally{
+    setBusy(false);
+  }
+}
+
+async function loadHistory(){
+  if(!currentUser){
+    $("historyList").innerHTML='<div class="empty">Login untuk melihat riwayat promosi.</div>';
+    return;
+  }
+
+  const {data:payments,error}=await db.from("sp_promotion_payments")
+    .select("promotion_id,amount_idr,amount_usd,payment_method_name,status,created_at")
+    .eq("user_id",currentUser.id)
+    .order("created_at",{ascending:false})
+    .limit(50);
+
+  if(error) throw error;
+
+  if(!payments||!payments.length){
+    $("historyList").innerHTML='<div class="empty">Belum ada pesanan promosi.</div>';
+    return;
+  }
+
+  const ids=payments.map(p=>p.promotion_id);
+
+  const {data:promotions,error:promotionError}=await db.from("sp_promotions")
+    .select("id,package_name,target_followers,status")
+    .in("id",ids);
+
+  if(promotionError) throw promotionError;
+
+  const promotionMap=new Map((promotions||[]).map(p=>[p.id,p]));
+
+  $("historyList").innerHTML=payments.map(payment=>{
+    const promotion=promotionMap.get(payment.promotion_id)||{};
+    const date=payment.created_at
+      ?new Date(payment.created_at).toLocaleString("id-ID")
+      :"-";
+
+    const canContinue=payment.status==="awaiting_payment";
+
+    return `
+      <div class="order">
+        <div class="order-top">
+          <h4>${escapeHTML(promotion.package_name||"Promosi Akun")}</h4>
+          <span class="pill">${escapeHTML(statusText(payment.status))}</span>
+        </div>
+        <p>
+          Target: ${Number(promotion.target_followers||0).toLocaleString("id-ID")} pengikut<br>
+          Pembayaran: ${moneyUSD(payment.amount_usd)}<br>
+          Konversi: ${moneyIDR(payment.amount_idr)}<br>
+          Metode: ${escapeHTML(payment.payment_method_name)}<br>
+          Tanggal: ${escapeHTML(date)}<br>
+          Status promosi: ${escapeHTML(statusText(promotion.status))}
+        </p>
+        ${canContinue?`<button type="button" class="primary continue-order" data-id="${escapeHTML(payment.promotion_id)}">Lanjutkan Pembayaran</button>`:""}
+      </div>`;
+  }).join("");
+
+  $("historyList").querySelectorAll(".continue-order").forEach(button=>{
+    button.addEventListener("click",async()=>{
+      try{
+        showMessage("Memuat detail pembayaran...",true);
+        await loadPaymentDetail(button.dataset.id);
+        $("paymentPanel").scrollIntoView({behavior:"smooth",block:"start"});
+        showMessage("Silakan lanjutkan pembayaran.",true);
+      }catch(error){
+        console.error(error);
+        showMessage("Gagal membuka pesanan: "+error.message);
+      }
+    });
+  });
+}
+
+$("submitProofButton").addEventListener("click",submitProof);
+
+async function init(){
+  try{
+    const loggedIn=await checkAccount();
+    await loadPackages();
+
+    if(loggedIn){
+      await loadHistory();
+    }else{
+      $("historyList").innerHTML='<div class="empty">Login untuk melihat riwayat promosi.</div>';
+    }
+  }catch(error){
+    console.error(error);
+    showMessage("Gagal memuat data: "+error.message);
+    if(!$("packageList").children.length){
+      $("packageList").innerHTML='<div class="empty">Paket promosi gagal dimuat. Periksa koneksi dan konfigurasi database.</div>';
+    }
+    $("historyList").innerHTML='<div class="empty">Riwayat belum dapat dimuat.</div>';
+  }
+}
+
+init();
+</script>
+</body>
+</html>
