@@ -1,0 +1,1504 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#050505">
+<title>Keuangan - SHARE POST</title>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
+<style>
+:root {
+  --bg:#050505;
+  --panel:#111;
+  --panel2:#181818;
+  --gold:#ffc400;
+  --text:#f5f5f5;
+  --muted:#999;
+  --border:#292929;
+  --green:#36c98b;
+  --red:#ff5c5c;
+}
+
+* {
+  box-sizing:border-box;
+  margin:0;
+  padding:0;
+}
+
+body {
+  background:var(--bg);
+  color:var(--text);
+  font-family:Arial,sans-serif;
+  min-height:100vh;
+}
+
+button,select {font:inherit}
+button {cursor:pointer}
+
+.app {
+  display:flex;
+  min-height:100vh;
+}
+
+/* SIDEBAR */
+
+.sidebar {
+  width:245px;
+  background:#090909;
+  border-right:1px solid var(--border);
+  padding:25px 16px;
+  flex-shrink:0;
+}
+
+.brand {
+  padding:5px 10px 28px;
+  border-bottom:1px solid var(--border);
+  margin-bottom:25px;
+}
+
+.brand h2 {
+  color:var(--gold);
+  font-size:23px;
+  letter-spacing:2px;
+}
+
+.brand p {
+  color:var(--muted);
+  font-size:10px;
+  letter-spacing:3px;
+  margin-top:5px;
+}
+
+.menu-title {
+  font-size:10px;
+  color:#777;
+  letter-spacing:2px;
+  margin:20px 10px 10px;
+}
+
+.menu {
+  display:flex;
+  align-items:center;
+  gap:12px;
+  width:100%;
+  padding:13px 12px;
+  border:0;
+  border-radius:8px;
+  background:transparent;
+  color:#aaa;
+  text-align:left;
+  margin-bottom:5px;
+  font-size:13px;
+}
+
+.menu:hover,.menu.active {
+  background:#211b08;
+  color:var(--gold);
+}
+
+.menu .symbol {
+  width:20px;
+  text-align:center;
+  font-size:17px;
+}
+
+.sidebar-bottom {
+  margin-top:35px;
+  border-top:1px solid var(--border);
+  padding-top:20px;
+}
+
+.owner-info {
+  padding:12px;
+  color:var(--muted);
+  font-size:11px;
+  line-height:1.7;
+  overflow-wrap:anywhere;
+}
+
+.owner-info strong {color:var(--gold)}
+
+/* MAIN */
+
+.main {
+  flex:1;
+  min-width:0;
+}
+
+.topbar {
+  min-height:70px;
+  padding:15px 25px;
+  border-bottom:1px solid var(--border);
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:15px;
+  background:#080808;
+}
+
+.topbar h2 {font-size:17px}
+
+.top-actions {
+  display:flex;
+  align-items:center;
+  gap:10px;
+}
+
+.owner-badge {
+  color:var(--gold);
+  border:1px solid #6b5300;
+  background:#211b08;
+  border-radius:20px;
+  padding:7px 12px;
+  font-size:10px;
+  font-weight:bold;
+  letter-spacing:1px;
+}
+
+.content {
+  padding:25px;
+  max-width:1500px;
+  margin:auto;
+}
+
+.page-heading {margin-bottom:22px}
+
+.page-heading h1 {
+  font-size:25px;
+  margin-bottom:8px;
+}
+
+.page-heading p {
+  color:var(--muted);
+  font-size:13px;
+}
+
+/* BUTTONS */
+
+.btn {
+  border:1px solid var(--border);
+  background:var(--panel2);
+  color:var(--text);
+  border-radius:7px;
+  padding:10px 14px;
+  font-size:12px;
+}
+
+.btn:hover {
+  border-color:var(--gold);
+  color:var(--gold);
+}
+
+.btn-gold {
+  background:var(--gold);
+  color:#080808;
+  border-color:var(--gold);
+  font-weight:bold;
+}
+
+.btn-gold:hover {
+  background:#e5b000;
+  color:#000;
+}
+
+/* SUMMARY */
+
+.summary-grid {
+  display:grid;
+  grid-template-columns:repeat(4,minmax(0,1fr));
+  gap:15px;
+  margin-bottom:25px;
+}
+
+.stat-card {
+  background:var(--panel);
+  border:1px solid var(--border);
+  border-radius:11px;
+  padding:19px;
+  min-width:0;
+}
+
+.stat-label {
+  font-size:11px;
+  color:var(--muted);
+  margin-bottom:13px;
+}
+
+.stat-value {
+  color:var(--gold);
+  font-size:24px;
+  font-weight:bold;
+  overflow-wrap:anywhere;
+}
+
+.stat-note {
+  color:#777;
+  font-size:10px;
+  margin-top:9px;
+}
+
+/* PROMOTION REVENUE */
+
+.promotion-heading {
+  margin:5px 0 14px;
+}
+
+.promotion-heading h3 {
+  font-size:15px;
+}
+
+.promotion-heading p {
+  color:var(--muted);
+  font-size:11px;
+  margin-top:5px;
+}
+
+.promotion-grid {
+  display:grid;
+  grid-template-columns:repeat(3,minmax(0,1fr));
+  gap:15px;
+  margin-bottom:25px;
+}
+
+.promotion-card {
+  background:linear-gradient(145deg,#171717,#0d0d0d);
+  border:1px solid var(--border);
+  border-radius:11px;
+  padding:20px;
+  min-width:0;
+}
+
+.promotion-card .stat-value {
+  font-size:23px;
+}
+
+.promotion-card.gross {
+  border-top:2px solid #777;
+}
+
+.promotion-card.pool {
+  border-top:2px solid #36c98b;
+}
+
+.promotion-card.revenue {
+  border-top:2px solid var(--gold);
+}
+
+/* PANELS */
+
+.panel {
+  background:var(--panel);
+  border:1px solid var(--border);
+  border-radius:11px;
+  padding:20px;
+  margin-bottom:20px;
+  min-width:0;
+}
+
+.panel-header {
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  flex-wrap:wrap;
+  gap:12px;
+  margin-bottom:18px;
+}
+
+.panel-header h3 {font-size:15px}
+
+.panel-header p {
+  color:var(--muted);
+  font-size:11px;
+  margin-top:5px;
+}
+
+.coin-grid {
+  display:grid;
+  grid-template-columns:repeat(3,minmax(0,1fr));
+  gap:12px;
+}
+
+.coin-card {
+  background:var(--panel2);
+  padding:17px;
+  border-radius:9px;
+  border:1px solid var(--border);
+}
+
+.coin-card small {
+  display:block;
+  color:var(--muted);
+  font-size:11px;
+  margin-bottom:10px;
+}
+
+.coin-card strong {
+  font-size:21px;
+  color:var(--gold);
+  overflow-wrap:anywhere;
+}
+
+/* TABLE */
+
+.table-wrap {
+  width:100%;
+  overflow-x:auto;
+}
+
+table {
+  width:100%;
+  min-width:750px;
+  border-collapse:collapse;
+  font-size:12px;
+}
+
+th {
+  color:var(--muted);
+  text-align:left;
+  padding:13px 12px;
+  border-bottom:1px solid var(--border);
+  font-weight:normal;
+  white-space:nowrap;
+}
+
+td {
+  padding:14px 12px;
+  border-bottom:1px solid #222;
+  color:#ddd;
+  vertical-align:middle;
+}
+
+tr:last-child td {border-bottom:0}
+
+.amount {
+  color:var(--gold);
+  font-weight:bold;
+  white-space:nowrap;
+}
+
+.muted {color:var(--muted)}
+
+.small-id {
+  color:#888;
+  font-size:10px;
+}
+
+.status {
+  display:inline-block;
+  padding:5px 9px;
+  border-radius:20px;
+  background:#292929;
+  color:#ccc;
+  font-size:10px;
+  white-space:nowrap;
+}
+
+.status.pending,.status.processing {
+  background:#332909;
+  color:var(--gold);
+}
+
+.status.paid,.status.approved,.status.completed,.status.success {
+  background:#102b20;
+  color:var(--green);
+}
+
+.status.rejected,.status.cancelled,.status.failed {
+  background:#351717;
+  color:var(--red);
+}
+
+/* FILTERS */
+
+.filters {
+  display:flex;
+  align-items:center;
+  flex-wrap:wrap;
+  gap:9px;
+}
+
+select {
+  background:#171717;
+  color:var(--text);
+  border:1px solid var(--border);
+  padding:10px 12px;
+  border-radius:7px;
+  outline:none;
+  font-size:12px;
+}
+
+select:focus {border-color:var(--gold)}
+
+/* SECTIONS */
+
+.content-section {display:none}
+.content-section.active {display:block}
+
+.notice {
+  padding:13px 15px;
+  border:1px solid var(--border);
+  background:#151515;
+  color:var(--muted);
+  border-radius:8px;
+  font-size:12px;
+  line-height:1.6;
+  margin-bottom:18px;
+}
+
+.notice.error {
+  color:var(--red);
+  border-color:#542222;
+}
+
+.notice.success {
+  color:var(--green);
+  border-color:#1b5138;
+}
+
+.empty {
+  padding:35px 15px;
+  text-align:center;
+  color:var(--muted);
+  font-size:12px;
+}
+
+.loading {
+  padding:25px;
+  text-align:center;
+  color:var(--muted);
+  font-size:12px;
+}
+
+.mobile-menu {
+  display:none;
+  background:transparent;
+  color:var(--gold);
+  border:0;
+  font-size:22px;
+}
+
+.hidden {display:none!important}
+
+/* AUTH */
+
+#authScreen {
+  min-height:100vh;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  padding:20px;
+}
+
+.auth-box {
+  width:100%;
+  max-width:390px;
+  padding:30px;
+  border:1px solid var(--border);
+  background:var(--panel);
+  border-radius:13px;
+  text-align:center;
+}
+
+.auth-box h1 {
+  color:var(--gold);
+  letter-spacing:2px;
+  margin-bottom:12px;
+}
+
+.auth-box p {
+  color:var(--muted);
+  font-size:12px;
+  line-height:1.7;
+}
+
+.auth-box button {
+  width:100%;
+  margin-top:20px;
+}
+
+/* RESPONSIVE */
+
+@media(max-width:1050px) {
+  .summary-grid {
+    grid-template-columns:repeat(2,minmax(0,1fr));
+  }
+}
+
+@media(max-width:760px) {
+  .sidebar {
+    position:fixed;
+    top:0;
+    left:-260px;
+    bottom:0;
+    z-index:20;
+    transition:left .25s;
+    overflow-y:auto;
+  }
+
+  .sidebar.open {left:0}
+
+  .mobile-menu {display:block}
+
+  .topbar {padding:13px 15px}
+  .content {padding:18px 13px}
+
+  .summary-grid {gap:10px}
+  .stat-card {padding:14px}
+  .stat-value {font-size:19px}
+
+  .promotion-grid {
+    grid-template-columns:1fr;
+    gap:10px;
+  }
+
+  .promotion-card {padding:16px}
+  .promotion-card .stat-value {font-size:21px}
+
+  .coin-grid {grid-template-columns:1fr}
+  .page-heading h1 {font-size:22px}
+}
+
+@media(max-width:370px) {
+  .summary-grid {grid-template-columns:1fr}
+  .owner-badge {display:none}
+}
+</style>
+</head>
+
+<body>
+
+<div id="authScreen" class="hidden">
+  <div class="auth-box">
+    <h1>SHARE POST</h1>
+    <p id="authMessage">Memeriksa akses administrator...</p>
+    <button class="btn btn-gold" onclick="goToLogin()">
+      KEMBALI KE LOGIN
+    </button>
+  </div>
+</div>
+
+<div class="app hidden" id="adminApp">
+
+<aside class="sidebar" id="sidebar">
+
+  <div class="brand">
+    <h2>SP</h2>
+    <p>SHARE POST</p>
+    <p style="margin-top:10px;color:#ffc400">ADMIN PANEL</p>
+  </div>
+
+  <div class="menu-title">MENU KEUANGAN</div>
+
+  <button class="menu active" data-section="overview">
+    <span class="symbol">◈</span> Ringkasan
+  </button>
+
+  <button class="menu" data-section="transactions">
+    <span class="symbol">$</span> Transaksi USD
+  </button>
+
+  <button class="menu" data-section="coins">
+    <span class="symbol">◉</span> SP Coin
+  </button>
+
+  <button class="menu" data-section="withdrawals">
+    <span class="symbol">⇧</span> Penarikan
+  </button>
+
+  <div class="sidebar-bottom">
+    <div class="owner-info">
+      LOGIN SEBAGAI<br>
+      <strong id="ownerEmail">OWNER</strong><br>
+      <strong>OWNER AKTIF</strong>
+    </div>
+
+    <button class="menu" id="refreshButton">
+      <span class="symbol">⟳</span> Muat Ulang Data
+    </button>
+
+    <button class="menu" id="logoutButton">
+      <span class="symbol">⇥</span> Keluar
+    </button>
+  </div>
+
+</aside>
+
+<main class="main">
+
+<header class="topbar">
+  <div style="display:flex;align-items:center;gap:13px">
+    <button class="mobile-menu" id="mobileMenu">☰</button>
+    <h2 id="pageTitle">Ringkasan Keuangan</h2>
+  </div>
+  <div class="top-actions">
+    <span class="owner-badge">OWNER</span>
+  </div>
+</header>
+
+<div class="content">
+
+<div id="globalMessage" class="notice hidden"></div>
+
+<!-- OVERVIEW -->
+
+<section class="content-section active" id="section-overview">
+
+  <div class="page-heading">
+    <h1>Ringkasan Keuangan</h1>
+    <p>Informasi saldo dan aktivitas keuangan SHARE POST.</p>
+  </div>
+
+  <div class="summary-grid">
+
+    <div class="stat-card">
+      <div class="stat-label">Saldo Tersedia</div>
+      <div class="stat-value" id="availableBalance">$0.00</div>
+      <div class="stat-note">Available USD</div>
+    </div>
+
+    <div class="stat-card">
+      <div class="stat-label">Saldo Pending</div>
+      <div class="stat-value" id="pendingBalance">$0.00</div>
+      <div class="stat-note">Pending USD</div>
+    </div>
+
+    <div class="stat-card">
+      <div class="stat-label">Total Saldo Pengguna</div>
+      <div class="stat-value" id="totalBalance">$0.00</div>
+      <div class="stat-note">Available + Pending USD</div>
+    </div>
+
+    <div class="stat-card">
+      <div class="stat-label">Penarikan Pending</div>
+      <div class="stat-value" id="pendingWithdrawals">0</div>
+      <div class="stat-note">Permintaan menunggu</div>
+    </div>
+
+  </div>
+
+  <!-- PENDAPATAN PROMOSI -->
+
+  <div class="promotion-heading">
+    <h3>Pendapatan Promosi Akun</h3>
+    <p>Pembagian pembayaran promosi sesuai kebijakan 40% / 60%.</p>
+  </div>
+
+  <div class="promotion-grid">
+
+    <div class="promotion-card gross">
+      <div class="stat-label">Pembayaran Promosi</div>
+      <div class="stat-value" id="promotionGross">$0.00</div>
+      <div class="stat-note">Total pembayaran tercatat</div>
+    </div>
+
+    <div class="promotion-card pool">
+      <div class="stat-label">Dana Imbalan Pengikut</div>
+      <div class="stat-value" id="promotionPool">$0.00</div>
+      <div class="stat-note">Alokasi 40%</div>
+    </div>
+
+    <div class="promotion-card revenue">
+      <div class="stat-label">Pendapatan Platform</div>
+      <div class="stat-value" id="promotionRevenue">$0.00</div>
+      <div class="stat-note">Bagian platform 60%</div>
+    </div>
+
+  </div>
+
+  <div class="panel">
+    <div class="panel-header">
+      <div>
+        <h3>Informasi Sistem</h3>
+        <p>Ringkasan aktivitas keuangan.</p>
+      </div>
+    </div>
+
+    <div class="coin-grid">
+      <div class="coin-card">
+        <small>Total Pengguna Terdaftar</small>
+        <strong id="registeredUsers">0</strong>
+      </div>
+
+      <div class="coin-card">
+        <small>Total SP Coin Dibeli</small>
+        <strong id="overviewPurchased">0</strong>
+      </div>
+
+      <div class="coin-card">
+        <small>Total SP Coin Diperoleh</small>
+        <strong id="overviewEarned">0</strong>
+      </div>
+    </div>
+  </div>
+
+  <div class="notice">
+    Seluruh nilai keuangan utama menggunakan USD.
+    Nilai IDR merupakan konversi tampilan dan tidak mengubah
+    saldo maupun transaksi yang tersimpan di database.
+  </div>
+
+</section>
+
+<!-- TRANSACTIONS -->
+
+<section class="content-section" id="section-transactions">
+
+  <div class="page-heading">
+    <h1>Transaksi Keuangan</h1>
+    <p>Riwayat transaksi USD dan SP Coin.</p>
+  </div>
+
+  <div class="panel">
+    <div class="panel-header">
+      <div>
+        <h3>Riwayat Transaksi</h3>
+        <p>Maksimal 100 transaksi terbaru.</p>
+      </div>
+
+      <div class="filters">
+        <select id="transactionFilter">
+          <option value="all">Semua Transaksi</option>
+          <option value="usd">Transaksi USD</option>
+          <option value="coin">Transaksi SP Coin</option>
+        </select>
+
+        <button class="btn btn-gold" id="loadTransactions">
+          Muat Data
+        </button>
+      </div>
+    </div>
+
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Waktu</th>
+            <th>Kategori</th>
+            <th>User ID</th>
+            <th>Tipe</th>
+            <th>Arah</th>
+            <th>Jumlah</th>
+            <th>Status</th>
+            <th>Keterangan</th>
+          </tr>
+        </thead>
+        <tbody id="transactionsBody">
+          <tr><td colspan="8" class="empty">Memuat transaksi...</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+</section>
+
+<!-- COINS -->
+
+<section class="content-section" id="section-coins">
+
+  <div class="page-heading">
+    <h1>Manajemen SP Coin</h1>
+    <p>Ringkasan coin pengguna dan riwayat transaksi.</p>
+  </div>
+
+  <div class="panel">
+    <div class="panel-header">
+      <div>
+        <h3>Ringkasan SP Coin</h3>
+        <p>Data dari tabel sp_coin_wallets.</p>
+      </div>
+
+      <button class="btn btn-gold" id="refreshCoins">Muat Ulang</button>
+    </div>
+
+    <div class="coin-grid">
+      <div class="coin-card">
+        <small>Total Coin Dibeli</small>
+        <strong id="totalPurchased">0</strong>
+      </div>
+
+      <div class="coin-card">
+        <small>Total Coin Diperoleh</small>
+        <strong id="totalEarned">0</strong>
+      </div>
+
+      <div class="coin-card">
+        <small>Jumlah Wallet Pengguna</small>
+        <strong id="totalCoinUsers">0</strong>
+      </div>
+    </div>
+  </div>
+
+  <div class="panel">
+    <div class="panel-header">
+      <div>
+        <h3>Riwayat Transaksi SP Coin</h3>
+        <p>Transaksi coin terbaru.</p>
+      </div>
+
+      <button class="btn btn-gold" id="loadCoinTransactions">
+        Muat Transaksi
+      </button>
+    </div>
+
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Waktu</th>
+            <th>User ID</th>
+            <th>Tipe</th>
+            <th>Arah</th>
+            <th>Jumlah Coin</th>
+            <th>Status</th>
+            <th>Keterangan</th>
+          </tr>
+        </thead>
+        <tbody id="coinTransactionsBody">
+          <tr><td colspan="7" class="empty">Belum dimuat.</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+</section>
+
+<!-- WITHDRAWALS -->
+
+<section class="content-section" id="section-withdrawals">
+
+  <div class="page-heading">
+    <h1>Penarikan Pengguna</h1>
+    <p>Daftar permintaan penarikan saldo USD.</p>
+  </div>
+
+  <div class="panel">
+    <div class="panel-header">
+      <div>
+        <h3>Daftar Penarikan</h3>
+        <p>Data dari sp_withdrawal_requests.</p>
+      </div>
+
+      <div class="filters">
+        <select id="withdrawalFilter">
+          <option value="pending">Pending</option>
+          <option value="approved">Approved</option>
+          <option value="processing">Processing</option>
+          <option value="paid">Paid</option>
+          <option value="rejected">Rejected</option>
+          <option value="cancelled">Cancelled</option>
+          <option value="all">Semua Status</option>
+        </select>
+
+        <button class="btn btn-gold" id="loadWithdrawals">
+          Muat Data
+        </button>
+      </div>
+    </div>
+
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Tanggal</th>
+            <th>User ID</th>
+            <th>Jumlah USD</th>
+            <th>Status</th>
+            <th>Metode</th>
+            <th>Referensi Pembayaran</th>
+            <th>Catatan Admin</th>
+          </tr>
+        </thead>
+        <tbody id="withdrawalsBody">
+          <tr><td colspan="7" class="empty">Memuat penarikan...</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+</section>
+
+<div style="text-align:center;color:#555;font-size:10px;padding:20px">
+  SHARE POST ADMIN FINANCIAL SYSTEM
+</div>
+
+</div>
+</main>
+</div>
+
+<script>
+
+/* SUPABASE */
+
+const SUPABASE_URL =
+  "https://pjkekzxdmybjasevwwpn.supabase.co";
+
+const SUPABASE_ANON_KEY =
+  "sb_publishable_VWeC_bKfkvnETZ78kH2lYA_ueajOmzg";
+
+const db = window.supabase.createClient(
+  SUPABASE_URL,
+  SUPABASE_ANON_KEY,
+  {
+    auth:{
+      persistSession:true,
+      autoRefreshToken:true,
+      detectSessionInUrl:true,
+      storageKey:"sb-pjkekzxdmybjasevwwpn-auth-token"
+    }
+  }
+);
+
+let currentOwner = null;
+
+
+/* HELPERS */
+
+function el(id) {
+  return document.getElementById(id);
+}
+
+function escapeHTML(value) {
+  return String(value ?? "").replace(/[&<>"']/g,char=>({
+    "&":"&amp;",
+    "<":"&lt;",
+    ">":"&gt;",
+    '"':"&quot;",
+    "'":"&#039;"
+  })[char]);
+}
+
+function formatUSD(value) {
+  return new Intl.NumberFormat("en-US",{
+    style:"currency",
+    currency:"USD",
+    minimumFractionDigits:2,
+    maximumFractionDigits:2
+  }).format(Number(value || 0));
+}
+
+function formatNumber(value) {
+  return new Intl.NumberFormat("id-ID",{
+    maximumFractionDigits:0
+  }).format(Number(value || 0));
+}
+
+function formatDate(value) {
+  if (!value) return "-";
+
+  const date = new Date(value);
+
+  if (Number.isNaN(date.getTime())) return "-";
+
+  return date.toLocaleString("id-ID",{
+    dateStyle:"short",
+    timeStyle:"short"
+  });
+}
+
+function shortID(value) {
+  if (!value) return "-";
+  return escapeHTML(String(value).slice(0,8)+"...");
+}
+
+function statusHTML(value) {
+  const status = String(value || "unknown").toLowerCase();
+
+  const allowed = [
+    "pending","processing","paid","approved",
+    "completed","success","rejected","cancelled","failed"
+  ];
+
+  const css = allowed.includes(status) ? status : "";
+
+  return `<span class="status ${css}">${escapeHTML(status)}</span>`;
+}
+
+function showMessage(message,type="") {
+  const box = el("globalMessage");
+
+  box.textContent = message;
+  box.className = "notice";
+
+  if (type==="error") box.classList.add("error");
+  if (type==="success") box.classList.add("success");
+
+  box.classList.remove("hidden");
+}
+
+function hideMessage() {
+  el("globalMessage").classList.add("hidden");
+}
+
+function showAuth(message) {
+  el("adminApp").classList.add("hidden");
+  el("authScreen").classList.remove("hidden");
+  el("authMessage").textContent = message;
+}
+
+function goToLogin() {
+  window.location.href = "index.html?openAuth=1";
+}
+
+
+/* OWNER AUTHENTICATION */
+
+async function checkOwner() {
+  try {
+    const {
+      data:{user},
+      error:authError
+    } = await db.auth.getUser();
+
+    if (authError || !user) {
+      showAuth("Silakan login terlebih dahulu menggunakan akun OWNER.");
+      return false;
+    }
+
+    const {data:admin,error} = await db
+      .from("sp_admins")
+      .select("user_id,role,is_active")
+      .eq("user_id",user.id)
+      .maybeSingle();
+
+    if (error) {
+      console.error("Admin check:",error);
+      showAuth("Tidak dapat memeriksa akses administrator.");
+      return false;
+    }
+
+    if (!admin || admin.role!=="owner" || admin.is_active!==true) {
+      showAuth("Akses ditolak. Halaman ini hanya untuk OWNER aktif.");
+      return false;
+    }
+
+    currentOwner = user;
+
+    el("ownerEmail").textContent = user.email || "OWNER";
+
+    el("authScreen").classList.add("hidden");
+    el("adminApp").classList.remove("hidden");
+
+    await loadAllData();
+
+    return true;
+
+  } catch(error) {
+    console.error(error);
+    showAuth("Terjadi kesalahan saat memeriksa akses OWNER.");
+    return false;
+  }
+}
+
+
+/* NAVIGATION */
+
+const sectionTitles = {
+  overview:"Ringkasan Keuangan",
+  transactions:"Transaksi USD",
+  coins:"SP Coin",
+  withdrawals:"Penarikan Pengguna"
+};
+
+function openSection(section) {
+  document.querySelectorAll(".content-section")
+    .forEach(item=>item.classList.remove("active"));
+
+  document.querySelectorAll(".menu[data-section]")
+    .forEach(item=>item.classList.remove("active"));
+
+  const target = el("section-"+section);
+  if (!target) return;
+
+  target.classList.add("active");
+
+  const button = document.querySelector(
+    `.menu[data-section="${section}"]`
+  );
+
+  if (button) button.classList.add("active");
+
+  el("pageTitle").textContent =
+    sectionTitles[section] || "Keuangan";
+
+  el("sidebar").classList.remove("open");
+
+  hideMessage();
+
+  if (section==="transactions") loadTransactions();
+
+  if (section==="coins") {
+    loadCoinSummary();
+    loadCoinTransactions();
+  }
+
+  if (section==="withdrawals") loadWithdrawals();
+}
+
+document.querySelectorAll(".menu[data-section]")
+  .forEach(button=>{
+    button.addEventListener("click",()=>{
+      openSection(button.dataset.section);
+    });
+  });
+
+el("mobileMenu").addEventListener("click",()=>{
+  el("sidebar").classList.toggle("open");
+});
+
+
+/* DASHBOARD SUMMARY */
+
+async function loadDashboardSummary() {
+  const {data,error} = await db.rpc("sp_admin_dashboard_summary");
+
+  if (error) {
+    console.error("Dashboard summary:",error);
+    throw new Error("Gagal memuat ringkasan keuangan: "+error.message);
+  }
+
+  const summary = Array.isArray(data) ? data[0] : data;
+
+  if (!summary) {
+    throw new Error("Data ringkasan keuangan belum tersedia.");
+  }
+
+  el("availableBalance").textContent =
+    formatUSD(summary.total_available_usd);
+
+  el("pendingBalance").textContent =
+    formatUSD(summary.total_pending_usd);
+
+  el("totalBalance").textContent =
+    formatUSD(summary.total_user_balance_usd);
+
+  el("pendingWithdrawals").textContent =
+    formatNumber(summary.pending_withdrawals);
+
+  el("registeredUsers").textContent =
+    formatNumber(summary.registered_users);
+}
+
+
+/* PROMOTION REVENUE SUMMARY */
+
+async function loadPromotionRevenueSummary() {
+  const {data,error} = await db.rpc(
+    "sp_admin_promotion_revenue_summary"
+  );
+
+  if (error) {
+    console.error("Promotion revenue:",error);
+
+    el("promotionGross").textContent = "Gagal dimuat";
+    el("promotionPool").textContent = "Gagal dimuat";
+    el("promotionRevenue").textContent = "Gagal dimuat";
+
+    throw new Error(
+      "Gagal memuat pendapatan promosi: "+error.message
+    );
+  }
+
+  const summary = Array.isArray(data) ? data[0] : data;
+
+  if (!summary) {
+    throw new Error("Ringkasan pendapatan promosi belum tersedia.");
+  }
+
+  el("promotionGross").textContent =
+    formatUSD(summary.total_pembayaran_usd);
+
+  el("promotionPool").textContent =
+    formatUSD(summary.total_dana_pengikut_usd);
+
+  el("promotionRevenue").textContent =
+    formatUSD(summary.total_pendapatan_platform_usd);
+}
+
+
+/* SP COIN SUMMARY */
+
+async function loadCoinSummary() {
+  const {data,error} = await db.rpc("sp_admin_coin_summary");
+
+  if (error) {
+    console.error("Coin summary:",error);
+
+    showMessage(
+      "Gagal memuat ringkasan SP Coin: "+error.message,
+      "error"
+    );
+
+    return;
+  }
+
+  const summary = Array.isArray(data) ? data[0] : data;
+  if (!summary) return;
+
+  const purchased = summary.total_purchased_coin || 0;
+  const earned = summary.total_earned_coin || 0;
+  const users = summary.total_coin_users || 0;
+
+  el("totalPurchased").textContent = formatNumber(purchased);
+  el("totalEarned").textContent = formatNumber(earned);
+  el("totalCoinUsers").textContent = formatNumber(users);
+
+  el("overviewPurchased").textContent = formatNumber(purchased);
+  el("overviewEarned").textContent = formatNumber(earned);
+}
+
+
+/* FINANCIAL TRANSACTIONS */
+
+async function loadTransactions() {
+  const body = el("transactionsBody");
+
+  body.innerHTML = `
+    <tr><td colspan="8" class="loading">Memuat transaksi...</td></tr>
+  `;
+
+  const category = el("transactionFilter").value;
+
+  const {data,error} = await db.rpc(
+    "sp_admin_list_financial_transactions",
+    {
+      p_category:category,
+      p_limit:100
+    }
+  );
+
+  if (error) {
+    console.error("Transactions:",error);
+
+    body.innerHTML = `
+      <tr><td colspan="8" class="empty">
+        Gagal memuat transaksi: ${escapeHTML(error.message)}
+      </td></tr>
+    `;
+
+    showMessage("Gagal memuat transaksi keuangan.","error");
+    return;
+  }
+
+  if (!data || data.length===0) {
+    body.innerHTML = `
+      <tr><td colspan="8" class="empty">Belum ada transaksi.</td></tr>
+    `;
+    return;
+  }
+
+  body.innerHTML = data.map(item=>{
+    const amount = item.currency==="USD"
+      ? formatUSD(item.amount)
+      : formatNumber(item.amount)+" SP";
+
+    return `
+      <tr>
+        <td>${escapeHTML(formatDate(item.created_at))}</td>
+        <td>${escapeHTML(item.transaction_category)}</td>
+        <td><span class="small-id">${shortID(item.user_id)}</span></td>
+        <td>${escapeHTML(item.transaction_type)}</td>
+        <td>${escapeHTML(item.direction)}</td>
+        <td class="amount">${escapeHTML(amount)}</td>
+        <td>${statusHTML(item.status)}</td>
+        <td>${escapeHTML(item.description || "-")}</td>
+      </tr>
+    `;
+  }).join("");
+}
+
+
+/* COIN TRANSACTIONS */
+
+async function loadCoinTransactions() {
+  const body = el("coinTransactionsBody");
+
+  body.innerHTML = `
+    <tr><td colspan="7" class="loading">Memuat transaksi coin...</td></tr>
+  `;
+
+  const {data,error} = await db.rpc(
+    "sp_admin_list_financial_transactions",
+    {
+      p_category:"coin",
+      p_limit:100
+    }
+  );
+
+  if (error) {
+    console.error("Coin transactions:",error);
+
+    body.innerHTML = `
+      <tr><td colspan="7" class="empty">
+        Gagal memuat transaksi: ${escapeHTML(error.message)}
+      </td></tr>
+    `;
+    return;
+  }
+
+  if (!data || data.length===0) {
+    body.innerHTML = `
+      <tr><td colspan="7" class="empty">Belum ada transaksi SP Coin.</td></tr>
+    `;
+    return;
+  }
+
+  body.innerHTML = data.map(item=>`
+    <tr>
+      <td>${escapeHTML(formatDate(item.created_at))}</td>
+      <td><span class="small-id">${shortID(item.user_id)}</span></td>
+      <td>${escapeHTML(item.transaction_type)}</td>
+      <td>${escapeHTML(item.direction)}</td>
+      <td class="amount">${formatNumber(item.amount)} SP</td>
+      <td>${statusHTML(item.status)}</td>
+      <td>${escapeHTML(item.description || "-")}</td>
+    </tr>
+  `).join("");
+}
+
+
+/* WITHDRAWALS */
+
+async function loadWithdrawals() {
+  const body = el("withdrawalsBody");
+
+  body.innerHTML = `
+    <tr><td colspan="7" class="loading">Memuat penarikan...</td></tr>
+  `;
+
+  const status = el("withdrawalFilter").value;
+
+  const {data,error} = await db.rpc(
+    "sp_admin_list_withdrawals",
+    {
+      p_status:status
+    }
+  );
+
+  if (error) {
+    console.error("Withdrawals:",error);
+
+    body.innerHTML = `
+      <tr><td colspan="7" class="empty">
+        Gagal memuat penarikan: ${escapeHTML(error.message)}
+      </td></tr>
+    `;
+
+    showMessage("Gagal memuat daftar penarikan.","error");
+    return;
+  }
+
+  if (!data || data.length===0) {
+    body.innerHTML = `
+      <tr><td colspan="7" class="empty">
+        Tidak ada permintaan penarikan pada status ini.
+      </td></tr>
+    `;
+    return;
+  }
+
+  body.innerHTML = data.map(item=>`
+    <tr>
+      <td>${escapeHTML(formatDate(item.requested_at))}</td>
+      <td><span class="small-id">${shortID(item.user_id)}</span></td>
+      <td class="amount">${formatUSD(item.amount_usd)}</td>
+      <td>${statusHTML(item.status)}</td>
+      <td>${escapeHTML(item.payout_method || "-")}</td>
+      <td>${escapeHTML(item.payout_reference || "-")}</td>
+      <td>${escapeHTML(item.admin_note || "-")}</td>
+    </tr>
+  `).join("");
+}
+
+
+/* LOAD ALL */
+
+async function loadAllData() {
+  hideMessage();
+
+  try {
+    await Promise.all([
+      loadDashboardSummary(),
+      loadPromotionRevenueSummary(),
+      loadCoinSummary()
+    ]);
+
+    showMessage(
+      "Ringkasan keuangan berhasil diperbarui.",
+      "success"
+    );
+
+  } catch(error) {
+    console.error(error);
+
+    showMessage(
+      error.message || "Gagal memuat data keuangan.",
+      "error"
+    );
+  }
+}
+
+
+/* BUTTON EVENTS */
+
+el("refreshButton").addEventListener("click",async()=>{
+  await loadAllData();
+
+  const active = document.querySelector(".content-section.active");
+
+  if (active?.id==="section-transactions") {
+    await loadTransactions();
+  }
+
+  if (active?.id==="section-coins") {
+    await loadCoinTransactions();
+  }
+
+  if (active?.id==="section-withdrawals") {
+    await loadWithdrawals();
+  }
+});
+
+el("loadTransactions").addEventListener("click",loadTransactions);
+
+el("transactionFilter").addEventListener("change",loadTransactions);
+
+el("refreshCoins").addEventListener("click",async()=>{
+  await loadCoinSummary();
+  await loadCoinTransactions();
+});
+
+el("loadCoinTransactions").addEventListener(
+  "click",
+  loadCoinTransactions
+);
+
+el("loadWithdrawals").addEventListener("click",loadWithdrawals);
+
+el("withdrawalFilter").addEventListener("change",loadWithdrawals);
+
+el("logoutButton").addEventListener("click",async()=>{
+  if (!confirm("Apakah kamu yakin ingin keluar dari Admin Panel?")) {
+    return;
+  }
+
+  const {error} = await db.auth.signOut();
+
+  if (error) {
+    showMessage("Gagal keluar: "+error.message,"error");
+    return;
+  }
+
+  goToLogin();
+});
+
+
+/* START */
+
+checkOwner();
+
+</script>
+
+</body>
+</html>
