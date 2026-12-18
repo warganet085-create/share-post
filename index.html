@@ -1241,31 +1241,59 @@ async function signIn() {
   setTimeout(closeAuth, 700);
 }
 
-  
+
+
 async function signUp() {
-  if (!supabaseClient) return setAuthStatus("Supabase belum terhubung.");
+  if (!supabaseClient) {
+    return setAuthStatus("Supabase belum terhubung.");
+  }
+
   const email = document.getElementById("authEmail").value.trim();
   const password = document.getElementById("authPassword").value;
   const displayName = document.getElementById("authName").value.trim();
-  if (!email || !password) return setAuthStatus("Email dan kata sandi wajib diisi.");
-  if (password.length < 6) return setAuthStatus("Kata sandi minimal 6 karakter.");
+
+  if (!email || !password) {
+    return setAuthStatus("Email dan kata sandi wajib diisi.");
+  }
+
+  if (password.length < 6) {
+    return setAuthStatus("Kata sandi minimal 6 karakter.");
+  }
+
   setAuthStatus("Sedang membuat akun...");
+
   const { data, error } = await supabaseClient.auth.signUp({
-    email, password, options: { data: { display_name: displayName || email.split("@")[0] } }
+    email,
+    password,
+    options: {
+      data: {
+        display_name: displayName || email.split("@")[0]
+      },
+      emailRedirectTo: "https://warganet085-create.github.io/share-post/"
+    }
   });
-  if (error) return setAuthStatus(error.message);
+
+  if (error) {
+    return setAuthStatus(error.message);
+  }
+
   if (data.session) {
     currentUser = data.user;
     updateAccountButton();
     await loadPosts();
     await refreshAllLikeStates();
     await refreshAllFollowStates();
+
     setAuthStatus("Akun berhasil dibuat dan kamu sudah masuk.");
     setTimeout(closeAuth, 900);
   } else {
-    setAuthStatus("Pendaftaran berhasil. Periksa email untuk konfirmasi, lalu masuk.");
+    setAuthStatus(
+      "Pendaftaran berhasil. Periksa email untuk konfirmasi, lalu masuk."
+    );
   }
 }
+
+  
 async function signOut() {
   if (!supabaseClient || !currentUser) return;
   const { error } = await supabaseClient.auth.signOut();
