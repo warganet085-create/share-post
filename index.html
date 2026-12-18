@@ -51,7 +51,6 @@
 .promotion-start{flex-shrink:0;padding:9px 11px;border:1px solid #ffc400;border-radius:9px;background:transparent;color:#ffc400;font-size:11px;font-weight:800;cursor:pointer}
 @media(max-width:360px){.promotion-card{padding:12px}.promotion-cta{align-items:stretch;flex-direction:column}.promotion-start{width:100%}.promotion-follow{margin-left:0}}
 
-
 /* KOMENTAR SAE - tata letak ringkas ala media sosial */
 .comment-panel{display:flex;flex-direction:column;overflow:hidden}
 .comment-list{padding:14px 15px 18px;overscroll-behavior:contain}
@@ -2728,7 +2727,6 @@ function togglePassword() {
   }
 }
 
-
 function closeResetNotice() {
   document.getElementById("resetNotice").classList.remove("show");
 }
@@ -2763,6 +2761,57 @@ async function resetPassword() {
 }
 
   
+/* GERBANG LOGIN GLOBAL
+   Tombol, tautan, foto avatar, dan item yang membuka profil meminta login.
+   Foto postingan tetap dapat dibuka di lightbox. Scroll halaman tetap normal.
+   Kontrol di dalam popup login tetap bisa digunakan.
+*/
+(function installGuestInteractionGate() {
+  let replayTarget = null;
+  let replaying = false;
+
+  document.addEventListener("click", async function (event) {
+    const target = event.target instanceof Element ? event.target : null;
+    if (!target) return;
+
+    const control = target.closest(
+      "button, a, [role='button'], summary, img.avatar, img.comment-avatar, .search-user-item"
+    );
+    if (!control) return;
+
+    const authOverlay = document.getElementById("authOverlay");
+    if (authOverlay && authOverlay.contains(control)) return;
+
+    // Foto media postingan tetap membuka lightbox, bukan diarahkan ke profil.
+    if (control.matches("img.post-media")) return;
+
+    if (replaying && control === replayTarget) {
+      replaying = false;
+      replayTarget = null;
+      return;
+    }
+
+    if (currentUser) return;
+
+    event.preventDefault();
+    event.stopPropagation();
+    event.stopImmediatePropagation();
+
+    const originalTarget = control;
+    const user = await getCurrentUser();
+
+    if (!user) {
+      openAuth();
+      setAuthStatus("Silakan login terlebih dahulu untuk menggunakan fitur ini.");
+      return;
+    }
+
+    replayTarget = originalTarget;
+    replaying = true;
+    originalTarget.click();
+  }, true);
+})();
+
 /* MULAI APLIKASI */
 async function startSharePost() {
   await initSupabase();
