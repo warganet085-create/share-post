@@ -5,6 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="theme-color" content="#050505">
   <title>SAE - PROFIL</title>
+  <link rel="stylesheet" href="index.css">
   <link rel="stylesheet" href="profil.css">
   <style>
     /* Tata letak profil agar rapi di layar ponsel maupun desktop. */
@@ -254,11 +255,9 @@
           type="button" onclick="followViewedProfile()" hidden>＋ Ikuti</button>
       </div>
 
-      <button id="loginProfileButton"
-  onclick="window.location.href='index.html?openAuth=1'"
-  style="display:none">
-  MASUK / DAFTAR
-</button>
+      <button id="loginProfileButton" type="button" onclick="openAuth()" style="display:none">
+        MASUK / DAFTAR
+      </button>
 
       <p id="profileStatus"></p>
 
@@ -511,6 +510,32 @@
     <a href="statistik.html" class="nav-item"><span>▥</span><small>Statistik</small></a>
     <a href="profil.html" class="nav-item active"><span>♙</span><small>Profil</small></a>
   </nav>
+</div>
+
+<!-- MODAL LOGIN SAE - markup disamakan dengan index.html -->
+<div class="auth-overlay" id="authOverlay" onclick="authOutsideClose(event)">
+  <section class="auth-panel" onclick="event.stopPropagation()">
+    <div class="create-handle"></div>
+    <h2>Akun <span class="gold">SAE</span></h2>
+    <p class="auth-note">Masuk atau buat akun menggunakan email dan kata sandi.</p>
+    <input id="authEmail" type="email" autocomplete="email" placeholder="Alamat email">
+    <div class="password-wrapper">
+      <input id="authPassword" type="password" autocomplete="current-password" placeholder="Kata sandi (minimal 6 karakter)">
+      <button type="button" class="password-toggle" onclick="togglePassword()" aria-label="Lihat kata sandi">
+        <span id="passwordEye">👁</span>
+      </button>
+    </div>
+    <div id="authNameGroup" style="display:none !important;">
+      <input id="authName" type="text" autocomplete="name" placeholder="Nama tampilan (untuk pendaftaran)">
+    </div>
+    <div class="auth-actions">
+      <button type="button" id="signInTab" onclick="selectAuthMode('login'); signIn()">Masuk</button>
+      <button type="button" id="signUpTab" class="secondary" onclick="selectAuthMode('register'); signUp()">Daftar</button>
+    </div>
+    <button type="button" class="forgot-password" onclick="window.location.href='./forgot-password.html'">Lupa kata sandi?</button>
+    <div class="auth-status" id="authStatus"></div>
+    <button class="create-cancel" type="button" onclick="closeAuth()">Tutup</button>
+  </section>
 </div>
 
 <!-- MODAL NOTIFIKASI -->
@@ -829,6 +854,104 @@ function renderProfileExtraInfo(profile) {
   cityRow.hidden = !profile?.city;
   genderValue.textContent = profile?.gender || "";
   genderRow.hidden = !profile?.gender;
+}
+
+// =================================
+// LOGIN / DAFTAR SAE - menggunakan client dan sesi Supabase profil
+// =================================
+
+function setAuthStatus(message) {
+  const el = document.getElementById("authStatus");
+  if (el) el.textContent = message || "";
+}
+
+function selectAuthMode(mode) {
+  document.getElementById("signInTab")?.classList.toggle("auth-active", mode === "login");
+  document.getElementById("signUpTab")?.classList.toggle("auth-active", mode === "register");
+}
+
+function openAuth() {
+  const overlay = document.getElementById("authOverlay");
+  if (!overlay) return;
+  overlay.classList.add("show");
+  selectAuthMode("");
+  setAuthStatus(currentUserId ? "Akun sudah masuk." : "");
+}
+
+function closeAuth() {
+  document.getElementById("authOverlay")?.classList.remove("show");
+}
+
+function authOutsideClose(event) {
+  if (event.target?.id === "authOverlay") closeAuth();
+}
+
+function togglePassword() {
+  const password = document.getElementById("authPassword");
+  const eye = document.getElementById("passwordEye");
+  if (!password || !eye) return;
+  const show = password.type === "password";
+  password.type = show ? "text" : "password";
+  eye.textContent = show ? "🙈" : "👁";
+}
+
+async function signIn() {
+  const email = document.getElementById("authEmail").value.trim();
+  const password = document.getElementById("authPassword").value;
+  if (!email || !password) return setAuthStatus("Email dan kata sandi wajib diisi.");
+  setAuthStatus("Sedang masuk...");
+
+  try {
+    const { data, error } = await db.auth.signInWithPassword({ email, password });
+    if (error) throw error;
+    if (!data.user) throw new Error("Data pengguna tidak ditemukan.");
+
+    setAuthStatus("Memeriksa status akun...");
+    const { data: statusData, error: statusError } = await db.rpc("sp_check_my_account_status");
+    if (statusError || !statusData || !statusData.length) {
+      await db.auth.signOut();
+      throw new Error("Tidak dapat memeriksa status akun. Silakan coba lagi.");
+    }
+    const accountStatus = statusData[0];
+    if (accountStatus.account_status === "suspended") {
+      await db.auth.signOut();
+      throw new Error("Akun kamu sedang ditangguhkan. Alasan: " + (accountStatus.suspension_reason || "Tidak disebutkan."));
+    }
+
+    setAuthStatus("Berhasil masuk. Memuat profil...");
+    window.location.reload();
+  } catch (error) {
+    console.error("Login profil gagal:", error);
+    setAuthStatus(error.message || "Login gagal. Silakan coba lagi.");
+  }
+}
+
+async function signUp() {
+  const email = document.getElementById("authEmail").value.trim();
+  const password = document.getElementById("authPassword").value;
+  const nameInput = document.getElementById("authName");
+  const displayName = nameInput?.value.trim() || email.split("@")[0];
+  if (!email || !password) return setAuthStatus("Email dan kata sandi wajib diisi.");
+  if (password.length < 6) return setAuthStatus("Kata sandi minimal 6 karakter.");
+  setAuthStatus("Sedang membuat akun...");
+
+  try {
+    const { data, error } = await db.auth.signUp({
+      email,
+      password,
+      options: { data: { display_name: displayName } }
+    });
+    if (error) throw error;
+    if (data.session) {
+      setAuthStatus("Akun berhasil dibuat. Memuat profil...");
+      window.location.reload();
+    } else {
+      setAuthStatus("Pendaftaran berhasil. Periksa email untuk konfirmasi, lalu masuk.");
+    }
+  } catch (error) {
+    console.error("Pendaftaran profil gagal:", error);
+    setAuthStatus(error.message || "Pendaftaran gagal. Silakan coba lagi.");
+  }
 }
 
 // =================================
@@ -2612,6 +2735,10 @@ async function openNotifications() {
 
 loadProfile().then(() => {
   const params = new URLSearchParams(window.location.search);
+  if (params.get("openAuth") === "1" && !currentUserId) {
+    window.history.replaceState({}, document.title, "profil.html");
+    openAuth();
+  }
 
   if (
     params.get("openNotifications") === "1" &&
