@@ -3115,3 +3115,17 @@ button {
   height: 17px !important;
   stroke: #ffc400 !important;
 }
+
+
+
+/* PROFIL SAE - LEBAR MENGIKUTI LAYAR HP */
+.feed:has(.profile-card) {
+  padding-left: 4px !important;
+  padding-right: 4px !important;
+}
+
+.feed:has(.profile-card) .profile-card,
+.feed:has(.profile-card) .profile-tabs,
+.feed:has(.profile-card) .profile-menu {
+  width: 100%;
+}
