@@ -556,6 +556,8 @@ let loadedProfile = null;
 let isFollowingViewedUser = false;
 let selectedAvatarFile = null;
 
+// Sesi diperiksa satu kali di loadProfile() agar tidak terjadi
+// dua pemeriksaan sesi bersamaan.
   
 // =================================
 // BADGE NOTIFIKASI
@@ -846,14 +848,27 @@ async function loadProfile() {
 
     if (sessionError) throw sessionError;
 
-    currentUserId = sessionData.session?.user?.id || null;
+    // Ambil user dari sesi tersimpan. Jika belum tersedia, verifikasi
+    // langsung ke Supabase Auth sebagai pemeriksaan cadangan.
+    let authUser = sessionData.session?.user || null;
+
+    if (!authUser) {
+      const { data: verifiedUserData, error: verifiedUserError } =
+        await db.auth.getUser();
+
+      if (!verifiedUserError && verifiedUserData?.user) {
+        authUser = verifiedUserData.user;
+      }
+    }
+
+    currentUserId = authUser?.id || null;
 
 // =====================================
 // BLOKIR OWNER DARI HALAMAN PROFIL
 // =====================================
 
 const loggedInEmail =
-  sessionData.session?.user?.email?.toLowerCase() || "";
+  authUser?.email?.toLowerCase() || "";
 
 if (currentUserId && loggedInEmail === "admin.sharepost@gmail.com") {
 
@@ -942,78 +957,27 @@ refreshNotificationBadge();
       return;
     }
 
-    // Ambil data dasar profil terlebih dahulu.
-    const { data: authData, error: authError } =
-      await db.auth.getUser();
+    // authUser sudah diperoleh saat pemeriksaan sesi di atas.
+    console.log("UID PROFIL:", currentUserId);
+    console.log("UID AKUN TERVERIFIKASI:", authUser?.id);
+    console.log("UID YANG DIMINTA:", viewedUserId);
 
-    if (authError) throw authError;
+    // Ambil profil melalui RPC SECURITY DEFINER agar pembacaan tidak
+    // bergantung pada policy SELECT tabel yang saat ini mengembalikan kosong.
+    // RPC tetap memeriksa hak pemilik / privasi sebelum mengembalikan data.
+    const { data: profileRows, error: profileError } = await db.rpc(
+      "sp_get_profile_for_app",
+      { p_target_user_id: viewedUserId }
+    );
 
-    const authUser = authData.user;
-
-    let { data: profile, error: profileError } = await db
-      .from("profiles")
-      .select("id, username, full_name, avatar_url, bio, website, city, gender, registered_at")
-      .eq("id", viewedUserId)
-      .maybeSingle();
+    console.log("HASIL RPC:", profileRows);
+    console.log("ERROR RPC:", profileError);
 
     if (profileError) throw profileError;
 
-    // Jika profil sendiri belum ada, buat berdasarkan akun login.
-    if (!profile && currentUserId === viewedUserId && authUser) {
-      const metadata = authUser.user_metadata || {};
-
-      let generatedUsername =
-        String(
-          metadata.username ||
-          authUser.email?.split("@")[0] ||
-          ""
-        )
-        .toLowerCase()
-        .replace(/[^a-z0-9_.]/g, "")
-        .slice(0, 20);
-
-      if (!generatedUsername) {
-        generatedUsername =
-          "user_" + authUser.id.replace(/-/g, "").slice(0, 12);
-      }
-
-      const fullName =
-        metadata.full_name ||
-        metadata.name ||
-        authUser.email?.split("@")[0] ||
-        "Pengguna";
-
-      const { error: createError } = await db
-        .from("profiles")
-        .upsert({
-          id: authUser.id,
-          username: generatedUsername,
-          full_name: fullName,
-          avatar_url: metadata.avatar_url || null,
-          bio: "",
-          registered_at: authUser.created_at || new Date().toISOString()
-        }, {
-          onConflict: "id"
-        });
-
-      if (createError) {
-        throw new Error(
-          "Profil belum dapat dibuat. Periksa izin INSERT tabel profiles: " +
-          createError.message
-        );
-      }
-
-      // Ambil ulang profil setelah dibuat.
-      const result = await db
-        .from("profiles")
-        .select("id, username, full_name, avatar_url, bio, website, city, gender, registered_at")
-        .eq("id", viewedUserId)
-        .maybeSingle();
-
-      if (result.error) throw result.error;
-
-      profile = result.data;
-    }
+    const profile = Array.isArray(profileRows)
+      ? (profileRows[0] || null)
+      : (profileRows || null);
 
     if (!profile) {
       loadedProfile = null;
@@ -1042,7 +1006,7 @@ refreshNotificationBadge();
       profileMenu.hidden = true;
 
       status.textContent =
-        "Profil tidak ditemukan. Periksa UID dan izin akses tabel profiles.";
+        "Profil tidak ditemukan atau akses profil ditolak. Periksa UID login dan fungsi sp_get_profile_for_app.";
 
       return;
     }
