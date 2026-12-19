@@ -1,4 +1,3 @@
-
 /* =================================
    SAE STATISTIK — MODERN MINIMAL
 ================================= */
@@ -10,9 +9,9 @@
 }
 
 :root {
-  --gold: #e8b923;
-  --gold-soft: #f5d779;
-  --black: #090a0c;
+  --gold: #ffc400;
+  --gold-soft: #ffe17a;
+  --black: #050505;
   --card: #14161a;
   --card-light: #191c21;
   --border: #272a30;
@@ -49,56 +48,67 @@ a {
 
 /* HEADER */
 
-.header {
-  height: 56px;
+ .header {
+  height: 62px;
   padding: 0 16px;
   display: flex;
   align-items: center;
   justify-content: space-between;
-  background: rgba(10, 11, 13, .96);
-  border-bottom: 1px solid var(--border);
+  background: #080808;
+  border-bottom: 1px solid #1e1e1e;
   position: sticky;
   top: 0;
-  z-index: 10;
-  backdrop-filter: blur(12px);
+  z-index: 100;
 }
 
 .logo {
+  position: relative;
   display: flex;
   align-items: center;
-  gap: 1px;
-  position: relative;
-  font-size: 22px;
+  gap: 5px;
+  padding-bottom: 0;
+  margin: 0;
+  line-height: 1;
+  color: #fff;
+  font-size: 19px;
   font-weight: 900;
-  letter-spacing: -1px;
+  letter-spacing: .5px;
 }
 
 .plane {
-  color: var(--gold);
-  font-size: 17px;
-  margin-right: 5px;
+  color: #ffc400;
+  font-size: 19px;
+  margin-right: 3px;
+  flex-shrink: 0;
   transform: rotate(-10deg);
+  margin-top: 0;
+  margin-bottom: 0;
 }
 
 .split-letter {
-  background: linear-gradient(
-    to right,
-    var(--gold) 50%,
-    #fff 50%
-  );
+  display: inline-block;
+  background: linear-gradient(to right, #ffc400 50%, #ffffff 50%);
   -webkit-background-clip: text;
   background-clip: text;
   -webkit-text-fill-color: transparent;
+  color: transparent;
 }
 
 .logo-line {
   position: absolute;
-  height: 2px;
-  background: var(--gold);
   left: 21px;
   right: 0;
-  bottom: -4px;
+  bottom: 0;
+  height: 2px;
   border-radius: 5px;
+  background: linear-gradient(90deg, transparent 0%, #ffc400 35%, #fff1a8 50%, #ffc400 65%, transparent 100%);
+  background-size: 200% 100%;
+  animation: saeLogoLine 2.4s linear infinite;
+}
+
+@keyframes saeLogoLine {
+  from { background-position: 100% 0; }
+  to { background-position: -100% 0; }
 }
 
 .header-icons {
@@ -108,7 +118,7 @@ a {
 }
 
 .header-label {
-  color: var(--white);
+  color: #fff;
   font-size: 12px;
   font-weight: 700;
 }
@@ -397,7 +407,6 @@ a {
   background: var(--gold);
 }
 
-
 /* NAVIGASI BAWAH - SAMA DENGAN FOTO, VIDEO, POST */
 
 .bottom-nav {
@@ -450,4 +459,136 @@ a {
 
 .nav-item.active span {
   text-shadow: 0 0 9px rgba(232,185,35,.3);
+}
+/* HILANGKAN GARIS KUNING DI BAWAH LOGO SAE */
+.header .logo .logo-line {
+  display: none !important;
+  animation: none !important;
+}
+
+
+/* KUNCI POSISI LOGO SAE — SEJAJAR DAN DIAM */
+.header {
+  align-items: center !important;
+}
+.header .logo {
+  align-self: center !important;
+  padding: 0 !important;
+  margin: 0 !important;
+  line-height: 1 !important;
+  transform: none !important;
+  animation: none !important;
+}
+.header .logo .plane,
+.header .logo .split-letter {
+  transform: none !important;
+  animation: none !important;
+}
+.header .logo .logo-line {
+  display: none !important;
+  animation: none !important;
+}
+
+
+/* PANAH SAE: POSISI TETAP, TIDAK BERGESER SAAT PINDAH HALAMAN */
+.header .logo .plane {
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  position: static !important;
+  top: auto !important;
+  margin: 0 3px 0 0 !important;
+  padding: 0 !important;
+  line-height: 1 !important;
+  vertical-align: middle !important;
+  transform: none !important;
+  animation: none !important;
+}
+
+
+
+/* NAVIGASI BAWAH SAE — MODERN, 5 MENU */
+
+.bottom-nav.sae-capsule-nav {
+  position: fixed !important;
+  left: 0 !important;
+  right: 0 !important;
+  bottom: 0 !important;
+  transform: none !important;
+  z-index: 999 !important;
+
+  width: 100% !important;
+  max-width: none !important;
+  min-height: calc(58px + env(safe-area-inset-bottom)) !important;
+  height: calc(58px + env(safe-area-inset-bottom)) !important;
+
+  box-sizing: border-box !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: space-between !important;
+  gap: 0 !important;
+
+  padding: 4px 5px calc(4px + env(safe-area-inset-bottom)) !important;
+  margin: 0 !important;
+
+  background: #191919 !important;
+  border: 0 !important;
+  border-top: 1px solid #383838 !important;
+  border-radius: 16px 16px 0 0 !important;
+
+  box-shadow: 0 -5px 20px rgba(0,0,0,.28),
+    inset 0 1px 1px rgba(255,255,255,.035) !important;
+}
+
+.bottom-nav.sae-capsule-nav .nav-item {
+  position: relative !important;
+  flex: 1 1 0 !important;
+  min-width: 0 !important;
+  min-height: 46px !important;
+
+  display: flex !important;
+  flex-direction: column !important;
+  align-items: center !important;
+  justify-content: center !important;
+  gap: 2px !important;
+
+  padding: 1px 0 !important;
+  margin: 0 !important;
+  border: 0 !important;
+  border-radius: 14px !important;
+
+  background: transparent !important;
+  color: #aaa !important;
+  text-decoration: none !important;
+  box-shadow: none !important;
+}
+
+.bottom-nav.sae-capsule-nav .sae-nav-icon {
+  display: block !important;
+  width: 21px !important;
+  height: 21px !important;
+  flex: 0 0 21px !important;
+
+  fill: none !important;
+  stroke: #aaa !important;
+  stroke-width: 2 !important;
+  stroke-linecap: round !important;
+  stroke-linejoin: round !important;
+}
+
+.bottom-nav.sae-capsule-nav .nav-item small {
+  display: block !important;
+  margin: 0 !important;
+  padding: 0 !important;
+
+  color: #aaa !important;
+  font-size: 10px !important;
+  line-height: 1.1 !important;
+  font-weight: 500 !important;
+  white-space: nowrap !important;
+}
+
+.bottom-nav.sae-capsule-nav .nav-item.active {
+  background: transparent !important;
+  color: #c5c5c5 !important;
 }
