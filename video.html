@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="theme-color" content="#050505">
-  <title>SAE - VIDEO</title>
+  <title>SAE - REELS</title>
 
   <link rel="stylesheet" href="video.css">
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
@@ -60,6 +60,55 @@
 .comment-reply-context button{border:0;background:none;color:#aaa;font-size:11px;font-weight:700;cursor:pointer}
 @media(max-width:380px){.comment-avatar{width:29px;height:29px;flex-basis:29px}.comment-replies{margin-left:32px}}
 </style>
+<style id="sae-capsule-navigation-v3">
+/* Navigasi bawah SAE - mengikuti referensi Premium Capsule */
+.bottom-nav.sae-capsule-nav{
+  position:fixed!important;left:0!important;right:0!important;bottom:0!important;
+  transform:none!important;z-index:999!important;
+  width:100%!important;max-width:none!important;min-height:calc(58px + env(safe-area-inset-bottom))!important;height:calc(58px + env(safe-area-inset-bottom))!important;
+  box-sizing:border-box!important;display:flex!important;align-items:center!important;justify-content:space-between!important;
+  gap:0!important;padding:4px 5px calc(4px + env(safe-area-inset-bottom))!important;margin:0!important;
+  background:#191919!important;border:0!important;border-top:1px solid #383838!important;border-radius:16px 16px 0 0!important;
+  box-shadow:0 -5px 20px rgba(0,0,0,.28),inset 0 1px 1px rgba(255,255,255,.035)!important;
+}
+.bottom-nav.sae-capsule-nav .nav-item,
+.bottom-nav.sae-capsule-nav .nav-create{
+  position:relative!important;flex:1 1 0!important;min-width:0!important;min-height:46px!important;
+  display:flex!important;flex-direction:column!important;align-items:center!important;justify-content:center!important;
+  gap:2px!important;padding:1px 0!important;margin:0!important;border:0!important;border-radius:14px!important;
+  background:transparent!important;color:#aaa!important;text-decoration:none!important;
+  box-shadow:none!important;-webkit-tap-highlight-color:transparent;cursor:pointer!important;
+}
+.bottom-nav.sae-capsule-nav .sae-nav-icon{
+  display:block!important;width:21px!important;height:21px!important;flex:0 0 21px!important;
+  fill:none!important;stroke:#aaa!important;stroke-width:2!important;stroke-linecap:round!important;stroke-linejoin:round!important;
+}
+.bottom-nav.sae-capsule-nav .nav-item small,
+.bottom-nav.sae-capsule-nav .nav-create small{
+  display:block!important;margin:0!important;padding:0!important;color:#aaa!important;
+  font-size:10px!important;line-height:1.1!important;font-weight:500!important;white-space:nowrap!important;
+}
+.bottom-nav.sae-capsule-nav .nav-item.active{background:transparent!important;color:#c5c5c5!important}
+.bottom-nav.sae-capsule-nav .nav-item.active .sae-nav-icon{stroke:#c5c5c5!important}
+.bottom-nav.sae-capsule-nav .nav-item.active small{color:#c5c5c5!important}
+.bottom-nav.sae-capsule-nav .nav-create{flex:0 0 50px!important;gap:2px!important;color:#ffc400!important}
+.bottom-nav.sae-capsule-nav .nav-create .nav-create-btn{
+  display:flex!important;align-items:center!important;justify-content:center!important;
+  width:36px!important;height:36px!important;min-width:36px!important;min-height:36px!important;
+  box-sizing:border-box!important;border:0!important;border-radius:50%!important;
+  background:#ffc400!important;color:#111!important;font-size:24px!important;line-height:1!important;
+  font-weight:400!important;padding:0 0 3px!important;box-shadow:none!important;
+}
+.bottom-nav.sae-capsule-nav .nav-create small{color:#ffc400!important}
+@media(max-width:360px){
+ .bottom-nav.sae-capsule-nav{width:100%!important;padding:4px 4px calc(4px + env(safe-area-inset-bottom))!important;gap:0!important;min-height:calc(56px + env(safe-area-inset-bottom))!important;height:calc(56px + env(safe-area-inset-bottom))!important}
+ .bottom-nav.sae-capsule-nav .nav-item,.bottom-nav.sae-capsule-nav .nav-create{gap:3px!important}
+ .bottom-nav.sae-capsule-nav .sae-nav-icon{width:19px!important;height:19px!important;flex-basis:19px!important}
+ .bottom-nav.sae-capsule-nav .nav-item small,.bottom-nav.sae-capsule-nav .nav-create small{font-size:9px!important}
+ .bottom-nav.sae-capsule-nav .nav-create{flex-basis:46px!important}
+ .bottom-nav.sae-capsule-nav .nav-create .nav-create-btn{width:32px!important;height:32px!important;min-width:32px!important;min-height:32px!important}
+}
+</style>
 </head>
 
 <body>
@@ -111,16 +160,14 @@
     <div class="video-list" id="videoFeed"></div>
   </main>
 
-  <nav class="bottom-nav">
-    <a href="index.html" class="nav-item"><span>▤</span><small>Post</small></a>
-    <a href="foto.html" class="nav-item"><span>▧</span><small>Image</small></a>
-    <a href="video.html" class="nav-item active"><span>▷</span><small>Video</small></a>
-    <a href="statistik.html" class="nav-item"><span>▥</span><small>Statistik</small></a>
-    <a href="profil.html" class="nav-item"><span>♙</span><small>Profil</small></a>
-    <button class="nav-create" type="button" onclick="openCreateMenu()" aria-label="Upload">
-      <span class="nav-create-btn">＋</span><small>Upload</small>
-    </button>
-  </nav>
+  <nav class="bottom-nav sae-capsule-nav" aria-label="Navigasi utama">
+<a href="index.html" class="nav-item" aria-label="Post"><svg class="sae-nav-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 10.5 12 3.5l8.5 7v9a1.5 1.5 0 0 1-1.5 1.5H5a1.5 1.5 0 0 1-1.5-1.5z"/><path d="M9 21v-7h6v7"/></svg><small>Post</small></a>
+<a href="foto.html" class="nav-item" aria-label="Foto"><svg class="sae-nav-icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="3"/><circle cx="8.5" cy="8.5" r="1.6"/><path d="m21 15-5-5L5 21"/></svg><small>Foto</small></a>
+<a href="video.html" class="nav-item active" aria-label="Video"><svg class="sae-nav-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9.2"/><path d="m10 8 6 4-6 4z"/></svg><small>Video</small></a>
+<a href="statistik.html" class="nav-item" aria-label="Statistik"><svg class="sae-nav-icon sae-stat-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 19.5 8.2 14l3.6 2.8L20.5 7"/><path d="M15.5 7h5v5"/></svg><small>Statistik</small></a>
+<a href="profil.html" class="nav-item" aria-label="Profil"><svg class="sae-nav-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="7.5" r="4"/><path d="M4.5 21c.4-4.2 3.2-6.5 7.5-6.5s7.1 2.3 7.5 6.5"/></svg><small>Profil</small></a>
+<button class="nav-create" type="button" onclick="openCreateMenu()" aria-label="Upload"><span class="nav-create-btn" aria-hidden="true">＋</span><small>Upload</small></button>
+</nav>
 </div>
 
 <!-- MENU UPLOAD: tampilan disamakan dengan Index -->
@@ -187,8 +234,167 @@ function closeCreateMenu(){
 function outsideClose(event){if(event.target.id==='createOverlay') closeCreateMenu();}
 function goToUpload(type){
   closeCreateMenu();
-  // Proses upload lengkap tetap menggunakan alur yang tersedia di Index.
+  if (type === 'video') {
+    openVideoUploadEditor();
+    return;
+  }
   window.location.href='index.html?upload='+encodeURIComponent(type);
+}
+
+let selectedVideoFile = null;
+let selectedVideoPreviewUrl = null;
+
+function openVideoUploadEditor(){
+  const modal = document.getElementById('videoUploadModal');
+  if (!modal) return;
+  modal.classList.add('show');
+  modal.setAttribute('aria-hidden','false');
+  document.getElementById('videoUploadInput').value = '';
+  document.getElementById('videoUploadCaption').value = '';
+  document.getElementById('videoUploadCategory').value = '';
+  resetVideoUploadPreview();
+}
+
+function closeVideoUploadEditor(){
+  const modal = document.getElementById('videoUploadModal');
+  if (modal) { modal.classList.remove('show'); modal.setAttribute('aria-hidden','true'); }
+  resetVideoUploadPreview();
+}
+
+function resetVideoUploadPreview(){
+  const preview = document.getElementById('videoUploadPreview');
+  if (preview) { preview.pause(); preview.removeAttribute('src'); preview.load(); preview.hidden = true; }
+  if (selectedVideoPreviewUrl) { URL.revokeObjectURL(selectedVideoPreviewUrl); selectedVideoPreviewUrl = null; }
+  selectedVideoFile = null;
+}
+
+function handleVideoUploadInputChange(){
+  const input = document.getElementById('videoUploadInput');
+  const file = input && input.files && input.files[0];
+  if (!file) { closeVideoUploadEditor(); return; }
+  if (!file.type.startsWith('video/')) { alert('Silakan pilih file video.'); input.value=''; closeVideoUploadEditor(); return; }
+  if (file.size > 100 * 1024 * 1024) { alert('Ukuran video maksimal 100 MB.'); input.value=''; closeVideoUploadEditor(); return; }
+  selectedVideoFile = file;
+  selectedVideoPreviewUrl = URL.createObjectURL(file);
+  const preview = document.getElementById('videoUploadPreview');
+  preview.src = selectedVideoPreviewUrl;
+  preview.hidden = false;
+  preview.load();
+}
+
+// Elemen input berada setelah skrip utama, jadi pasang event setelah DOM siap.
+if (document.readyState === 'loading') {
+  document.addEventListener('DOMContentLoaded', function(){
+    const input = document.getElementById('videoUploadInput');
+    if (input) input.addEventListener('change', handleVideoUploadInputChange);
+  }, { once: true });
+} else {
+  const input = document.getElementById('videoUploadInput');
+  if (input) input.addEventListener('change', handleVideoUploadInputChange);
+}
+
+// Pengunci agar tombol tidak menjalankan upload lebih dari satu kali.
+let videoPublishInProgress = false;
+
+async function publishVideoFromVideoPage(){
+  const button = document.getElementById('videoUploadPublish');
+  const category = document.getElementById('videoUploadCategory').value;
+  const caption = document.getElementById('videoUploadCaption').value.trim();
+  const file = selectedVideoFile;
+
+  if (videoPublishInProgress) return;
+  if (!file) { alert('Pilih video dari galeri terlebih dahulu.'); return; }
+  if (!category) { alert('Silakan pilih kategori video.'); return; }
+  if (!file.type.startsWith('video/')) { alert('Silakan pilih file video.'); return; }
+  if (file.size > 100 * 1024 * 1024) { alert('Ukuran video maksimal 100 MB.'); return; }
+
+  videoPublishInProgress = true;
+  button.disabled = true;
+  button.textContent = 'Mengunggah...';
+
+  let tahapUpload = 'Memeriksa login';
+
+  try {
+    // Ambil ulang sesi agar ID pengguna selalu valid.
+    tahapUpload = 'Memeriksa login';
+    const user = await getCurrentUser();
+    if (!user) throw new Error('Silakan login terlebih dahulu.');
+
+    // Baca profil sebelum upload agar kegagalan profil tidak meninggalkan file.
+    tahapUpload = 'Mengambil profil dari tabel profiles';
+    const { data: profile, error: profileError } = await db.from('profiles')
+      .select('username,full_name,avatar_url')
+      .eq('id', user.id)
+      .maybeSingle();
+    if (profileError) throw profileError;
+
+    const extension = (file.name.split('.').pop() || 'mp4')
+      .toLowerCase().replace(/[^a-z0-9]/g, '') || 'mp4';
+    const uniqueId = (window.crypto && typeof window.crypto.randomUUID === 'function')
+      ? window.crypto.randomUUID()
+      : Date.now().toString(36) + '-' + Math.random().toString(36).slice(2);
+    const filePath = user.id + '/' + Date.now() + '-' + uniqueId + '.' + extension;
+
+    // Nama unik + upsert false mencegah file lama tertimpa.
+    tahapUpload = 'Mengunggah video ke Storage (post-media)';
+    const { error: uploadError } = await db.storage.from('post-media').upload(filePath, file, {
+      cacheControl: '3600',
+      upsert: false,
+      contentType: file.type || 'application/octet-stream'
+    });
+    if (uploadError) throw uploadError;
+
+    tahapUpload = 'Membuat URL publik video';
+    const { data: publicData } = db.storage.from('post-media').getPublicUrl(filePath);
+    if (!publicData || !publicData.publicUrl) {
+      throw new Error('URL video gagal dibuat. File tersimpan di Storage: ' + filePath);
+    }
+
+    tahapUpload = 'Menyimpan postingan ke tabel posts';
+    const { error: insertError } = await db.from('posts').insert({
+      user_id: user.id,
+      author_name: profile?.full_name || profile?.username || user.email?.split('@')[0] || 'Pengguna',
+      avatar_url: profile?.avatar_url || null,
+      content: caption || null,
+      media_url: publicData.publicUrl,
+      media_type: 'video',
+      category
+    });
+
+    if (insertError) {
+      // Jangan hapus file otomatis: respons jaringan yang gagal bisa saja terjadi
+      // setelah database menerima insert. Menghapusnya berisiko merusak postingan.
+      console.error('File video tersimpan tetapi insert postingan gagal. Path:', filePath);
+      throw insertError;
+    }
+
+    alert('Video berhasil dipublikasikan.');
+    closeVideoUploadEditor();
+    selectedVideoFile = null;
+
+    // Setelah upload, tampilkan semua kategori agar video terbaru
+    // tidak tersembunyi oleh filter kategori yang sebelumnya dipilih.
+    filterVideoCategory('all');
+
+    // Muat ulang feed; query loadVideos mengurutkan created_at terbaru dahulu.
+    try {
+      await loadVideos();
+    } catch (refreshError) {
+      console.error('Video berhasil dipublikasikan, tetapi feed gagal diperbarui:', refreshError);
+    }
+
+    window.scrollTo({top:0, behavior:'smooth'});
+  } catch (error) {
+    console.error('Gagal mengunggah video:', error);
+    alert(
+      'Video gagal dipublikasikan.\nTahap: ' + tahapUpload +
+      '\nPesan: ' + (error.message || 'Kesalahan tidak diketahui')
+    );
+  } finally {
+    videoPublishInProgress = false;
+    button.disabled = false;
+    button.textContent = 'Publikasikan Video';
+  }
 }
 </script>
 
@@ -658,6 +864,8 @@ function createVideoCard(post) {
   if (isOwnPost) {
     followButton.hidden = true;
   } else {
+    // Sembunyikan sementara sampai status follow dari database selesai diperiksa.
+    followButton.hidden = true;
     followButton.textContent = "+ Ikuti";
     followButton.dataset.targetUser = post.user_id;
 
@@ -775,9 +983,37 @@ function createVideoCard(post) {
 
   if (post.content) {
     const caption = document.createElement("div");
-    caption.className = "post-text";
-    caption.textContent = post.content;
+    caption.className = "post-text caption-collapsed";
+
+    const captionText = document.createElement("span");
+    captionText.className = "video-caption-text";
+    captionText.textContent = post.content;
+
+    const captionToggle = document.createElement("button");
+    captionToggle.type = "button";
+    captionToggle.className = "video-caption-toggle";
+    captionToggle.textContent = "…Selanjutnya";
+    captionToggle.setAttribute("aria-expanded", "false");
+    captionToggle.hidden = true;
+    captionToggle.addEventListener("click", event => {
+      event.preventDefault();
+      event.stopPropagation();
+      const expanded = caption.classList.toggle("caption-expanded");
+      caption.classList.toggle("caption-collapsed", !expanded);
+      captionToggle.textContent = expanded ? "Sembunyikan" : "…Selanjutnya";
+      captionToggle.setAttribute("aria-expanded", String(expanded));
+    });
+
+    caption.append(captionText, captionToggle);
     card.append(caption);
+
+    // Periksa setelah kartu masuk ke feed: tombol hanya muncul jika teks
+    // memang lebih panjang dari dua baris.
+    requestAnimationFrame(() => {
+      const lineHeight = parseFloat(getComputedStyle(captionText).lineHeight) || 19.6;
+      const needsExpand = captionText.scrollHeight > (lineHeight * 2 + 2);
+      captionToggle.hidden = !needsExpand;
+    });
   }
 
   /* =================================
@@ -790,11 +1026,30 @@ function createVideoCard(post) {
   const video = document.createElement("video");
   video.className = "video-main";
   video.dataset.src = post.media_url || "";
-  video.controls = true;
-  video.playsInline = true;
+  video.controls = true;          // Kontrol tetap tampil agar bisa pause manual.
+  video.playsInline = true;       // Putar di dalam halaman pada HP.
   video.preload = "none";
+    video.muted = (window.saeSoundEnabled !== true);         // Wajib muted agar autoplay diizinkan browser HP.
+  video.autoplay = true;
+  video.setAttribute("autoplay", "");
   video.setAttribute("aria-label", "Video postingan");
+video.addEventListener("ended", () => {
+  const nextVideo = video.closest(".video-post")
+    ?.nextElementSibling;
 
+  const nextPost = nextVideo?.classList.contains("video-post")
+    ? nextVideo
+    : document.querySelector(
+        `#videoFeed .video-post:not([hidden])`
+      );
+
+  if (nextPost && nextPost !== video.closest(".video-post")) {
+    nextPost.scrollIntoView({
+      behavior: "smooth",
+      block: "start"
+    });
+  }
+});
   // Mencegah beberapa video utama diputar bersamaan.
   video.addEventListener("play", () => {
     document.querySelectorAll(".video-main").forEach(otherVideo => {
@@ -818,7 +1073,26 @@ function createVideoCard(post) {
     }
   }
 
-  video.addEventListener("click", openVideoFullscreen);
+// Ketuk video untuk mengaktifkan/menonaktifkan suara.
+video.addEventListener("click", () => {
+  if (video.paused) {
+    video.play().catch(() => {});
+    return;
+  }
+
+  window.saeSoundEnabled = !window.saeSoundEnabled;
+
+  document.querySelectorAll("#videoFeed video.video-main").forEach(v => {
+    v.muted = !window.saeSoundEnabled;
+  });
+
+  document.querySelectorAll("#videoFeed .sound-toggle-btn").forEach(btn => {
+    btn.classList.toggle("is-unmuted", window.saeSoundEnabled);
+  });
+});
+
+  
+   video.addEventListener("dblclick", openVideoFullscreen);
 
   frame.append(video);
   card.append(frame);
@@ -845,13 +1119,49 @@ function createVideoCard(post) {
   shareButton.onclick = () => sharePost(post, shareButton);
 
   const saveButton = document.createElement("button");
-  saveButton.type = "button";
-  saveButton.className = "action-btn save-post-btn";
-  setSaveButtonState(saveButton, false);
-  saveButton.onclick = () => toggleSavePost(post.id, saveButton);
+saveButton.type = "button";
+saveButton.className = "action-btn save-post-btn";
+setSaveButtonState(saveButton, false);
+saveButton.onclick = () => toggleSavePost(post.id, saveButton);
 
-  actions.append(likeButton, commentButton, shareButton, saveButton);
-  card.append(actions);
+// Tombol Sound
+const soundButton = document.createElement("button");
+soundButton.type = "button";
+soundButton.className = "action-btn sound-toggle-btn";
+soundButton.innerHTML = `
+  <svg class="action-icon sound-muted-icon" viewBox="0 0 24 24"
+       fill="none" stroke="currentColor" stroke-width="2"
+       stroke-linecap="round" stroke-linejoin="round">
+    <path d="M11 5 6 9H2v6h4l5 4V5z"/>
+    <line x1="23" y1="9" x2="17" y2="15"/>
+    <line x1="17" y1="9" x2="23" y2="15"/>
+  </svg>
+  <svg class="action-icon sound-on-icon" viewBox="0 0 24 24"
+       fill="none" stroke="currentColor" stroke-width="2"
+       stroke-linecap="round" stroke-linejoin="round">
+    <path d="M11 5 6 9H2v6h4l5 4V5z"/>
+    <path d="M15.5 8.5a5 5 0 0 1 0 7"/>
+    <path d="M19 5a10 10 0 0 1 0 14"/>
+  </svg>
+  <span>Sound</span>
+`;
+
+soundButton.onclick = (event) => {
+  event.stopPropagation();
+
+  window.saeSoundEnabled = !window.saeSoundEnabled;
+
+  document.querySelectorAll("#videoFeed video.video-main").forEach(v => {
+    v.muted = !window.saeSoundEnabled;
+  });
+
+  document.querySelectorAll("#videoFeed .sound-toggle-btn").forEach(btn => {
+    btn.classList.toggle("is-unmuted", window.saeSoundEnabled);
+  });
+};
+
+actions.append(likeButton, commentButton, shareButton, saveButton, soundButton);
+card.append(actions);
 
   observeVideo(video);
 
@@ -972,10 +1282,10 @@ async function loadCardInteractions(cards) {
     if (!isOwnPost) {
       const following = !!followResult.data;
 
-      followButton.textContent =
-        following ? "✓" : "+ Ikuti";
-
-      followButton.classList.toggle("following", following);
+      // Video dari akun yang sudah diikuti tidak menampilkan tombol apa pun.
+      followButton.hidden = following;
+      followButton.textContent = "+ Ikuti";
+      followButton.classList.remove("following");
     }
   }));
 }
@@ -1044,6 +1354,39 @@ async function loadVideos() {
 
   feed.replaceChildren(fragment);
   filterVideoCategory(activeVideoCategory);
+
+  // Reels: putar otomatis video yang paling banyak terlihat di layar.
+  if (window.reelsPlaybackObserver) {
+    window.reelsPlaybackObserver.disconnect();
+  }
+  window.reelsPlaybackObserver = new IntersectionObserver(entries => {
+    entries.forEach(entry => {
+      const video = entry.target.querySelector("video.video-main");
+      if (!video) return;
+
+      // Putar otomatis hanya video yang sedang dominan terlihat di layar.
+      if (entry.isIntersecting && entry.intersectionRatio >= 0.55) {
+        document.querySelectorAll("#videoFeed video.video-main").forEach(other => {
+          if (other !== video) other.pause();
+        });
+
+        loadVideoSource(video);
+        video.muted = (window.saeSoundEnabled !== true);
+        const playAttempt = video.play();
+        if (playAttempt && typeof playAttempt.catch === "function") {
+          playAttempt.catch(error => {
+            console.warn("Autoplay video diblokir browser:", error);
+          });
+        }
+      } else {
+        video.pause();
+      }
+    });
+  }, { threshold: [0, 0.25, 0.55, 0.75, 0.9] });
+
+  feed.querySelectorAll(".video-post").forEach(card => {
+    window.reelsPlaybackObserver.observe(card);
+  });
 
   window.scrollTo(0, previousScroll);
 
@@ -1733,8 +2076,10 @@ function syncFollowButtons(targetId, following) {
   const target = String(targetId);
   document.querySelectorAll(".follow-btn").forEach((followButton) => {
     if (String(followButton.dataset.targetUser || "") !== target) return;
-    followButton.textContent = following ? "✓" : "+ Ikuti";
-    followButton.classList.toggle("following", following);
+    // Hilangkan tombol setelah berhasil mengikuti; tampilkan lagi jika batal mengikuti.
+    followButton.hidden = following;
+    followButton.textContent = "+ Ikuti";
+    followButton.classList.remove("following");
   });
 }
 
@@ -1902,6 +2247,37 @@ async function startVideoPage() {
 
 startVideoPage();
 </script>
+
+<!-- FORM UNGGAH VIDEO LANGSUNG DARI HALAMAN VIDEO -->
+<div class="video-upload-modal" id="videoUploadModal" aria-hidden="true">
+  <section class="video-upload-panel" role="dialog" aria-modal="true" aria-label="Unggah video">
+    <div class="video-upload-heading"><strong>Unggah Video</strong><button type="button" onclick="closeVideoUploadEditor()" aria-label="Tutup">×</button></div>
+    <input type="file" id="videoUploadInput" accept="video/*" hidden>
+    <video id="videoUploadPreview" controls playsinline hidden></video>
+    <button class="video-upload-choose" type="button" onclick="document.getElementById('videoUploadInput').click()">Pilih Video dari Galeri</button>
+    <textarea id="videoUploadCaption" placeholder="Tambahkan keterangan video..."></textarea>
+    <select id="videoUploadCategory">
+      <option value="">Pilih kategori video</option>
+      <option>Pendidikan</option><option>Teknologi</option><option>Hiburan</option><option>Berita</option>
+      <option>Olahraga</option><option>Bisnis</option><option>Kuliner</option><option>Traveling</option>
+      <option>Kesehatan</option><option>Lifestyle</option><option>Gaming</option><option>Lainnya</option>
+    </select>
+    <button class="video-upload-publish" id="videoUploadPublish" type="button" onclick="publishVideoFromVideoPage()">Publikasikan Video</button>
+  </section>
+</div>
+<style>
+.video-upload-modal{position:fixed;inset:0;z-index:100000;background:rgba(0,0,0,.82);display:none;align-items:flex-end;justify-content:center;padding:12px}
+.video-upload-modal.show{display:flex}
+.video-upload-panel{box-sizing:border-box;width:100%;max-width:600px;max-height:90vh;overflow:auto;padding:18px;background:#0b0b0b;border:1px solid rgba(255,196,0,.5);border-radius:20px;color:#fff}
+.video-upload-heading{display:flex;align-items:center;justify-content:space-between;margin-bottom:14px;color:#ffc400;font-size:18px}
+.video-upload-heading button{border:0;background:none;color:#fff;font-size:28px}
+#videoUploadPreview{display:block;width:100%;max-height:42vh;margin:0 0 12px;background:#000;border-radius:12px;object-fit:contain}
+#videoUploadPreview[hidden]{display:none}
+.video-upload-choose,.video-upload-publish{width:100%;padding:12px;margin:6px 0;border:1px solid #ffc400;border-radius:12px;background:#ffc400;color:#080808;font-weight:800}
+#videoUploadCaption,#videoUploadCategory{box-sizing:border-box;width:100%;margin:7px 0;padding:12px;border:1px solid #393939;border-radius:10px;background:#151515;color:#fff;font:inherit}
+#videoUploadCaption{min-height:76px;resize:vertical}
+.video-upload-publish:disabled{opacity:.6}
+</style>
 
 <!-- KOMENTAR BOTTOM SHEET -->
 <div class="comment-overlay" id="commentOverlay" onclick="commentOutsideClose(event)" aria-hidden="true">
