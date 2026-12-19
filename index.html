@@ -4,6 +4,36 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="theme-color" content="#050505">
+<script id="sae-post-early-scroll-lock">
+/* Cegah browser menampilkan posisi gulir lama sebelum halaman Post siap. */
+(function () {
+  try { if ("scrollRestoration" in history) history.scrollRestoration = "manual"; } catch (e) {}
+  document.documentElement.classList.add("sae-opening-post");
+  function showPostShell() {
+    try { window.scrollTo(0, 0); } catch (e) {}
+    document.documentElement.scrollTop = 0;
+    if (document.body) document.body.scrollTop = 0;
+    requestAnimationFrame(function () {
+      try { window.scrollTo(0, 0); } catch (e) {}
+      document.documentElement.classList.remove("sae-opening-post");
+    });
+  }
+  /* Tampilkan kerangka halaman segera setelah HTML siap; jangan tunggu Supabase. */
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", showPostShell, { once: true });
+  } else {
+    showPostShell();
+  }
+  window.addEventListener("pageshow", function () {
+    showPostShell();
+  });
+  /* Pengaman jika event DOMContentLoaded tertunda/gagal. */
+  setTimeout(showPostShell, 1200);
+})();
+</script>
+<style id="sae-post-opening-visibility">
+html.sae-opening-post body { visibility: hidden !important; }
+</style>
 <title>SAE</title>
 <link rel="stylesheet" href="index.css">
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
@@ -12,6 +42,20 @@
 <script src="hashtag.js"></script>
 
 <link rel="stylesheet" href="index-layout.css">
+<style id="sae-reels-after-posts-loading">
+/* Jangan tampilkan Reels sebelum feed selesai dimuat. */
+#reelsSection { display: none !important; }
+#reelsSection.sae-ready { display: block !important; }
+/* Hilangkan tulisan pemuatan Story; tombol tambah Story tetap terlihat. */
+#storyList .story-loading { display: none !important; }
+</style>
+
+<style id="sae-disable-feed-scroll-anchoring">
+/* Mencegah browser mempertahankan posisi Reels saat postingan disisipkan sebelum Reels. */
+html, body, .app, #feed {
+  overflow-anchor: none !important;
+}
+</style>
 
 <style>
 /* KARTU PROMOSI AKUN - disamakan dengan foto.html */
@@ -1071,8 +1115,10 @@ currentUser = data.session?.user || null;
 
 updateAccountButton();
 
-await refreshNotificationBadge();
-await subscribeToNotifications();
+// Jangan menahan tampilan feed karena badge/notifikasi sedang dimuat.
+// Keduanya berjalan di latar belakang setelah sesi akun tersedia.
+void refreshNotificationBadge();
+void subscribeToNotifications();
 
 supabaseClient.auth.onAuthStateChange((event, session) => {
   currentUser = session?.user || null;
@@ -1093,15 +1139,37 @@ supabaseClient.auth.onAuthStateChange((event, session) => {
   }, 0);
 });
 
+    // Story tidak perlu menunggu feed. Muat bersamaan agar konten awal
+    // lebih cepat terlihat, tetapi Reels tetap muncul setelah feed siap.
+    const storiesTask = loadStories().catch(error => {
+      console.error("Gagal memuat Story:", error);
+    });
+
     await loadPosts();
-    await loadReels();
+    document.getElementById("reelsSection")?.classList.add("sae-ready");
+
+    // Reels, iklan, promosi, dan status follow tidak saling menunggu.
+    const backgroundTasks = [
+      loadReels(),
+      refreshAllFollowStates(),
+      loadAdaptivePromotion("post")
+    ];
     if (window.initSharePostPaidAds) {
-      await window.initSharePostPaidAds(supabaseClient, document.getElementById("feed"));
+      backgroundTasks.push(
+        window.initSharePostPaidAds(supabaseClient, document.getElementById("feed"))
+      );
     }
-await loadStories();
-await loadAdaptivePromotion("post");
-await refreshAllFollowStates();
-subscribeToPosts();
+    backgroundTasks.push(storiesTask);
+    void Promise.allSettled(backgroundTasks).then(results => {
+      results.forEach((result, index) => {
+        if (result.status === "rejected") {
+          console.error("Tugas pemuatan latar belakang ke-" + (index + 1) + " gagal:", result.reason);
+        }
+      });
+    });
+
+    // Subscribe setelah konten utama mulai ditampilkan.
+    subscribeToPosts();
     console.log("SAE berhasil terhubung ke Supabase.");
   } catch (error) {
     console.error("Supabase initialization:", error);
@@ -1313,6 +1381,7 @@ async function signIn() {
   updateAccountButton();
 
   await loadPosts();
+    document.getElementById("reelsSection")?.classList.add("sae-ready");
   await loadReels();
   await loadStories();
   await refreshAllLikeStates();
@@ -1339,6 +1408,7 @@ async function signUp() {
     currentUser = data.user;
     updateAccountButton();
     await loadPosts();
+    document.getElementById("reelsSection")?.classList.add("sae-ready");
     await loadReels();
     await refreshAllLikeStates();
     await refreshAllFollowStates();
@@ -1592,28 +1662,50 @@ function outsideClose(event) { if (event.target.id === "createOverlay") closeCre
 function selectType(type, button) {
   selectedType = type;
   document.querySelectorAll(".create-option").forEach(item => item.classList.remove("selected"));
-  button.classList.add("selected");
-  setTimeout(continueCreate, 100);
+  if (button) button.classList.add("selected");
+
+  // Jangan gunakan setTimeout di sini. Pada HP, pemilih file harus
+  // dibuka langsung dari sentuhan pengguna agar tidak diblokir browser.
+  continueCreate(type === "foto" || type === "video");
 }
-function continueCreate() {
-  document.getElementById("choiceScreen").style.display = "none";
-  document.getElementById("postEditor").classList.add("show");
+function continueCreate(openFilePicker = false) {
+  const choiceScreen = document.getElementById("choiceScreen");
+  const postEditor = document.getElementById("postEditor");
   const title = document.getElementById("editorTitle");
   const picker = document.getElementById("mediaPicker");
   const input = document.getElementById("mediaInput");
   const caption = document.getElementById("captionInput");
+
+  choiceScreen.style.display = "none";
+  postEditor.classList.add("show");
   caption.value = "";
+
   if (selectedType === "post") {
-    title.textContent = "Buat Post"; caption.placeholder = "Apa yang ingin kamu bagikan?";
-    picker.classList.remove("show"); input.accept = "";
+    title.textContent = "Buat Post";
+    caption.placeholder = "Apa yang ingin kamu bagikan?";
+    picker.classList.remove("show");
+    input.accept = "";
   } else if (selectedType === "foto") {
-    title.textContent = "Upload Foto"; caption.placeholder = "Tambahkan keterangan foto...";
-    picker.classList.add("show"); input.accept = "image/*";
-  } else {
-    title.textContent = "Upload Video"; caption.placeholder = "Tambahkan keterangan video...";
-    picker.classList.add("show"); input.accept = "video/*";
+    title.textContent = "Upload Foto";
+    caption.placeholder = "Tambahkan keterangan foto...";
+    picker.classList.add("show");
+    input.accept = "image/*";
+  } else if (selectedType === "video") {
+    title.textContent = "Upload Video";
+    caption.placeholder = "Tambahkan keterangan video...";
+    picker.classList.add("show");
+    input.accept = "video/*";
   }
-  input.value = ""; selectedFile = null; resetPreview();
+
+  input.value = "";
+  selectedFile = null;
+  resetPreview();
+
+  // Buka galeri pada ketukan pertama. Panggilan ini harus tetap
+  // sinkron dengan klik tombol Video/Foto pada perangkat mobile.
+  if (openFilePicker && (selectedType === "foto" || selectedType === "video")) {
+    input.click();
+  }
 }
 function backToChoices() {
   document.getElementById("postEditor").classList.remove("show");
@@ -2104,11 +2196,24 @@ async function loadReels() {
     const mediaBox = document.createElement("span");
     mediaBox.className = "reel-media";
     const video = document.createElement("video");
-    video.src = reel.media_url;
     video.muted = true;
-    video.loop = true;
+    video.loop = false;
     video.playsInline = true;
-    video.preload = "metadata";
+    // Di halaman index hanya tampil cuplikan maksimal 5 detik.
+    // Video penuh tetap dibuka melalui video.html saat kartu diklik.
+    video.preload = "none";
+    video.dataset.src = reel.media_url;
+    video.dataset.previewStarted = "false";
+    video.dataset.previewDone = "false";
+    video.addEventListener("timeupdate", () => {
+      if (video.currentTime >= 5) {
+        video.pause();
+        video.dataset.previewDone = "true";
+      }
+    });
+    video.addEventListener("ended", () => {
+      video.dataset.previewDone = "true";
+    });
     video.setAttribute("aria-hidden", "true");
     mediaBox.append(video);
 
@@ -2129,15 +2234,37 @@ async function loadReels() {
     card.append(mediaBox, avatar, name);
     list.append(card);
 
-    // Preview video berjalan tanpa suara saat kartu terlihat di layar.
+    // Satu observer bersama untuk semua kartu; video baru dimuat saat terlihat.
     if ("IntersectionObserver" in window) {
-      const observer = new IntersectionObserver(entries => {
-        entries.forEach(entry => {
-          if (entry.isIntersecting) video.play().catch(() => {});
-          else video.pause();
-        });
-      }, { threshold: 0.55 });
-      observer.observe(card);
+      if (!window.saeReelObserver) {
+        window.saeReelObserver = new IntersectionObserver(entries => {
+          entries.forEach(entry => {
+            const targetVideo = entry.target.querySelector("video");
+            if (!targetVideo) return;
+            if (entry.isIntersecting) {
+              if (targetVideo.dataset.previewDone === "true") return;
+              if (!targetVideo.src && targetVideo.dataset.src) {
+                targetVideo.src = targetVideo.dataset.src;
+                targetVideo.load();
+              }
+              if (targetVideo.dataset.previewStarted !== "true") {
+                targetVideo.dataset.previewStarted = "true";
+                targetVideo.play().catch(() => {
+                  // Jika autoplay ditolak browser, jangan paksa pemutaran.
+                  targetVideo.dataset.previewStarted = "false";
+                });
+              }
+            } else {
+              targetVideo.pause();
+            }
+          });
+        }, { threshold: 0.55 });
+      }
+      window.saeReelObserver.observe(card);
+    } else {
+      // Fallback tanpa IntersectionObserver: muat cuplikan saat kartu dibuat.
+      video.src = video.dataset.src;
+      video.play().catch(() => {});
     }
   });
 }
@@ -3027,9 +3154,31 @@ async function resetPassword() {
   }, true);
 })();
 
+/* NAVIGASI POST: pastikan kembali ke bagian paling atas setelah data awal selesai dimuat. */
+function saeResetPostScrollTop() {
+  const scrolling = document.scrollingElement || document.documentElement;
+  if (scrolling) scrolling.scrollTop = 0;
+  document.documentElement.scrollTop = 0;
+  document.body.scrollTop = 0;
+  window.scrollTo(0, 0);
+}
+
 /* MULAI APLIKASI */
 async function startSharePost() {
   await initSupabase();
+
+  // Reset lagi setelah data selesai dimuat agar perubahan susunan feed tidak
+  // mengembalikan posisi gulir ke area Reels.
+  saeResetPostScrollTop();
+  requestAnimationFrame(function () {
+    saeResetPostScrollTop();
+    requestAnimationFrame(function () {
+      document.documentElement.classList.remove("sae-opening-post");
+    });
+  });
+  setTimeout(saeResetPostScrollTop, 120);
+  setTimeout(saeResetPostScrollTop, 450);
+  setTimeout(saeResetPostScrollTop, 900);
 
   const params = new URLSearchParams(window.location.search);
 
@@ -3084,6 +3233,39 @@ if (document.readyState === "loading") {
       return result;
     };
   }
+})();
+</script>
+
+<script id="sae-post-top-navigation-fix-v2">
+/* Reset posisi scroll ketika halaman Post dibuka dari halaman mana pun. */
+(function () {
+  if ("scrollRestoration" in window.history) {
+    window.history.scrollRestoration = "manual";
+  }
+
+  function resetTop() {
+    if (typeof window.saeResetPostScrollTop === "function") {
+      window.saeResetPostScrollTop();
+      return;
+    }
+    const scrolling = document.scrollingElement || document.documentElement;
+    if (scrolling) scrolling.scrollTop = 0;
+    document.documentElement.scrollTop = 0;
+    document.body.scrollTop = 0;
+    window.scrollTo(0, 0);
+  }
+
+  window.addEventListener("pageshow", function () {
+    resetTop();
+    requestAnimationFrame(resetTop);
+    setTimeout(resetTop, 100);
+    setTimeout(resetTop, 400);
+  });
+
+  window.addEventListener("load", function () {
+    resetTop();
+    requestAnimationFrame(resetTop);
+  });
 })();
 </script>
 
