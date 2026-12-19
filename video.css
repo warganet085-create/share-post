@@ -19,9 +19,29 @@ button,input,textarea,select{font:inherit}button{cursor:pointer;-webkit-tap-high
 .bottom-nav{position:fixed;right:0;bottom:0;left:0;z-index:500;width:100%;max-width:430px;min-height:68px;margin:0 auto;padding:7px 5px calc(7px + env(safe-area-inset-bottom));display:flex;align-items:center;justify-content:space-around;gap:2px;border-top:1px solid #292929;background:rgba(7,7,7,.98)}.nav-item,.nav-create{min-width:0;flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;border:0;background:transparent;color:#888;text-decoration:none}.nav-item span{font-size:20px;line-height:1.2}.nav-item small,.nav-create small{font-size:9px;color:inherit}.nav-item.active{color:var(--gold)}.nav-create{color:#bdbdbd;padding:0}.nav-create-btn{width:38px;height:38px;display:grid;place-items:center;border:1.5px solid #555;border-radius:10px;background:#080808;color:#bdbdbd;font-size:25px;line-height:1}.nav-create.is-active,.nav-create.is-active small{color:var(--gold)}.nav-create.is-active .nav-create-btn{background:var(--gold);color:#000;border-color:var(--gold)}
 .create-overlay,.auth-overlay{position:fixed;inset:0;background:rgba(0,0,0,.78);backdrop-filter:blur(3px);display:none;align-items:flex-end;justify-content:center;z-index:99999}.create-overlay.show,.auth-overlay.show{display:flex}.create-panel,.auth-panel{width:100%;max-width:600px;max-height:82vh;overflow-y:auto;background:#080808;border:1px solid rgba(255,196,0,.45);border-bottom:0;border-radius:24px 24px 0 0;padding:12px 16px 20px;color:#fff;animation:slideUp .22s ease}.create-handle{width:32px;height:4px;background:var(--gold);border-radius:10px;margin:0 auto 18px}.create-heading{display:flex;align-items:center;gap:12px;margin-bottom:15px}.create-heading-icon{width:40px;height:40px;flex-shrink:0;color:var(--gold);font-size:34px;text-align:center}.create-title{font-size:20px;font-weight:800}.create-subtitle{display:none}.create-options{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px}.create-option{min-height:105px;padding:9px 4px;border-radius:16px;background:#111;border:1px solid #39321b;color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center}.create-option:active,.create-option.selected{border-color:var(--gold);background:#191506}.option-icon{width:34px;height:34px;color:var(--gold);margin-bottom:7px;font-size:28px}.create-option strong{font-size:15px;margin-bottom:4px}.create-option small{font-size:10px;color:#aaa}.create-cancel{width:100%;padding:10px;margin-top:14px;border:1px solid var(--gold);border-radius:14px;background:#050505;color:var(--gold);font-weight:700;font-size:14px}
 @keyframes slideUp{from{transform:translateY(100%)}to{transform:translateY(0)}}
-.comment-overlay{position:fixed;inset:0;height:100dvh;z-index:100000;display:none;align-items:flex-end;justify-content:center;padding:18px 0 0;background:rgba(0,0,0,.75);overflow:hidden}.comment-overlay.show{display:flex}.comment-panel{width:100%;max-width:600px;height:min(680px,82dvh);max-height:min(82dvh,760px);min-height:240px;display:flex;flex-direction:column;padding:10px 15px calc(12px + env(safe-area-inset-bottom));border:1px solid #3a3219;border-bottom:0;border-radius:22px 22px 0 0;background:#0b0b0b;overflow:hidden;animation:commentSheetUp .22s ease-out}.comment-handle{width:34px;height:4px;margin:0 auto 14px;border-radius:5px;background:var(--gold)}.comment-header{display:flex;align-items:center;justify-content:space-between;padding-bottom:10px;border-bottom:1px solid #292929}.comment-header h3{font-size:16px}.comment-close{border:0;background:transparent;color:#fff;font-size:26px}.comment-list{flex:1;min-height:80px;overflow-y:auto;padding:12px 0}.comment-empty{padding:20px 5px;color:#888;text-align:center;font-size:12px}.comment-item{display:flex;gap:9px;margin-bottom:14px}.comment-avatar{width:34px;height:34px;flex:0 0 34px;border-radius:50%;object-fit:cover}.comment-body{min-width:0;flex:1}.comment-author{margin-bottom:4px;color:var(--gold);font-size:12px;font-weight:700}.comment-content{color:#eee;font-size:13px;line-height:1.45;overflow-wrap:anywhere}.comment-meta{display:flex;gap:12px;margin-top:5px;color:#777;font-size:10px}.comment-delete{margin-left:10px;padding:3px 7px;border:1px solid rgba(214,169,0,.35);border-radius:6px;background:rgba(214,169,0,.08);color:#e0b52b;font-size:11px}.comment-status{min-height:17px;color:var(--gold);font-size:11px}.comment-form{display:flex;gap:8px;padding:9px 0 2px;border-top:1px solid #292929}.comment-form input{min-width:0;min-height:42px;flex:1;padding:11px 12px;border:1px solid #333;border-radius:20px;background:#171717;color:#fff;font-size:13px}.comment-send{width:42px;min-width:42px;min-height:42px;border:0;border-radius:50%;background:var(--gold);color:#111;font-weight:700}@keyframes commentSheetUp{from{transform:translateY(35px);opacity:.7}to{transform:translateY(0);opacity:1}}
-@media(min-width:700px){.video-post .video-frame{max-height:460px}}@media(max-width:420px){.create-panel{padding:12px 13px 18px}.create-option{min-height:100px}}@media(max-width:360px){.post-card{padding:10px}.post-card .actions button{gap:3px;padding:4px 1px}.post-card .actions button span{font-size:8px}.nav-item small,.nav-create small{font-size:8px}.promotion-card{padding:11px!important}.promotion-avatar{width:56px!important;height:56px!important;flex-basis:56px}.promotion-follow{min-width:65px;padding:7px 8px}.promotion-cta{align-items:flex-start;flex-direction:column}}@media(max-height:500px){.comment-panel{height:96dvh;max-height:96dvh;min-height:180px}}@media(prefers-reduced-motion:reduce){.comment-panel{animation:none}}
-
+/* SAE - PANEL KOMENTAR 30% LAYAR */
+.comment-overlay{position:fixed;inset:0;height:100dvh;z-index:100000;display:none;align-items:flex-end;justify-content:center;padding:0;background:rgba(0,0,0,.18);overflow:hidden}
+.comment-overlay.show{display:flex}
+.comment-panel{width:100%;max-width:600px;height:45dvh;max-height:45dvh;min-height:180px;display:flex;flex-direction:column;padding:8px 15px calc(8px + env(safe-area-inset-bottom));border:1px solid #3a3219;border-bottom:0;border-radius:22px 22px 0 0;background:#0b0b0b;overflow:hidden;animation:commentSheetUp .22s ease-out}
+.comment-handle{width:34px;height:4px;margin:0 auto 10px;border-radius:5px;background:var(--gold)}
+.comment-header{display:flex;align-items:center;justify-content:space-between;padding-bottom:8px;border-bottom:1px solid #292929}
+.comment-header h3{font-size:16px}
+.comment-close{border:0;background:transparent;color:#fff;font-size:26px}
+.comment-list{flex:1;min-height:0;overflow-y:auto;padding:10px 0}
+.comment-empty{padding:20px 5px;color:#888;text-align:center;font-size:12px}
+.comment-item{display:flex;gap:9px;margin-bottom:14px}
+.comment-avatar{width:34px;height:34px;flex:0 0 34px;border-radius:50%;object-fit:cover}
+.comment-body{min-width:0;flex:1}
+.comment-author{margin-bottom:4px;color:var(--gold);font-size:12px;font-weight:700}
+.comment-content{color:#eee;font-size:13px;line-height:1.45;overflow-wrap:anywhere}
+.comment-meta{display:flex;gap:12px;margin-top:5px;color:#777;font-size:10px}
+.comment-delete{margin-left:10px;padding:3px 7px;border:1px solid rgba(214,169,0,.35);border-radius:6px;background:rgba(214,169,0,.08);color:#e0b52b;font-size:11px}
+.comment-status{min-height:17px;color:var(--gold);font-size:11px}
+.comment-form{display:flex;gap:8px;padding:8px 0 2px;border-top:1px solid #292929}
+.comment-form input{min-width:0;min-height:42px;flex:1;padding:11px 12px;border:1px solid #333;border-radius:20px;background:#171717;color:#fff;font-size:13px}
+.comment-send{width:42px;min-width:42px;min-height:42px;border:0;border-radius:50%;background:var(--gold);color:#111;font-weight:700}
+@keyframes commentSheetUp{from{transform:translateY(35px);opacity:.7}to{transform:translateY(0);opacity:1}}
+@media(min-width:700px){.video-post .video-frame{max-height:460px}}@media(max-width:420px){.create-panel{padding:12px 13px 18px}.create-option{min-height:100px}}@media(max-width:360px){.post-card{padding:10px}.post-card .actions button{gap:3px;padding:4px 1px}.post-card .actions button span{font-size:8px}.nav-item small,.nav-create small{font-size:8px}.promotion-card{padding:11px!important}.promotion-avatar{width:56px!important;height:56px!important;flex-basis:56px}.promotion-follow{min-width:65px;padding:7px 8px}.promotion-cta{align-items:flex-start;flex-direction:column}}@media(max-height:500px){.comment-panel{height:45dvh;max-height:45dvh;min-height:150px}}@media(prefers-reduced-motion:reduce){.comment-panel{animation:none}}
 
 /* BULATAN HEADER 32PX */
 .header-icons > button {
@@ -104,7 +124,6 @@ button,input,textarea,select{font:inherit}button{cursor:pointer;-webkit-tap-high
   gap: 4px !important;
 }
 
-
 /* SAE HASHTAG */
 .sae-hashtag {
     color: #e8c547;
@@ -118,7 +137,6 @@ button,input,textarea,select{font:inherit}button{cursor:pointer;-webkit-tap-high
     text-decoration: underline;
 }
 
-
 /* =================================
    SAE - UKURAN HASHTAG VIDEO
 ================================= */
@@ -131,4 +149,304 @@ button,input,textarea,select{font:inherit}button{cursor:pointer;-webkit-tap-high
     line-height: inherit !important;
     color: #e8c547 !important;
     text-decoration: none !important;
+}
+
+/* =========================================
+   SAE REELS - TAMPILAN VERTIKAL LAYAR PENUH
+========================================= */
+html, body { height:100%; min-height:100%; overflow:hidden; overscroll-behavior:none; }
+body { padding-bottom:0 !important; }
+.app { width:100%; max-width:100%; height:100dvh; min-height:100dvh; overflow:hidden; }
+.header { display:none !important; }
+.feed { width:100%; height:100dvh; min-height:100dvh; padding:0 !important; overflow:hidden; }
+#videoCategoryBar { display:none !important; }
+#videoFeed {
+  width:100%; height:100dvh; padding:0 !important; margin:0;
+  overflow-y:auto; overflow-x:hidden; scroll-snap-type:y mandatory;
+  overscroll-behavior-y:contain; scrollbar-width:none;
+}
+#videoFeed::-webkit-scrollbar { display:none; }
+#videoFeed > .video-post {
+  position:relative; width:100%; height:100dvh; min-height:100dvh;
+  margin:0; padding:0; border:0; border-radius:0; overflow:hidden;
+  background:#000; scroll-snap-align:start; scroll-snap-stop:always;
+}
+#videoFeed > .video-post > .user {
+  position:absolute; z-index:5; top:calc(14px + env(safe-area-inset-top));
+  left:14px; right:66px; gap:9px; align-items:center;
+  padding:8px 10px; border-radius:14px;
+  background:linear-gradient(90deg,rgba(0,0,0,.72),rgba(0,0,0,0));
+}
+#videoFeed > .video-post .avatar { width:38px; height:38px; flex-basis:38px; border:1.5px solid var(--gold); }
+#videoFeed > .video-post .user-info strong { color:#fff; font-size:13px; text-shadow:0 1px 4px #000; }
+#videoFeed > .video-post .user-info small { color:#ddd; text-shadow:0 1px 4px #000; }
+#videoFeed > .video-post .user-actions { gap:6px; }
+#videoFeed > .video-post .follow-btn { background:rgba(0,0,0,.55); border-color:var(--gold); color:var(--gold); }
+#videoFeed > .video-post .post-category { display:none; }
+#videoFeed > .video-post > .video-frame {
+  position:absolute; inset:0; z-index:1; width:100%; height:100%;
+  aspect-ratio:auto; min-height:100%; margin:0; border-radius:0;
+  background:#000; display:block;
+}
+#videoFeed > .video-post .video-main,
+#videoFeed > .video-post video {
+  width:100%; height:100%; max-height:none; object-fit:contain;
+  border-radius:0; background:#000;
+}
+#videoFeed > .video-post > .post-text {
+  position:absolute; z-index:5; left:16px; right:76px;
+  bottom:calc(88px + env(safe-area-inset-bottom));
+  max-height:27vh; overflow:auto; margin:0; padding:12px 10px;
+  border-radius:12px; color:#fff; font-size:14px; line-height:1.45;
+  text-shadow:0 1px 4px #000;
+  background:linear-gradient(90deg,rgba(0,0,0,.58),rgba(0,0,0,.08));
+}
+#videoFeed > .video-post > .actions {
+  position:absolute; z-index:6; right:10px;
+  bottom:calc(88px + env(safe-area-inset-bottom));
+  width:54px; display:flex !important; flex-direction:column;
+  align-items:center; justify-content:flex-end; gap:18px;
+  padding:0; border:0;
+}
+#videoFeed > .video-post > .actions button {
+  width:52px; min-height:48px; flex:none; flex-direction:column;
+  gap:4px; padding:4px 1px; color:#fff;
+  filter:drop-shadow(0 1px 3px #000);
+}
+#videoFeed > .video-post > .actions .action-icon {
+  width:25px !important; height:25px !important;
+  color:var(--gold); stroke:var(--gold);
+}
+#videoFeed > .video-post > .actions button span {
+  color:#fff; font-size:10px; font-weight:700;
+}
+#videoFeed > .video-post .save-post-btn.saved .action-icon { fill:var(--gold); }
+.bottom-nav {
+  z-index:30; max-width:none; background:rgba(5,5,5,.88);
+  backdrop-filter:blur(10px); border-top:1px solid rgba(255,196,0,.25);
+}
+#videoFeed > .promotion-card { position:relative; z-index:10; }
+#videoFeed > .post-card:not(.video-post) { display:none !important; }
+@media (min-width:700px) {
+  #videoFeed > .video-post { max-width:520px; margin:0 auto; }
+  #videoFeed { background:#000; }
+}
+@media (prefers-reduced-motion:reduce) {
+  #videoFeed { scroll-behavior:auto; }
+}
+
+/* Tombol Sound di bawah Simpan */
+#videoFeed > .video-post > .actions .sound-toggle-btn {
+  width: 52px;
+  min-height: 48px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  color: #fff;
+}
+
+.sound-toggle-btn .sound-on-icon {
+  display: none;
+}
+
+.sound-toggle-btn.is-unmuted .sound-muted-icon {
+  display: none;
+}
+
+.sound-toggle-btn.is-unmuted .sound-on-icon {
+  display: block;
+}
+
+.sound-toggle-btn span {
+  font-size: 10px;
+  line-height: 1;
+}
+
+/* SAE REELS - PROFIL DAN CAPTION DI BAWAH KIRI */
+
+#videoFeed > .video-post > .user {
+  top: auto !important;
+  bottom: calc(125px + env(safe-area-inset-bottom)) !important;
+  left: 16px;
+  right: 76px;
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  padding: 0;
+  background: none;
+  border-radius: 0;
+}
+
+#videoFeed > .video-post > .post-text {
+  top: auto !important;
+  left: 16px;
+  right: 76px;
+  bottom: calc(76px + env(safe-area-inset-bottom)) !important;
+  max-height: 10vh;
+  overflow: hidden;
+  margin: 0;
+  padding: 0;
+  border-radius: 0;
+  background: none;
+  color: #fff;
+  font-size: 14px;
+  line-height: 1.4;
+  text-shadow: 0 1px 4px #000;
+}
+
+/* SOUND - TAMPILKAN SATU IKON SAJA */
+#videoFeed .sound-toggle-btn .sound-muted-icon {
+  display: block !important;
+}
+
+#videoFeed .sound-toggle-btn .sound-on-icon {
+  display: none !important;
+}
+
+/* Saat suara aktif, ganti ikonnya */
+#videoFeed .sound-toggle-btn.is-unmuted .sound-muted-icon {
+  display: none !important;
+}
+
+#videoFeed .sound-toggle-btn.is-unmuted .sound-on-icon {
+  display: block !important;
+}
+
+/* SAE - TOMBOL IKUTI DI ATAS LIKE */
+.video-post .follow-action-row {
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  padding: 7px 0 2px;
+  border-top: 1px solid #242424;
+}
+.video-post .follow-action-row .follow-btn {
+  min-width: 66px;
+  min-height: 28px;
+  padding: 5px 12px;
+  border: 1px solid #ffc400;
+  border-radius: 16px;
+  background: rgba(255,196,0,.10);
+  color: #ffc400;
+  font-size: 11px;
+  line-height: 1;
+  font-weight: 700;
+}
+.video-post .follow-action-row .follow-btn.following {
+  min-width: 66px;
+  background: #ffc400;
+  color: #080808;
+}
+.video-post .actions {
+  border-top: 0;
+  padding-top: 4px;
+}
+
+/* SAE REELS - CAPTION 2 BARIS DENGAN "…SELANJUTNYA" SEPERTI FACEBOOK */
+#videoFeed > .video-post > .post-text.caption-collapsed,
+#videoFeed > .video-post > .post-text.caption-expanded {
+  position: absolute !important;
+  z-index: 7;
+  top: auto !important;
+  left: 16px;
+  right: 76px;
+  bottom: calc(76px + env(safe-area-inset-bottom)) !important;
+  width: auto;
+  max-width: none;
+  max-height: 48vh;
+  overflow: hidden;
+  margin: 0;
+  padding: 0 0 2px;
+  border: 0;
+  border-radius: 0;
+  background: none;
+  color: #fff;
+  font-size: 14px;
+  line-height: 1.4;
+  text-shadow: 0 1px 4px #000;
+  overflow-wrap: anywhere;
+}
+#videoFeed > .video-post > .post-text .video-caption-text {
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  line-clamp: 2;
+  overflow: hidden;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  padding-right: 2px;
+}
+#videoFeed > .video-post > .post-text .video-caption-toggle {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  z-index: 2;
+  padding: 0 0 0 12px;
+  border: 0;
+  background: linear-gradient(90deg, rgba(0,0,0,0), rgba(0,0,0,.88) 24%);
+  color: #ffc400;
+  font-size: 13px;
+  line-height: 1.4;
+  font-weight: 700;
+  white-space: nowrap;
+  text-shadow: 0 1px 4px #000;
+}
+#videoFeed > .video-post > .post-text .video-caption-toggle[hidden] {
+  display: none !important;
+}
+#videoFeed > .video-post > .post-text.caption-expanded {
+  max-height: 48vh;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  -webkit-overflow-scrolling: touch;
+  padding-bottom: 3px;
+  background: linear-gradient(90deg, rgba(0,0,0,.68), rgba(0,0,0,.24));
+  border-radius: 7px;
+}
+#videoFeed > .video-post > .post-text.caption-expanded .video-caption-text {
+  display: block;
+  -webkit-line-clamp: unset;
+  line-clamp: unset;
+  overflow: visible;
+  padding: 2px 5px 0 0;
+}
+#videoFeed > .video-post > .post-text.caption-expanded .video-caption-toggle {
+  position: static;
+  display: inline-block;
+  margin-top: 5px;
+  padding: 0;
+  background: none;
+}
+
+/* CAPTION VIDEO: tombol di baris terpisah agar tidak menutupi teks */
+#videoFeed > .video-post > .post-text.caption-collapsed .video-caption-toggle {
+  position: static;
+  display: block;
+  width: fit-content;
+  margin: 2px 0 0;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: rgba(255, 226, 145, .82);
+  font-size: 11px;
+  line-height: 1.35;
+  font-weight: 500;
+  letter-spacing: 0;
+  text-shadow: 0 1px 3px rgba(0, 0, 0, .8);
+}
+#videoFeed > .video-post > .post-text.caption-collapsed .video-caption-text {
+  padding-right: 0;
+}
+#videoFeed > .video-post > .post-text.caption-expanded .video-caption-toggle {
+  color: rgba(255, 226, 145, .82);
+  font-size: 11px;
+  font-weight: 500;
+}
+
+/* TURUNKAN POSISI CAPTION SEDIKIT */
+#videoFeed > .video-post > .post-text.caption-collapsed,
+#videoFeed > .video-post > .post-text.caption-expanded {
+  bottom: calc(64px + env(safe-area-inset-bottom)) !important;
 }
