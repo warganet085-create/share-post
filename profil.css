@@ -3321,3 +3321,82 @@ button {
   background: transparent !important;
   color: #c5c5c5 !important;
 }
+
+/* =========================================
+   SAE PROFILE - FULL WIDTH FINAL
+   Memperluas tampilan profil di HP
+========================================= */
+
+/* Area aplikasi */
+.app {
+  width: 100% !important;
+  max-width: 100% !important;
+  margin: 0 auto !important;
+}
+
+/* Area konten profil */
+.feed {
+  width: 100% !important;
+  padding: 8px 5px 85px !important;
+}
+
+/* Kartu profil */
+.profile-card {
+  width: 100% !important;
+  margin: 0 0 13px !important;
+  padding: 20px 13px !important;
+  border-radius: 15px !important;
+}
+
+/* Foto dan informasi profil */
+.profile-card .profile-top {
+  width: 100% !important;
+}
+
+/* Detail profil */
+.profile-card .profile-details {
+  width: 100% !important;
+}
+
+/* Statistik */
+.profile-card .profile-stats {
+  width: 100% !important;
+  gap: 3px !important;
+}
+
+/* Tab profil */
+.profile-tabs {
+  width: 100% !important;
+  margin-bottom: 10px !important;
+}
+
+/* Postingan profil */
+.tab-content,
+.profile-post-card {
+  width: 100% !important;
+  min-width: 0 !important;
+}
+
+.profile-post-card {
+  padding: 10px !important;
+}
+
+/* Galeri foto dan video */
+#images.profile-image-grid,
+#videos.profile-video-grid {
+  width: 100% !important;
+  grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+}
+
+/* Desktop dan tablet */
+@media (min-width: 431px) {
+  .app {
+    max-width: 100% !important;
+    border: 0 !important;
+  }
+
+  .feed {
+    padding-right: 12px !important;
+    padding-left: 12px !important;
+  }
+}
