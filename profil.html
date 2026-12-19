@@ -503,13 +503,13 @@
   </div>
 
   <!-- NAVIGASI BAWAH -->
-  <nav class="bottom-nav">
-    <a href="index.html" class="nav-item"><span>▤</span><small>Post</small></a>
-    <a href="foto.html" class="nav-item"><span>▧</span><small>Image</small></a>
-    <a href="video.html" class="nav-item"><span>▷</span><small>Video</small></a>
-    <a href="statistik.html" class="nav-item"><span>▥</span><small>Statistik</small></a>
-    <a href="profil.html" class="nav-item active"><span>♙</span><small>Profil</small></a>
-  </nav>
+    <nav class="bottom-nav sae-capsule-nav" aria-label="Navigasi utama">
+<a href="index.html" class="nav-item" aria-label="Post"><svg class="sae-nav-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 10.5 12 3.5l8.5 7v9a1.5 1.5 0 0 1-1.5 1.5H5a1.5 1.5 0 0 1-1.5-1.5z"/><path d="M9 21v-7h6v7"/></svg><small>Post</small></a>
+<a href="foto.html" class="nav-item active" aria-label="Foto"><svg class="sae-nav-icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="3"/><circle cx="8.5" cy="8.5" r="1.6"/><path d="m21 15-5-5L5 21"/></svg><small>Foto</small></a>
+<a href="video.html" class="nav-item" aria-label="Video"><svg class="sae-nav-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9.2"/><path d="m10 8 6 4-6 4z"/></svg><small>Video</small></a>
+<a href="statistik.html" class="nav-item" aria-label="Statistik"><svg class="sae-nav-icon sae-stat-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 19.5 8.2 14l3.6 2.8L20.5 7"/><path d="M15.5 7h5v5"/></svg><small>Statistik</small></a>
+<a href="profil.html" class="nav-item" aria-label="Profil"><svg class="sae-nav-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="7.5" r="4"/><path d="M4.5 21c.4-4.2 3.2-6.5 7.5-6.5s7.1 2.3 7.5 6.5"/></svg><small>Profil</small></a>
+</nav>
 </div>
 
 <!-- MODAL LOGIN SAE - markup disamakan dengan index.html -->
@@ -1279,7 +1279,7 @@ followButton.textContent = isFollowingViewedUser
     }
 
     editButton.style.display = isOwnProfile ? "inline-flex" : "none";
-    followButton.hidden = isOwnProfile || isFollowingViewedUser;
+    followButton.hidden = isOwnProfile;
     loginButton.style.display = currentUserId ? "none" : "block";
     profileMenu.hidden = !isOwnProfile;
 
@@ -1316,41 +1316,45 @@ async function followViewedProfile() {
     return;
   }
 
-  if (!viewedUserId || currentUserId === viewedUserId || isFollowingViewedUser) {
-    return;
-  }
+  if (!viewedUserId || currentUserId === viewedUserId) return;
 
+  const wasFollowing = isFollowingViewedUser;
   button.disabled = true;
   button.textContent = "MEMPROSES...";
 
   try {
-    const { data: existing, error: checkError } = await db
-      .from("user_follows")
-      .select("follower_id")
-      .eq("follower_id", currentUserId)
-      .eq("following_id", viewedUserId)
-      .maybeSingle();
+    let result;
 
-    if (checkError) throw checkError;
-
-    if (!existing) {
-      const { error } = await db.from("user_follows").insert({
-        follower_id: currentUserId,
-        following_id: viewedUserId
+    if (wasFollowing) {
+      // Gunakan RPC resmi agar proses Unfollow mengikuti aturan backend SAE.
+      result = await db.rpc("sp_unfollow_user", {
+        p_target_user_id: viewedUserId
       });
-
-      if (error) throw error;
+    } else {
+      // Gunakan RPC resmi agar sistem follow/reward tetap berjalan.
+      result = await db.rpc("sp_follow_user", {
+        p_target_user_id: viewedUserId,
+        p_referral_code: null
+      });
     }
 
-    isFollowingViewedUser = true;
-    button.hidden = true;
+    if (result.error) throw result.error;
+
+    isFollowingViewedUser = !wasFollowing;
+    button.hidden = false;
+    button.textContent = isFollowingViewedUser ? "✓ Mengikuti" : "＋ Ikuti";
 
     await loadFollowStats();
-    await loadProfile();
+
+    // Muat ulang isi profil agar konten akun privat terbuka setelah diikuti.
+    if (isFollowingViewedUser) {
+      await loadProfile();
+    }
   } catch (error) {
-    console.error("Gagal mengikuti akun:", error);
-    alert("Gagal mengikuti akun: " + error.message);
-    button.textContent = "＋ Ikuti";
+    console.error("Gagal memperbarui status mengikuti:", error);
+    alert("Gagal memperbarui status mengikuti: " + error.message);
+    button.hidden = false;
+    button.textContent = wasFollowing ? "✓ Mengikuti" : "＋ Ikuti";
   } finally {
     button.disabled = false;
   }
