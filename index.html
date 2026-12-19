@@ -2097,7 +2097,9 @@ async function loadReels() {
     card.type = "button";
     card.className = "reel-card";
     card.setAttribute("aria-label", "Putar Reels dari " + (profile?.full_name || profile?.username || reel.author_name || "Pengguna"));
-    card.addEventListener("click", () => { window.location.href = "video.html"; });
+    card.addEventListener("click", () => {
+      window.location.href = "video.html?post=" + encodeURIComponent(reel.id);
+    });
 
     const mediaBox = document.createElement("span");
     mediaBox.className = "reel-media";
