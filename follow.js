@@ -1,7 +1,27 @@
 /* =========================================
    SHARE POST - FOLLOW MANAGER
-   RPC VERSION - FINAL
+   RPC VERSION - NO INITIAL BUTTON FLASH
    ========================================= */
+
+/*
+ * CSS dipasang langsung saat follow.js dimuat (di head),
+ * sehingga tombol tidak sempat terlihat sebelum status akun selesai diperiksa.
+ * Aturan !important juga mengatasi CSS tombol yang menetapkan display:flex/inline-flex.
+ */
+(function installFollowVisibilityGuard() {
+  if (document.getElementById("sae-follow-visibility-guard")) return;
+  const style = document.createElement("style");
+  style.id = "sae-follow-visibility-guard";
+  style.textContent = `
+    .follow-btn:not([data-follow-status-ready="true"]),
+    .follow-btn[hidden] {
+      display: none !important;
+      visibility: hidden !important;
+      opacity: 0 !important;
+    }
+  `;
+  (document.head || document.documentElement).appendChild(style);
+})();
 
 window.createFollowManager = function (db, getCurrentUser) {
 
@@ -69,10 +89,10 @@ window.createFollowManager = function (db, getCurrentUser) {
 
     if (!user) {
       buttons.forEach(button => {
-        button.hidden = false;
         button.disabled = false;
         updateButton(button, false);
         button.dataset.followStatusReady = "true";
+        button.hidden = false;
       });
       return;
     }
@@ -113,6 +133,7 @@ window.createFollowManager = function (db, getCurrentUser) {
 
       updateButton(button, followed.has(targetId));
       button.dataset.followStatusReady = "true";
+      if (!followed.has(targetId)) button.hidden = false;
     });
   }
 
