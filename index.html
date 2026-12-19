@@ -84,6 +84,55 @@
 
 </style>
 
+<style id="sae-capsule-navigation-v3">
+/* Navigasi bawah SAE - mengikuti referensi Premium Capsule */
+.bottom-nav.sae-capsule-nav{
+  position:fixed!important;left:0!important;right:0!important;bottom:0!important;
+  transform:none!important;z-index:999!important;
+  width:100%!important;max-width:none!important;min-height:calc(58px + env(safe-area-inset-bottom))!important;height:calc(58px + env(safe-area-inset-bottom))!important;
+  box-sizing:border-box!important;display:flex!important;align-items:center!important;justify-content:space-between!important;
+  gap:0!important;padding:4px 5px calc(4px + env(safe-area-inset-bottom))!important;margin:0!important;
+  background:#191919!important;border:0!important;border-top:1px solid #383838!important;border-radius:16px 16px 0 0!important;
+  box-shadow:0 -5px 20px rgba(0,0,0,.28),inset 0 1px 1px rgba(255,255,255,.035)!important;
+}
+.bottom-nav.sae-capsule-nav .nav-item,
+.bottom-nav.sae-capsule-nav .nav-create{
+  position:relative!important;flex:1 1 0!important;min-width:0!important;min-height:46px!important;
+  display:flex!important;flex-direction:column!important;align-items:center!important;justify-content:center!important;
+  gap:2px!important;padding:1px 0!important;margin:0!important;border:0!important;border-radius:14px!important;
+  background:transparent!important;color:#aaa!important;text-decoration:none!important;
+  box-shadow:none!important;-webkit-tap-highlight-color:transparent;cursor:pointer!important;
+}
+.bottom-nav.sae-capsule-nav .sae-nav-icon{
+  display:block!important;width:21px!important;height:21px!important;flex:0 0 21px!important;
+  fill:none!important;stroke:#aaa!important;stroke-width:2!important;stroke-linecap:round!important;stroke-linejoin:round!important;
+}
+.bottom-nav.sae-capsule-nav .nav-item small,
+.bottom-nav.sae-capsule-nav .nav-create small{
+  display:block!important;margin:0!important;padding:0!important;color:#aaa!important;
+  font-size:10px!important;line-height:1.1!important;font-weight:500!important;white-space:nowrap!important;
+}
+.bottom-nav.sae-capsule-nav .nav-item.active{background:transparent!important;color:#c5c5c5!important}
+.bottom-nav.sae-capsule-nav .nav-item.active .sae-nav-icon{stroke:#c5c5c5!important}
+.bottom-nav.sae-capsule-nav .nav-item.active small{color:#c5c5c5!important}
+.bottom-nav.sae-capsule-nav .nav-create{flex:0 0 50px!important;gap:2px!important;color:#ffc400!important}
+.bottom-nav.sae-capsule-nav .nav-create .nav-create-btn{
+  display:flex!important;align-items:center!important;justify-content:center!important;
+  width:36px!important;height:36px!important;min-width:36px!important;min-height:36px!important;
+  box-sizing:border-box!important;border:0!important;border-radius:50%!important;
+  background:#ffc400!important;color:#111!important;font-size:24px!important;line-height:1!important;
+  font-weight:400!important;padding:0 0 3px!important;box-shadow:none!important;
+}
+.bottom-nav.sae-capsule-nav .nav-create small{color:#ffc400!important}
+@media(max-width:360px){
+ .bottom-nav.sae-capsule-nav{width:100%!important;padding:4px 4px calc(4px + env(safe-area-inset-bottom))!important;gap:0!important;min-height:calc(56px + env(safe-area-inset-bottom))!important;height:calc(56px + env(safe-area-inset-bottom))!important}
+ .bottom-nav.sae-capsule-nav .nav-item,.bottom-nav.sae-capsule-nav .nav-create{gap:3px!important}
+ .bottom-nav.sae-capsule-nav .sae-nav-icon{width:19px!important;height:19px!important;flex-basis:19px!important}
+ .bottom-nav.sae-capsule-nav .nav-item small,.bottom-nav.sae-capsule-nav .nav-create small{font-size:9px!important}
+ .bottom-nav.sae-capsule-nav .nav-create{flex-basis:46px!important}
+ .bottom-nav.sae-capsule-nav .nav-create .nav-create-btn{width:32px!important;height:32px!important;min-width:32px!important;min-height:32px!important}
+}
+</style>
 </head>
 
 <body>
@@ -164,15 +213,44 @@
   <button type="button" class="category-chip" data-category="Lainnya" onclick="filterCategory('Lainnya', this)">Lainnya</button>
 </nav>
 
+<!-- REELS SAE -->
+<section class="reels-section" id="reelsSection" aria-label="Reels video pendek">
+  <div class="reels-heading">
+    <div><strong>Reels</strong><small>Video pendek dari pengguna SAE</small></div>
+    <button type="button" class="reels-more" onclick="window.location.href='video.html'">Lihat semua</button>
+  </div>
+  <div class="reels-list" id="reelsList">
+    <button type="button" class="reel-card reel-upload" onclick="openReelUploader()">
+      <span class="reel-upload-visual"><span>＋</span></span>
+      <strong>Unggah Reels</strong>
+      <small>Bagikan video pendek</small>
+    </button>
+    <div class="reels-loading">Memuat Reels...</div>
+  </div>
+</section>
+<!-- AKHIR REELS SAE -->
+
 </main>
 
-<nav class="bottom-nav">
-  <a href="index.html" class="nav-item active"><span>▤</span><small>Post</small></a>
-  <a href="foto.html" class="nav-item"><span>▧</span><small>Foto</small></a>
-  <a href="video.html" class="nav-item"><span>▷</span><small>Video</small></a>
-  <a href="statistik.html" class="nav-item"><span>▥</span><small>Statistik</small></a>
-  <a href="profil.html" class="nav-item"><span>♙</span><small>Profil</small></a>
-  <button class="nav-create" type="button" onclick="openCreateMenu()"><span class="nav-create-btn">＋</span><small>Upload</small></button>
+<nav class="bottom-nav sae-capsule-nav" aria-label="Navigasi utama">
+  <a href="index.html" class="nav-item active" aria-label="Post">
+    <svg class="sae-nav-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 10.5 12 3.5l8.5 7v9a1.5 1.5 0 0 1-1.5 1.5H5a1.5 1.5 0 0 1-1.5-1.5z"/><path d="M9 21v-7h6v7"/></svg><small>Post</small>
+  </a>
+  <a href="foto.html" class="nav-item" aria-label="Foto">
+    <svg class="sae-nav-icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="3"/><circle cx="8.5" cy="8.5" r="1.6"/><path d="m21 15-5-5L5 21"/></svg><small>Foto</small>
+  </a>
+  <a href="video.html" class="nav-item" aria-label="Video">
+    <svg class="sae-nav-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9.2"/><path d="m10 8 6 4-6 4z"/></svg><small>Video</small>
+  </a>
+  <a href="statistik.html" class="nav-item" aria-label="Statistik">
+    <svg class="sae-nav-icon sae-stat-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 19.5 8.2 14l3.6 2.8L20.5 7"/><path d="M15.5 7h5v5"/></svg><small>Statistik</small>
+  </a>
+  <a href="profil.html" class="nav-item" aria-label="Profil">
+    <svg class="sae-nav-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="7.5" r="4"/><path d="M4.5 21c.4-4.2 3.2-6.5 7.5-6.5s7.1 2.3 7.5 6.5"/></svg><small>Profil</small>
+  </a>
+  <button class="nav-create" type="button" onclick="openCreateMenu()" aria-label="Upload">
+    <span class="nav-create-btn" aria-hidden="true">＋</span><small>Upload</small>
+  </button>
 </nav>
 </div>
 
@@ -1007,6 +1085,7 @@ supabaseClient.auth.onAuthStateChange((event, session) => {
     await refreshAllFollowStates();
     await subscribeToNotifications();
     await loadStories();
+    await loadReels();
     await loadAdaptivePromotion("post");
     if (window.initSharePostPaidAds && supabaseClient) {
       await window.initSharePostPaidAds(supabaseClient, document.getElementById("feed"));
@@ -1015,6 +1094,7 @@ supabaseClient.auth.onAuthStateChange((event, session) => {
 });
 
     await loadPosts();
+    await loadReels();
     if (window.initSharePostPaidAds) {
       await window.initSharePostPaidAds(supabaseClient, document.getElementById("feed"));
     }
@@ -1233,6 +1313,7 @@ async function signIn() {
   updateAccountButton();
 
   await loadPosts();
+  await loadReels();
   await loadStories();
   await refreshAllLikeStates();
   await refreshAllFollowStates();
@@ -1258,6 +1339,7 @@ async function signUp() {
     currentUser = data.user;
     updateAccountButton();
     await loadPosts();
+    await loadReels();
     await refreshAllLikeStates();
     await refreshAllFollowStates();
     setAuthStatus("Akun berhasil dibuat dan kamu sudah masuk.");
@@ -1684,8 +1766,10 @@ const userActions = document.createElement("div");
 userActions.className = "user-actions";
 
 // Kategori di samping tombol Ikuti
+let categoryElement = null;
 if (post.category) {
   const category = document.createElement("span");
+  categoryElement = category;
   category.className = "post-category";
   category.textContent = post.category;
   category.style.cursor = "pointer";
@@ -1704,7 +1788,6 @@ if (post.category) {
       openPostCategory(event);
     }
   });
-  userActions.append(category);
 }
 
   const follow = document.createElement("button"); follow.type = "button"; follow.className = "follow-btn";
@@ -1803,8 +1886,9 @@ more.onclick = (event) => {
 };
 
   
-// Tombol Ikuti selalu ditampilkan.
+// Urutan: tombol Ikuti di kiri, kategori di kanan.
 userActions.append(follow);
+if (categoryElement) userActions.append(categoryElement);
 
 // Tombol titik tiga hanya untuk postingan milik sendiri.
 if (currentUser && currentUser.id === post.user_id) {
@@ -1854,11 +1938,23 @@ actions.append(like, comment, share, save);
 article.append(actions);
 const feed = document.getElementById("feed");
 const storySection = feed.querySelector(".story-section");
+const reelsSection = feed.querySelector(".reels-section");
 
-if (prepend && storySection) {
-  feed.insertBefore(article, storySection.nextSibling);
-} else if (prepend) {
-  feed.prepend(article);
+if (prepend) {
+  // Postingan baru selalu masuk ke awal daftar postingan,
+  // tepat setelah area Story/kategori, bukan setelah Reels.
+  const firstPost = feed.querySelector(".post-card");
+  const categoryBar = feed.querySelector(".category-bar");
+
+  if (firstPost) {
+    feed.insertBefore(article, firstPost);
+  } else if (categoryBar) {
+    categoryBar.insertAdjacentElement("afterend", article);
+  } else if (storySection) {
+    storySection.insertAdjacentElement("afterend", article);
+  } else {
+    feed.prepend(article);
+  }
 } else {
   feed.append(article);
 }
@@ -1867,6 +1963,19 @@ if (prepend && storySection) {
 if (activePostCategory !== "all") {
   article.hidden = (article.dataset.category || "").trim().toLowerCase() !== activePostCategory.toLowerCase();
   article.style.display = article.hidden ? "none" : "";
+}
+
+// Posisikan Reels tepat setelah postingan ke-4.
+// Jika postingan belum mencapai 4, Reels diletakkan setelah postingan terakhir.
+const reelsPositionSection = feed.querySelector(".reels-section");
+if (reelsPositionSection) {
+  const feedPosts = feed.querySelectorAll(".post-card");
+  const reelsAnchor = feedPosts.length >= 4
+    ? feedPosts[3]
+    : feedPosts[feedPosts.length - 1];
+  if (reelsAnchor) {
+    reelsAnchor.insertAdjacentElement("afterend", reelsPositionSection);
+  }
 }
 
 // Atur ulang posisi iklan setelah postingan berubah.
@@ -1929,6 +2038,108 @@ function formatPostTime(value) {
   return Math.floor(seconds / 86400) + " hari yang lalu";
 }
 
+/* REELS SAE - VIDEO PENDEK DARI TABEL POSTS */
+function openReelUploader() {
+  if (!currentUser) {
+    alert("Silakan masuk terlebih dahulu untuk mengunggah Reels.");
+    openAuth();
+    return;
+  }
+  openCreateMenu();
+  const videoOption = document.querySelectorAll(".create-option")[2];
+  if (videoOption) selectType("video", videoOption);
+}
+
+async function loadReels() {
+  const list = document.getElementById("reelsList");
+  if (!list || !supabaseClient) return;
+
+  const uploadCard = list.querySelector(".reel-upload");
+  list.replaceChildren();
+  if (uploadCard) list.append(uploadCard);
+
+  const { data, error } = await supabaseClient.from("posts")
+    .select("id,user_id,author_name,avatar_url,media_url,media_type,created_at")
+    .eq("media_type", "video")
+    .order("created_at", { ascending: false })
+    .limit(12);
+
+  if (error) {
+    console.error("Gagal memuat Reels:", error.message);
+    const message = document.createElement("div");
+    message.className = "reels-loading";
+    message.textContent = "Reels belum dapat dimuat.";
+    list.append(message);
+    return;
+  }
+
+  const reels = data || [];
+  if (!reels.length) {
+    const empty = document.createElement("div");
+    empty.className = "reels-loading";
+    empty.textContent = "Belum ada Reels. Jadilah yang pertama membagikan video.";
+    list.append(empty);
+    return;
+  }
+
+  const userIds = [...new Set(reels.map(item => item.user_id).filter(Boolean))];
+  let profileMap = new Map();
+  if (userIds.length) {
+    const { data: profiles, error: profileError } = await supabaseClient.from("profiles")
+      .select("id,username,full_name,avatar_url").in("id", userIds);
+    if (profileError) console.error("Gagal memuat profil Reels:", profileError.message);
+    profileMap = new Map((profiles || []).map(profile => [profile.id, profile]));
+  }
+
+  reels.forEach(reel => {
+    const profile = profileMap.get(reel.user_id);
+    const card = document.createElement("button");
+    card.type = "button";
+    card.className = "reel-card";
+    card.setAttribute("aria-label", "Putar Reels dari " + (profile?.full_name || profile?.username || reel.author_name || "Pengguna"));
+    card.addEventListener("click", () => { window.location.href = "video.html"; });
+
+    const mediaBox = document.createElement("span");
+    mediaBox.className = "reel-media";
+    const video = document.createElement("video");
+    video.src = reel.media_url;
+    video.muted = true;
+    video.loop = true;
+    video.playsInline = true;
+    video.preload = "metadata";
+    video.setAttribute("aria-hidden", "true");
+    mediaBox.append(video);
+
+    const play = document.createElement("span");
+    play.className = "reel-play";
+    play.textContent = "▶";
+    mediaBox.append(play);
+
+    const avatar = document.createElement("img");
+    avatar.className = "reel-avatar";
+    avatar.src = profile?.avatar_url || reel.avatar_url || "https://www.gravatar.com/avatar/?d=mp";
+    avatar.alt = "";
+
+    const name = document.createElement("strong");
+    name.className = "reel-name";
+    name.textContent = profile?.full_name || profile?.username || reel.author_name || "Pengguna";
+
+    card.append(mediaBox, avatar, name);
+    list.append(card);
+
+    // Preview video berjalan tanpa suara saat kartu terlihat di layar.
+    if ("IntersectionObserver" in window) {
+      const observer = new IntersectionObserver(entries => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) video.play().catch(() => {});
+          else video.pause();
+        });
+      }, { threshold: 0.55 });
+      observer.observe(card);
+    }
+  });
+}
+
 /* MUAT FEED DATABASE */
 async function loadPosts() {
   if (!supabaseClient) return;
@@ -1971,6 +2182,8 @@ function subscribeToPosts() {
       payload => {
         if (payload.new.media_type == null) {
           addPostToFeed(payload.new, true);
+        } else if (payload.new.media_type === "video") {
+          loadReels();
         }
       }
     );
