@@ -50,6 +50,14 @@ window.createFollowManager = function (db, getCurrentUser) {
       ...document.querySelectorAll(BUTTON_SELECTOR)
     ];
 
+    // Cegah kilatan tombol + Ikuti saat status sedang dimuat.
+    buttons.forEach(button => {
+      if (button.classList.contains("follow-btn")) {
+        button.hidden = true;
+        button.dataset.followStatusReady = "false";
+      }
+    });
+
     let user;
 
     try {
@@ -64,6 +72,7 @@ window.createFollowManager = function (db, getCurrentUser) {
         button.hidden = false;
         button.disabled = false;
         updateButton(button, false);
+        button.dataset.followStatusReady = "true";
       });
       return;
     }
@@ -103,6 +112,7 @@ window.createFollowManager = function (db, getCurrentUser) {
       if (!targetId || targetId === user.id) return;
 
       updateButton(button, followed.has(targetId));
+      button.dataset.followStatusReady = "true";
     });
   }
 
@@ -139,9 +149,9 @@ window.createFollowManager = function (db, getCurrentUser) {
 
 if (findError) throw findError;
 
-const isFollowing = Array.isArray(existing) && existing.length > 0;
-
-      if (findError) throw findError;
+const isFollowing = Array.isArray(existing) && existing.some(
+  item => item && item.following_id === targetId
+);
 
       /* =====================================
          UNFOLLOW
@@ -236,6 +246,12 @@ console.log(
     if (!button || !targetId) return;
 
     button.dataset.followUserId = targetId;
+
+    // Jangan tampilkan tombol Follow sebelum status database diketahui.
+    if (button.classList.contains("follow-btn")) {
+      button.hidden = true;
+      button.dataset.followStatusReady = "false";
+    }
 
 if (referralCode) {
   button.dataset.referralCode = referralCode;
