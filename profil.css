@@ -902,8 +902,6 @@ button {
   }
 }
 
-
-
 /* KHUSUS HALAMAN FOTO */
 .section-title {
   margin: 8px 2px 16px;
@@ -1124,8 +1122,6 @@ button {
   }
 }
 
-
-
 /* =========================================
    SHARE POST - PROFIL
    Tema hitam premium dan aksen emas
@@ -1169,7 +1165,6 @@ button {
   font-weight: 800;
 }
 
-
 .profile-photo img,
 .edit-photo-preview img {
   width: 100%;
@@ -1181,8 +1176,6 @@ button {
   border-radius: 50% !important;
   overflow: hidden;
 }
-
-
 
 .profile-info {
   min-width: 0;
@@ -1783,7 +1776,6 @@ button {
   }
 }
 
-
 /* =====================================
    MENU PROFIL SHARE POST
    Minimalis - Modern - Profesional
@@ -1913,7 +1905,6 @@ button {
 [hidden] {
   display: none !important;
 }
-
 
 /* =====================================
    GALERI VIDEO PROFIL - 3 KOLOM
@@ -2058,8 +2049,6 @@ button {
     gap: 3px;
   }
 }
-
-
 
 /* =====================================
    GALERI FOTO PROFIL - 3 KOLOM
@@ -2206,8 +2195,6 @@ button {
   }
 }
 
-
-
 /* MODAL POSTINGAN TERSIMPAN */
 
 .feature-modal[hidden] {
@@ -2293,7 +2280,6 @@ button {
 #loginProfileButton:active {
   background: rgba(255, 196, 0, 0.12);
 }
-
 
 /* =================================
    PENGATURAN AKUN
@@ -2508,7 +2494,6 @@ button {
   justify-content: center;
 }
 
-
 /* BADGE JUMLAH NOTIFIKASI */
 .header-notification {
   position: relative;
@@ -2535,7 +2520,6 @@ button {
 #notificationBadge[hidden] {
   display: none !important;
 }
-
 
 /* KECILKAN TOMBOL HAPUS DARI SIMPANAN */
 .saved-post-item .saved-remove-btn {
@@ -2577,7 +2561,6 @@ button {
   display: none !important;
 }
 
-
 /* =================================
    ACTION BUTTON SATU DERET
    ================================= */
@@ -2611,7 +2594,6 @@ button {
 .profile-post-card .action-btn span {
   font-size: 10px;
 }
-
 
 /* =================================
    DOMPET SHARE POST
@@ -2819,8 +2801,6 @@ button {
   font-size: 10px;
 }
 
-
-
 /* =========================================
    SHARE POST - FINAL OVERRIDE
    Perbaikan konflik CSS
@@ -2970,7 +2950,6 @@ button {
 
 /* Tambahkan isi file ini di bagian paling bawah profil.css. */
 
-
 /* LOGO SAE: setiap huruf setengah kuning dan setengah putih */
 .logo .split-letter {
   display: inline-block;
@@ -3116,16 +3095,229 @@ button {
   stroke: #ffc400 !important;
 }
 
-
-
-/* PROFIL SAE - LEBAR MENGIKUTI LAYAR HP */
-.feed:has(.profile-card) {
-  padding-left: 4px !important;
-  padding-right: 4px !important;
+/* =====================================================
+   SAE PROFILE - PREMIUM MINIMAL REDESIGN
+   Hanya mengatur kartu profil; header dan navigasi tetap.
+   ===================================================== */
+.profile-card {
+  width: 100%;
+  padding: 22px 18px 18px;
+  border: 1px solid #242424;
+  border-radius: 22px;
+  background: #0c0c0c;
+  box-shadow: none;
 }
 
-.feed:has(.profile-card) .profile-card,
-.feed:has(.profile-card) .profile-tabs,
-.feed:has(.profile-card) .profile-menu {
+.profile-card .profile-top.profile-top-premium {
+  display: flex !important;
+  flex-direction: column !important;
+  align-items: center !important;
+  justify-content: flex-start !important;
+  gap: 0 !important;
   width: 100%;
+  min-width: 0;
+}
+
+.profile-card .profile-photo {
+  width: 112px;
+  height: 112px;
+  min-width: 112px;
+  flex: 0 0 112px;
+  margin: 4px auto 15px;
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+  border: 1.5px solid #ffc400;
+  border-radius: 50%;
+  background: #171717;
+  box-shadow: 0 0 12px rgba(255,196,0,.08);
+}
+
+.profile-card .profile-bio {
+  width: 100%;
+  margin: 0 0 25px;
+  color: #e8e8e8;
+  font-size: 15px;
+  line-height: 1.55;
+  font-weight: 400;
+  text-align: center;
+  overflow-wrap: anywhere;
+}
+
+.profile-card .profile-details {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 17px;
+  padding: 0 2px;
+}
+
+.profile-card .profile-detail-row {
+  display: grid;
+  grid-template-columns: 20px minmax(78px, .75fr) minmax(0, 1.5fr);
+  align-items: center;
+  column-gap: 11px;
+  width: 100%;
+  min-width: 0;
+}
+
+.profile-card .profile-detail-icon {
+  width: 18px;
+  height: 18px;
+  display: block;
+  fill: none;
+  stroke: #ffc400;
+  stroke-width: 1.35;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.profile-card .profile-detail-label {
+  color: #929292;
+  font-size: 13px;
+  font-weight: 400;
+}
+
+.profile-card .profile-detail-row strong {
+  min-width: 0;
+  color: #ededed;
+  font-size: 14px;
+  line-height: 1.4;
+  font-weight: 500;
+  overflow-wrap: anywhere;
+}
+
+.profile-card .profile-stats {
+  margin-top: 24px;
+  padding: 17px 4px;
+  border-top: 1px solid #242424;
+  border-bottom: 1px solid #242424;
+}
+
+.profile-card .profile-stats strong {
+  color: #ffc400;
+  font-size: 22px;
+}
+
+.profile-card .profile-stats span {
+  color: #999;
+  font-size: 12px;
+}
+
+.profile-card .edit-btn {
+  width: min(85%, 320px) !important;
+  min-height: 44px;
+  margin: 18px auto 0 !important;
+  padding: 10px 16px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid #ffc400;
+  border-radius: 12px;
+  background: transparent;
+  color: #ffc400;
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0;
+}
+
+.profile-card .edit-btn:active {
+  background: rgba(255,196,0,.10);
+  color: #ffc400;
+}
+
+@media (max-width: 360px) {
+  .profile-card { padding: 18px 13px 15px; }
+  .profile-card .profile-detail-row {
+    grid-template-columns: 19px 72px minmax(0, 1fr);
+    column-gap: 8px;
+  }
+  .profile-card .profile-detail-row strong { font-size: 13px; }
+}
+
+
+/* NAVIGASI BAWAH SAE — MODERN, 5 MENU */
+
+.bottom-nav.sae-capsule-nav {
+  position: fixed !important;
+  left: 0 !important;
+  right: 0 !important;
+  bottom: 0 !important;
+  transform: none !important;
+  z-index: 999 !important;
+
+  width: 100% !important;
+  max-width: none !important;
+  min-height: calc(58px + env(safe-area-inset-bottom)) !important;
+  height: calc(58px + env(safe-area-inset-bottom)) !important;
+
+  box-sizing: border-box !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: space-between !important;
+  gap: 0 !important;
+
+  padding: 4px 5px calc(4px + env(safe-area-inset-bottom)) !important;
+  margin: 0 !important;
+
+  background: #191919 !important;
+  border: 0 !important;
+  border-top: 1px solid #383838 !important;
+  border-radius: 16px 16px 0 0 !important;
+
+  box-shadow: 0 -5px 20px rgba(0,0,0,.28),
+    inset 0 1px 1px rgba(255,255,255,.035) !important;
+}
+
+.bottom-nav.sae-capsule-nav .nav-item {
+  position: relative !important;
+  flex: 1 1 0 !important;
+  min-width: 0 !important;
+  min-height: 46px !important;
+
+  display: flex !important;
+  flex-direction: column !important;
+  align-items: center !important;
+  justify-content: center !important;
+  gap: 2px !important;
+
+  padding: 1px 0 !important;
+  margin: 0 !important;
+  border: 0 !important;
+  border-radius: 14px !important;
+
+  background: transparent !important;
+  color: #aaa !important;
+  text-decoration: none !important;
+  box-shadow: none !important;
+}
+
+.bottom-nav.sae-capsule-nav .sae-nav-icon {
+  display: block !important;
+  width: 21px !important;
+  height: 21px !important;
+  flex: 0 0 21px !important;
+
+  fill: none !important;
+  stroke: #aaa !important;
+  stroke-width: 2 !important;
+  stroke-linecap: round !important;
+  stroke-linejoin: round !important;
+}
+
+.bottom-nav.sae-capsule-nav .nav-item small {
+  display: block !important;
+  margin: 0 !important;
+  padding: 0 !important;
+
+  color: #aaa !important;
+  font-size: 10px !important;
+  line-height: 1.1 !important;
+  font-weight: 500 !important;
+  white-space: nowrap !important;
+}
+
+.bottom-nav.sae-capsule-nav .nav-item.active {
+  background: transparent !important;
+  color: #c5c5c5 !important;
 }
