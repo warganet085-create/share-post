@@ -102,13 +102,13 @@ button,input,textarea,select{font:inherit}button{cursor:pointer;-webkit-tap-high
 /* FOTO LANDSCAPE 16:9 */
 .post-card img.post-media.landscape {
     height: auto !important;
-    max-height: 450px !important;
+    max-height: 400px !important;
     object-fit: contain !important;
 }
 
 /* FOTO PORTRAIT 9:16 */
 .post-card img.post-media.portrait {
-    height: 400px !important;
+    height: 420px !important;
     object-fit: cover !important;
 }
 
@@ -142,9 +142,9 @@ button,input,textarea,select{font:inherit}button{cursor:pointer;-webkit-tap-high
 /* FOTO MEMENUHI LEBAR KARTU */
 #imageFeed .post-card img.post-media {
     display: block !important;
-    width: calc(100% + 24px) !important;
+    width: calc(100% + 20px) !important;
     max-width: none !important;
-    height: 400px !important;
+    height: 200px !important;
     margin: 10px -12px !important;
     object-fit: cover !important;
     box-sizing: border-box !important;
@@ -153,10 +153,10 @@ button,input,textarea,select{font:inherit}button{cursor:pointer;-webkit-tap-high
 /* FIX FINAL: FOTO MENYENTUH KEDUA TEPI DALAM KARTU */
 #imageFeed > .post-card > img.post-media {
   display: block !important;
-  width: calc(100% + 24px) !important;
+  width: calc(100% + 20px) !important;
   max-width: none !important;
   min-width: 0 !important;
-  height: 400px !important;
+  height: 500px !important;
   margin-top: 10px !important;
   margin-right: -12px !important;
   margin-bottom: 10px !important;
@@ -166,3 +166,4 @@ button,input,textarea,select{font:inherit}button{cursor:pointer;-webkit-tap-high
   box-sizing: border-box !important;
   object-fit: cover !important;
 }
+
