@@ -29,6 +29,12 @@ window.createFollowManager = function (db, getCurrentUser) {
 
     button.classList.toggle("following", active);
     button.setAttribute("aria-pressed", String(active));
+
+    // Tombol Follow biasa disembunyikan setelah berhasil mengikuti.
+    // Tombol promosi tetap terlihat agar alur promosi tidak berubah.
+    if (button.classList.contains("follow-btn")) {
+      button.hidden = active;
+    }
   }
 
   function getRelatedButtons(targetId) {
