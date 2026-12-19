@@ -43,12 +43,18 @@
 .comment-item{display:flex;align-items:flex-start;gap:9px;margin:0 0 15px}
 .comment-avatar{width:32px;height:32px;flex:0 0 32px;border-radius:50%;object-fit:cover;background:#222}
 .comment-body,.comment-reply-body{min-width:0;flex:1}
+.comment-body{display:flex;flex-direction:column;align-items:flex-start;width:100%;}
+.comment-replies{display:block!important;position:static!important;float:none!important;clear:both!important;width:calc(100% - 39px);max-width:calc(100% - 39px);box-sizing:border-box;margin:10px 0 0 39px!important;}
+.comment-reply-item{display:flex!important;width:100%;box-sizing:border-box;}
 .comment-bubble{display:inline-block;max-width:100%;padding:9px 12px;border-radius:13px;background:#171717;overflow-wrap:anywhere}
 .comment-author{margin:0 0 3px;color:#f5f5f5;font-size:12px;font-weight:800}
 .comment-content{color:#e5e5e5;font-size:13px;line-height:1.45;white-space:pre-wrap}
 .comment-meta{display:flex;align-items:center;gap:12px;margin:5px 0 0 3px;color:#888;font-size:10px}
 .comment-meta button,.comment-reply-btn{padding:0;border:0;background:none;color:#aaa;font-size:10px;font-weight:700;cursor:pointer}
 .comment-meta button:hover,.comment-reply-btn:hover{color:#ffc400}
+.comment-meta .comment-like-btn{display:inline-flex;align-items:center;gap:4px;padding:0 2px;color:#aaa;font-size:10px;font-weight:700;background:none;border:0;cursor:pointer}
+.comment-meta .comment-like-btn.liked{color:#2587ee}
+.comment-meta .comment-like-btn:disabled{opacity:.55;cursor:wait}
 .comment-replies{margin:10px 0 0 39px;padding-left:10px;border-left:1px solid #343434}
 .comment-reply-item{display:flex;align-items:flex-start;gap:7px;margin:0 0 11px}
 .comment-reply-avatar{width:24px;height:24px;flex:0 0 24px;border-radius:50%;object-fit:cover;background:#222}
@@ -58,7 +64,7 @@
 .comment-reply-context{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:7px 12px;border-top:1px solid #292929;color:#ffc400;font-size:11px}
 .comment-reply-context[hidden]{display:none}
 .comment-reply-context button{border:0;background:none;color:#aaa;font-size:11px;font-weight:700;cursor:pointer}
-@media(max-width:380px){.comment-avatar{width:29px;height:29px;flex-basis:29px}.comment-replies{margin-left:32px}}
+@media(max-width:380px){.comment-avatar{width:29px;height:29px;flex-basis:29px}.comment-replies{margin-left:32px!important;width:calc(100% - 32px);max-width:calc(100% - 32px)}}
 </style>
 <style id="sae-capsule-navigation-v3">
 /* Navigasi bawah SAE - mengikuti referensi Premium Capsule */
@@ -109,6 +115,111 @@
  .bottom-nav.sae-capsule-nav .nav-create .nav-create-btn{width:32px!important;height:32px!important;min-width:32px!important;min-height:32px!important}
 }
 </style>
+
+<style id="sae-video-comment-dock-style">
+.bottom-nav.sae-capsule-nav{display:none!important}
+.video-comment-dock{
+  position:fixed;left:0;right:0;bottom:0;z-index:9999;
+  box-sizing:border-box;width:100%;min-height:64px;
+  display:flex;align-items:center;gap:10px;
+  padding:9px 12px calc(9px + env(safe-area-inset-bottom));
+  background:#101010;border-top:1px solid #292929;
+  box-shadow:0 -4px 16px rgba(0,0,0,.28);
+}
+.video-comment-actions{display:flex;align-items:center;gap:9px;flex:0 0 auto}
+.video-comment-tool{display:grid;place-items:center;width:23px;height:28px;color:#cfcfcf;font-size:18px}
+.video-comment-launcher{
+  box-sizing:border-box;min-width:0;flex:1;height:42px;
+  padding:0 15px;border:1px solid #353535;border-radius:22px;
+  outline:none;background:#191919;color:#fff;font-size:13px;
+}
+.video-comment-launcher::placeholder{color:#999}
+.video-comment-launcher:focus{border-color:#ffc400}
+.video-comment-emoji,.video-comment-launch{
+  flex:0 0 auto;width:28px;height:30px;padding:0;border:0;
+  display:grid;place-items:center;background:transparent;cursor:pointer;
+}
+.video-comment-emoji{font-size:18px}
+.video-comment-launch{
+  display:none;width:25px;height:30px;border-radius:0;
+  color:#ffc400;font-size:20px;font-weight:700;
+}
+.video-comment-dock.is-writing .video-comment-launch{display:grid}
+body{padding-bottom:calc(78px + env(safe-area-inset-bottom))}
+.comment-panel{padding-bottom:calc(82px + env(safe-area-inset-bottom))!important}
+@media(max-width:360px){
+ .video-comment-dock{gap:5px;padding-left:8px;padding-right:8px}
+ .video-comment-actions{gap:6px}
+ .video-comment-tool{width:20px;font-size:17px}
+ .video-comment-launcher{font-size:12px;padding:0 11px}
+ .video-comment-emoji{width:25px}
+ .video-comment-launch{width:23px}
+}
+</style>
+
+
+<style id="sae-comment-three-visible-fix-v1">
+/* Daftar komentar: target tiga komentar ringkas terlihat */
+.comment-panel{
+  display:flex!important;
+  flex-direction:column!important;
+  min-height:0!important;
+  box-sizing:border-box!important;
+  padding-bottom:calc(12px + env(safe-area-inset-bottom))!important;
+}
+.comment-list{
+  display:block!important;
+  flex:1 1 auto!important;
+  min-height:0!important;
+  overflow-y:auto!important;
+  overscroll-behavior:contain;
+  -webkit-overflow-scrolling:touch;
+  padding-top:8px!important;
+  padding-bottom:8px!important;
+}
+.comment-item{
+  align-items:flex-start!important;
+  gap:7px!important;
+  margin:0 0 7px!important;
+}
+.comment-avatar{
+  width:26px!important;
+  height:26px!important;
+  flex:0 0 26px!important;
+}
+.comment-bubble{
+  padding:6px 9px!important;
+  border-radius:10px!important;
+}
+.comment-author{
+  margin:0 0 2px!important;
+  font-size:11px!important;
+  line-height:1.25!important;
+}
+.comment-content{
+  font-size:12px!important;
+  line-height:1.35!important;
+  overflow-wrap:anywhere!important;
+  white-space:pre-wrap!important;
+}
+.comment-meta{
+  gap:9px!important;
+  margin:3px 0 0 2px!important;
+  font-size:9px!important;
+}
+.comment-meta button,.comment-reply-btn{font-size:9px!important}
+.comment-replies{margin:6px 0 0 32px!important;padding-left:8px!important;width:calc(100% - 32px);max-width:calc(100% - 32px)}
+.comment-reply-item{gap:6px!important;margin:0 0 7px!important}
+.comment-reply-avatar{width:21px!important;height:21px!important;flex-basis:21px!important}
+.comment-reply-bubble{padding:5px 8px!important}
+.comment-reply-bubble .comment-author{font-size:10px!important}
+.comment-reply-bubble .comment-content{font-size:11px!important;line-height:1.3!important}
+@media(max-width:380px){
+  .comment-avatar{width:25px!important;height:25px!important;flex-basis:25px!important}
+  .comment-replies{margin-left:29px!important}
+}
+</style>
+
 </head>
 
 <body>
@@ -160,14 +271,28 @@
     <div class="video-list" id="videoFeed"></div>
   </main>
 
-  <nav class="bottom-nav sae-capsule-nav" aria-label="Navigasi utama">
-<a href="index.html" class="nav-item" aria-label="Post"><svg class="sae-nav-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 10.5 12 3.5l8.5 7v9a1.5 1.5 0 0 1-1.5 1.5H5a1.5 1.5 0 0 1-1.5-1.5z"/><path d="M9 21v-7h6v7"/></svg><small>Post</small></a>
-<a href="foto.html" class="nav-item" aria-label="Foto"><svg class="sae-nav-icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="3"/><circle cx="8.5" cy="8.5" r="1.6"/><path d="m21 15-5-5L5 21"/></svg><small>Foto</small></a>
-<a href="video.html" class="nav-item active" aria-label="Video"><svg class="sae-nav-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9.2"/><path d="m10 8 6 4-6 4z"/></svg><small>Video</small></a>
-<a href="statistik.html" class="nav-item" aria-label="Statistik"><svg class="sae-nav-icon sae-stat-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 19.5 8.2 14l3.6 2.8L20.5 7"/><path d="M15.5 7h5v5"/></svg><small>Statistik</small></a>
-<a href="profil.html" class="nav-item" aria-label="Profil"><svg class="sae-nav-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="7.5" r="4"/><path d="M4.5 21c.4-4.2 3.2-6.5 7.5-6.5s7.1 2.3 7.5 6.5"/></svg><small>Profil</small></a>
-<button class="nav-create" type="button" onclick="openCreateMenu()" aria-label="Upload"><span class="nav-create-btn" aria-hidden="true">＋</span><small>Upload</small></button>
-</nav>
+  <!-- KOLOM KOMENTAR BAWAH KHUSUS HALAMAN VIDEO -->
+  <div class="video-comment-dock" id="videoCommentDock">
+    <input
+      type="text"
+      id="videoCommentLauncher"
+      class="video-comment-launcher"
+      placeholder="Tulis komentar..."
+      maxlength="1000"
+      autocomplete="off"
+      aria-label="Tulis komentar pada video"
+      onclick="document.getElementById('videoCommentDock').classList.add('is-writing');openVisibleVideoComments()"
+      onfocus="document.getElementById('videoCommentDock').classList.add('is-writing')"
+      oninput="document.getElementById('videoCommentDock').classList.toggle('is-writing',this.value.trim().length>0 || document.activeElement===this)"
+      onblur="if(!this.value.trim())document.getElementById('videoCommentDock').classList.remove('is-writing')"
+      onkeydown="if(event.key==='Enter'){event.preventDefault();openVisibleVideoComments();}"
+    >
+    <div class="video-comment-actions">
+      <span class="video-comment-tool" title="Lampiran" aria-hidden="true">📎</span>
+      <button type="button" class="video-comment-emoji" aria-label="Tambahkan emoji" onclick="addVideoCommentEmoji()">😊</button>
+      <button type="button" class="video-comment-launch" aria-label="Buka kolom komentar" onclick="openVisibleVideoComments()">➤</button>
+    </div>
+  </div>
 </div>
 
 <!-- MENU UPLOAD: tampilan disamakan dengan Index -->
@@ -422,7 +547,9 @@ const ACTION_ICONS = {
 };
 
 function actionHTML(type, count, label) {
-  return ACTION_ICONS[type] + `<span>${count || 0} ${label}</span>`;
+  // Tampilkan ikon dan angka saja; label tetap tersedia untuk kompatibilitas pemanggil.
+  const safeCount = Number(count) || 0;
+  return ACTION_ICONS[type] + `<span>${safeCount}</span>`;
 }
 
 async function getCurrentUser() {
@@ -1768,6 +1895,7 @@ let activeCommentPostId = null;
 let activeCommentButton = null;
 let activeReplyCommentId = null;
 let activeReplyAuthorName = "";
+let activeFocusedCommentId = null;
 
 function setCommentReplyMode(commentId, authorName) {
   activeReplyCommentId = commentId;
@@ -1798,6 +1926,60 @@ function cancelCommentReply() {
     const label = context.querySelector("span");
     if (label) label.textContent = "";
   }
+}
+
+function applyCommentThreadFocus() {
+  // Semua komentar utama tetap ditampilkan; balasan berada di bawah induknya.
+  const list = document.getElementById("commentList");
+  if (!list) return;
+  list.querySelectorAll(":scope > .comment-item").forEach(item => { item.hidden = false; });
+}
+
+function getVisibleVideoCard() {
+  const cards = [...document.querySelectorAll("#videoFeed .video-post")];
+  if (!cards.length) return null;
+  const centerY = window.innerHeight * 0.48;
+  let best = null;
+  let bestDistance = Infinity;
+  for (const card of cards) {
+    const rect = card.getBoundingClientRect();
+    if (rect.bottom <= 0 || rect.top >= window.innerHeight) continue;
+    const cardCenter = Math.max(rect.top, Math.min(centerY, rect.bottom));
+    const distance = Math.abs(cardCenter - centerY);
+    if (distance < bestDistance) {
+      best = card;
+      bestDistance = distance;
+    }
+  }
+  return best;
+}
+
+async function openVisibleVideoComments() {
+  const card = getVisibleVideoCard();
+  if (!card) {
+    alert("Belum ada video yang bisa dikomentari.");
+    return;
+  }
+  const commentButton = card.querySelector(".actions .action-btn:nth-child(2)");
+  const postId = card.dataset.postId;
+  if (!postId) return;
+  const launcher = document.getElementById("videoCommentLauncher");
+  const draft = launcher ? launcher.value : "";
+  await openComments(postId, commentButton);
+  const input = document.getElementById("commentInput");
+  if (input) {
+    input.value = draft;
+    input.focus();
+    input.setSelectionRange(input.value.length, input.value.length);
+  }
+  if (launcher) launcher.value = "";
+}
+
+function addVideoCommentEmoji() {
+  const launcher = document.getElementById("videoCommentLauncher");
+  if (!launcher) return;
+  launcher.value += " 😊";
+  launcher.focus();
 }
 
 async function openComments(postId, button) {
@@ -1852,6 +2034,34 @@ function makeCommentAvatar(url, name, sizeClass) {
   return img;
 }
 
+async function toggleCommentLike(targetType, targetId, button) {
+  if (!currentUser && !(await getCurrentUser())) { requireLogin(); return; }
+  if (!db || !currentUser || !targetId || !button) return;
+  button.disabled = true;
+  try {
+    const key = targetType === "reply" ? "reply_id" : "comment_id";
+    const { data: existing, error: findError } = await db.from("post_comment_likes")
+      .select("id").eq(key, targetId).eq("user_id", currentUser.id).maybeSingle();
+    if (findError) throw findError;
+    if (existing) {
+      const { error } = await db.from("post_comment_likes").delete()
+        .eq("id", existing.id).eq("user_id", currentUser.id);
+      if (error) throw error;
+    } else {
+      const payload = { user_id: currentUser.id, comment_id: targetType === "comment" ? targetId : null,
+        reply_id: targetType === "reply" ? targetId : null };
+      const { error } = await db.from("post_comment_likes").insert(payload);
+      if (error) throw error;
+    }
+    await loadComments();
+  } catch (error) {
+    console.error("Gagal memberi like komentar:", error);
+    const status = document.getElementById("commentStatus");
+    if (status) status.textContent = "Like gagal: " + (error.message || error);
+    button.disabled = false;
+  }
+}
+
 async function loadComments() {
   if (!activeCommentPostId) return;
   const postId = activeCommentPostId;
@@ -1882,6 +2092,18 @@ async function loadComments() {
     .order("created_at", { ascending: true });
   if (activeCommentPostId !== postId) return;
   if (replyError) console.error("Gagal memuat balasan komentar:", replyError);
+  const replyIds = (replies || []).map(r => r.id);
+  let commentLikes = [], replyLikes = [];
+  if (commentIds.length) {
+    const result = await db.from("post_comment_likes").select("id,comment_id,user_id").in("comment_id", commentIds);
+    if (result.error) console.error("Gagal memuat like komentar:", result.error);
+    else commentLikes = result.data || [];
+  }
+  if (replyIds.length) {
+    const result = await db.from("post_comment_likes").select("id,reply_id,user_id").in("reply_id", replyIds);
+    if (result.error) console.error("Gagal memuat like balasan:", result.error);
+    else replyLikes = result.data || [];
+  }
   const userIds = [...new Set([
     ...comments.map(c => c.user_id),
     ...(replies || []).map(r => r.user_id)
@@ -1906,6 +2128,7 @@ async function loadComments() {
       (currentUser?.id === comment.user_id ? "Kamu" : "Pengguna");
     const item = document.createElement("div");
     item.className = "comment-item";
+    item.dataset.commentId = String(comment.id);
     const avatar = makeCommentAvatar(profile.avatar_url, authorName, "comment-avatar");
     const body = document.createElement("div");
     body.className = "comment-body";
@@ -1927,7 +2150,14 @@ async function loadComments() {
     replyButton.className = "comment-reply-btn";
     replyButton.textContent = "Balas";
     replyButton.addEventListener("click", () => setCommentReplyMode(comment.id, profile.username || authorName));
-    meta.append(date, replyButton);
+    const ownCommentLikes = commentLikes.filter(l => String(l.comment_id) === String(comment.id));
+    const likeButton = document.createElement("button");
+    likeButton.type = "button";
+    likeButton.className = "comment-like-btn" + (ownCommentLikes.some(l => l.user_id === currentUser?.id) ? " liked" : "");
+    likeButton.innerHTML = "👍 <span>" + ownCommentLikes.length + "</span>";
+    likeButton.setAttribute("aria-label", "Sukai komentar");
+    likeButton.addEventListener("click", () => toggleCommentLike("comment", comment.id, likeButton));
+    meta.append(date, replyButton, likeButton);
     if (currentUser?.id === comment.user_id) {
       const remove = document.createElement("button");
       remove.type = "button";
@@ -1966,6 +2196,14 @@ async function loadComments() {
         const replyDate = document.createElement("span");
         replyDate.textContent = reply.created_at ? new Date(reply.created_at).toLocaleString("id-ID") : "";
         replyMeta.append(replyDate);
+        const ownReplyLikes = replyLikes.filter(l => String(l.reply_id) === String(reply.id));
+        const replyLikeButton = document.createElement("button");
+        replyLikeButton.type = "button";
+        replyLikeButton.className = "comment-like-btn" + (ownReplyLikes.some(l => l.user_id === currentUser?.id) ? " liked" : "");
+        replyLikeButton.innerHTML = "👍 <span>" + ownReplyLikes.length + "</span>";
+        replyLikeButton.setAttribute("aria-label", "Sukai balasan");
+        replyLikeButton.addEventListener("click", () => toggleCommentLike("reply", reply.id, replyLikeButton));
+        replyMeta.append(replyLikeButton);
         if (currentUser?.id === reply.user_id) {
           const deleteReply = document.createElement("button");
           deleteReply.type = "button";
@@ -1978,10 +2216,11 @@ async function loadComments() {
         replyItem.append(replyAvatar, replyBody);
         replyList.append(replyItem);
       });
-      item.append(replyList);
+      body.append(replyList);
     }
     list.append(item);
   });
+  applyCommentThreadFocus();
   list.scrollTop = list.scrollHeight;
   await refreshCommentCount(postId);
 }
@@ -2036,7 +2275,9 @@ async function sendComment(event) {
     }
     if (result.error) throw result.error;
     input.value = "";
-    if (replyCommentId) cancelCommentReply();
+    if (replyCommentId) {
+      cancelCommentReply();
+    }
     status.textContent = replyCommentId ? "Balasan berhasil dikirim." : "Komentar berhasil dikirim.";
     await loadComments();
     await refreshCommentCount(postId);
