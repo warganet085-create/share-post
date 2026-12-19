@@ -1034,16 +1034,19 @@ function createVideoCard(post) {
   video.setAttribute("autoplay", "");
   video.setAttribute("aria-label", "Video postingan");
 video.addEventListener("ended", () => {
-  const nextVideo = video.closest(".video-post")
-    ?.nextElementSibling;
+  const currentPost = video.closest(".video-post");
+  const visiblePosts = Array.from(
+    document.querySelectorAll("#videoFeed .video-post:not([hidden])")
+  );
 
-  const nextPost = nextVideo?.classList.contains("video-post")
-    ? nextVideo
-    : document.querySelector(
-        `#videoFeed .video-post:not([hidden])`
-      );
+  const currentIndex = visiblePosts.indexOf(currentPost);
 
-  if (nextPost && nextPost !== video.closest(".video-post")) {
+  // Lanjut hanya ke video berikutnya dalam urutan feed.
+  // Jika sudah video terakhir, jangan kembali ke video paling atas.
+  const nextPost =
+    currentIndex >= 0 ? visiblePosts[currentIndex + 1] : null;
+
+  if (nextPost) {
     nextPost.scrollIntoView({
       behavior: "smooth",
       block: "start"
@@ -1355,6 +1358,31 @@ async function loadVideos() {
   feed.replaceChildren(fragment);
   filterVideoCategory(activeVideoCategory);
 
+  // Jika dibuka dari kartu Reels, posisikan video tujuan SEBELUM
+  // observer autoplay dipasang agar video terbaru tidak sempat diputar.
+  const requestedPostId = new URLSearchParams(window.location.search).get("post");
+  let requestedVideo = null;
+  if (requestedPostId) {
+    const selectedCard = Array.from(
+      feed.querySelectorAll(".video-post")
+    ).find(card => card.dataset.postId === requestedPostId);
+
+    if (selectedCard) {
+      document.querySelectorAll("#videoFeed video.video-main").forEach(video => {
+        video.pause();
+      });
+      selectedCard.scrollIntoView({ behavior: "instant", block: "start" });
+      requestedVideo = selectedCard.querySelector("video.video-main");
+    } else {
+      console.warn("Video Reels yang dipilih tidak ditemukan:", requestedPostId);
+    }
+  }
+
+  // Tunggu satu frame agar posisi scroll/layout sudah diterapkan sebelum autoplay.
+  if (requestedPostId && requestedVideo) {
+    await new Promise(resolve => requestAnimationFrame(resolve));
+  }
+
   // Reels: putar otomatis video yang paling banyak terlihat di layar.
   if (window.reelsPlaybackObserver) {
     window.reelsPlaybackObserver.disconnect();
@@ -1388,7 +1416,9 @@ async function loadVideos() {
     window.reelsPlaybackObserver.observe(card);
   });
 
-  window.scrollTo(0, previousScroll);
+  if (!requestedPostId) {
+    window.scrollTo(0, previousScroll);
+  }
 
   const batchSize = 6;
 
