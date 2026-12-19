@@ -1,54 +1,91 @@
+
 <!DOCTYPE html>
 <html lang="id">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="theme-color" content="#050505">
+
 <script id="sae-post-early-scroll-lock">
 /* Cegah browser menampilkan posisi gulir lama sebelum halaman Post siap. */
 (function () {
-  try { if ("scrollRestoration" in history) history.scrollRestoration = "manual"; } catch (e) {}
+  try {
+    if ("scrollRestoration" in history) {
+      history.scrollRestoration = "manual";
+    }
+  } catch (e) {}
+
   document.documentElement.classList.add("sae-opening-post");
+
   function showPostShell() {
-    try { window.scrollTo(0, 0); } catch (e) {}
+    try {
+      window.scrollTo(0, 0);
+    } catch (e) {}
+
     document.documentElement.scrollTop = 0;
-    if (document.body) document.body.scrollTop = 0;
+
+    if (document.body) {
+      document.body.scrollTop = 0;
+    }
+
     requestAnimationFrame(function () {
-      try { window.scrollTo(0, 0); } catch (e) {}
+      try {
+        window.scrollTo(0, 0);
+      } catch (e) {}
+
       document.documentElement.classList.remove("sae-opening-post");
     });
   }
-  /* Tampilkan kerangka halaman segera setelah HTML siap; jangan tunggu Supabase. */
+
   if (document.readyState === "loading") {
-    document.addEventListener("DOMContentLoaded", showPostShell, { once: true });
+    document.addEventListener("DOMContentLoaded", showPostShell, {
+      once: true
+    });
   } else {
     showPostShell();
   }
+
   window.addEventListener("pageshow", function () {
     showPostShell();
   });
-  /* Pengaman jika event DOMContentLoaded tertunda/gagal. */
+
   setTimeout(showPostShell, 1200);
 })();
 </script>
+
 <style id="sae-post-opening-visibility">
-html.sae-opening-post body { visibility: hidden !important; }
+html.sae-opening-post body {
+  visibility: hidden !important;
+}
 </style>
+
 <title>SAE</title>
+
 <link rel="stylesheet" href="index.css">
+
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-<script src="follow.js"></script>
+<script src="follow.js?v=20261219-2"></script>
 <script src="paid-ads.js"></script>
 <script src="hashtag.js"></script>
 
 <link rel="stylesheet" href="index-layout.css">
+
 <style id="sae-reels-after-posts-loading">
 /* Jangan tampilkan Reels sebelum feed selesai dimuat. */
-#reelsSection { display: none !important; }
-#reelsSection.sae-ready { display: block !important; }
+#reelsSection {
+  display: none !important;
+}
+
+#reelsSection.sae-ready {
+  display: block !important;
+}
+
 /* Hilangkan tulisan pemuatan Story; tombol tambah Story tetap terlihat. */
-#storyList .story-loading { display: none !important; }
+#storyList .story-loading {
+  display: none !important;
+}
 </style>
+
 
 <style id="sae-disable-feed-scroll-anchoring">
 /* Mencegah browser mempertahankan posisi Reels saat postingan disisipkan sebelum Reels. */
