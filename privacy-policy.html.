@@ -1,0 +1,190 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#050505">
+  <title>Privacy Policy - SAE Media</title>
+
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      padding: 20px;
+      background: #050505;
+      color: #eeeeee;
+      font-family: Arial, sans-serif;
+      line-height: 1.8;
+    }
+
+    .container {
+      max-width: 850px;
+      margin: 30px auto;
+      padding: 28px;
+      background: #101010;
+      border: 1px solid #292929;
+      border-radius: 14px;
+    }
+
+    h1, h2 {
+      color: #ffc400;
+    }
+
+    h1 {
+      text-align: center;
+    }
+
+    a {
+      color: #ffc400;
+      overflow-wrap: anywhere;
+    }
+
+    .updated {
+      color: #999;
+      text-align: center;
+      font-size: 14px;
+    }
+
+    footer {
+      margin-top: 35px;
+      padding-top: 20px;
+      border-top: 1px solid #292929;
+      color: #999;
+      text-align: center;
+    }
+  </style>
+</head>
+
+<body>
+<div class="container">
+
+  <h1>Privacy Policy</h1>
+  <p class="updated">SAE Media</p>
+  <p class="updated">Terakhir diperbarui: 20 Desember 2026</p>
+
+  <h2>1. Pendahuluan</h2>
+  <p>
+    Selamat datang di SAE Media. Kami menghargai privasi pengguna
+    dan berkomitmen untuk menjelaskan bagaimana informasi pribadi
+    dikumpulkan, digunakan, disimpan, dan dilindungi ketika Anda
+    menggunakan platform SAE.
+  </p>
+
+  <h2>2. Informasi yang Kami Kumpulkan</h2>
+  <p>Dalam penggunaan layanan SAE, informasi yang dapat kami kumpulkan meliputi:</p>
+  <ul>
+    <li>Informasi akun seperti alamat email, nama, dan username.</li>
+    <li>Informasi profil seperti foto profil dan deskripsi pengguna.</li>
+    <li>Konten yang Anda unggah, termasuk postingan, foto, video, dan cerita.</li>
+    <li>Aktivitas seperti mengikuti pengguna, menyukai, berkomentar, dan membagikan konten.</li>
+    <li>Informasi notifikasi dan aktivitas akun.</li>
+    <li>Informasi teknis yang diperlukan untuk menjalankan dan mengamankan layanan.</li>
+    <li>Informasi transaksi, saldo, dan dokumen pendukung pembayaran atau penarikan dana apabila Anda menggunakan fitur keuangan SAE.</li>
+  </ul>
+
+  <h2>3. Bagaimana Kami Menggunakan Informasi</h2>
+  <p>Informasi pengguna dapat digunakan untuk:</p>
+  <ul>
+    <li>Membuat dan mengelola akun pengguna.</li>
+    <li>Memproses pendaftaran dan autentikasi akun.</li>
+    <li>Mengirim email verifikasi dan pemulihan password.</li>
+    <li>Menampilkan postingan dan konten sesuai fitur platform.</li>
+    <li>Menyediakan fitur sosial seperti mengikuti, menyukai, dan komentar.</li>
+    <li>Mengelola notifikasi dan aktivitas pengguna.</li>
+    <li>Mengelola fitur promosi, dompet, dan transaksi jika digunakan.</li>
+    <li>Menjaga keamanan serta mencegah penyalahgunaan layanan.</li>
+  </ul>
+
+  <h2>4. Konten dan Informasi Publik</h2>
+  <p>
+    Konten yang Anda unggah ke SAE dapat ditampilkan kepada pengguna
+    lain sesuai pengaturan dan fitur yang tersedia di platform.
+    Jangan mengunggah informasi pribadi atau konten yang tidak ingin
+    Anda bagikan kepada pengguna lain.
+  </p>
+
+  <h2>5. Penyedia Layanan Pihak Ketiga</h2>
+  <p>
+    SAE dapat menggunakan penyedia layanan pihak ketiga untuk
+    mendukung operasional platform, termasuk:
+  </p>
+  <ul>
+    <li>Supabase untuk layanan backend, autentikasi, database, dan penyimpanan data.</li>
+    <li>Mailjet untuk pengiriman email layanan seperti verifikasi akun dan pemulihan password, apabila layanan tersebut telah diaktifkan.</li>
+  </ul>
+  <p>
+    Penyedia layanan tersebut dapat memproses informasi yang diperlukan
+    untuk menjalankan fungsi layanan mereka sesuai ketentuan masing-masing.
+  </p>
+
+  <h2>6. Penyimpanan dan Keamanan Data</h2>
+  <p>
+    Kami berupaya menjaga informasi pengguna dengan langkah-langkah
+    keamanan yang wajar untuk membantu mencegah akses, perubahan,
+    pengungkapan, atau penggunaan tanpa izin.
+  </p>
+  <p>
+    Namun, tidak ada sistem penyimpanan atau transmisi data melalui
+    internet yang dapat dijamin sepenuhnya aman.
+  </p>
+
+  <h2>7. Penyimpanan dan Penghapusan Informasi</h2>
+  <p>
+    Informasi dapat disimpan selama diperlukan untuk menyediakan
+    layanan, memenuhi kewajiban hukum, menyelesaikan transaksi,
+    dan menjaga keamanan platform.
+  </p>
+  <p>
+    Untuk mengajukan permintaan akses, koreksi, atau penghapusan
+    informasi pribadi, pengguna dapat menghubungi kami melalui
+    alamat email dukungan yang tercantum di bawah.
+  </p>
+  <p>
+    Permintaan akan ditinjau dan diproses sesuai ketentuan hukum
+    yang berlaku serta kewajiban penyimpanan data yang relevan.
+  </p>
+
+  <h2>8. Privasi Anak</h2>
+  <p>
+    SAE tidak ditujukan untuk digunakan oleh anak-anak yang belum
+    memenuhi persyaratan usia minimum berdasarkan hukum yang berlaku.
+    Jika kami mengetahui bahwa informasi pribadi dikumpulkan dari
+    anak yang tidak memenuhi persyaratan tersebut, kami akan meninjau
+    informasi tersebut dan mengambil tindakan yang sesuai.
+  </p>
+
+  <h2>9. Perubahan Privacy Policy</h2>
+  <p>
+    Kami dapat memperbarui kebijakan privasi ini dari waktu ke waktu
+    untuk menyesuaikan perubahan layanan, fitur, atau ketentuan hukum.
+    Perubahan akan dipublikasikan pada halaman ini.
+  </p>
+
+  <h2>10. Hubungi Kami</h2>
+  <p>
+    Jika Anda memiliki pertanyaan, keluhan, atau permintaan terkait
+    privasi dan informasi pribadi, silakan hubungi:
+  </p>
+  <p>
+    <strong>SAE Media</strong><br>
+    Email:
+    <a href="mailto:support@saemedia.web.id">
+      support@saemedia.web.id
+    </a><br>
+    Website:
+    <a href="https://saemedia.web.id">
+      https://saemedia.web.id
+    </a>
+  </p>
+
+  <footer>
+    &copy; 2026 SAE Media. All rights reserved.
+  </footer>
+
+</div>
+</body>
+</html>
