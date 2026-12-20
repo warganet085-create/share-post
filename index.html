@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="id">
 <head>
@@ -85,7 +84,6 @@ html.sae-opening-post body {
   display: none !important;
 }
 </style>
-
 
 <style id="sae-disable-feed-scroll-anchoring">
 /* Mencegah browser mempertahankan posisi Reels saat postingan disisipkan sebelum Reels. */
@@ -214,9 +212,44 @@ html, body, .app, #feed {
  .bottom-nav.sae-capsule-nav .nav-create .nav-create-btn{width:32px!important;height:32px!important;min-width:32px!important;min-height:32px!important}
 }
 </style>
+
+<style id="sae-welcome-overlay-style">
+#saeWelcomeOverlay{
+  position:fixed;inset:0;z-index:2000;display:flex;align-items:center;justify-content:center;
+  box-sizing:border-box;padding:28px 22px calc(28px + env(safe-area-inset-bottom));
+  background:transparent;backdrop-filter:none;-webkit-backdrop-filter:none;
+  opacity:1;visibility:visible;transition:opacity .35s ease,visibility .35s ease;
+}
+#saeWelcomeOverlay.sae-welcome-hidden{opacity:0;visibility:hidden;pointer-events:none}
+.sae-welcome-content{width:min(100%,390px);display:flex;flex-direction:column;align-items:center;text-align:center;gap:0;}
+.sae-welcome-logo-wrap{position:relative;width:min(64vw,245px);aspect-ratio:1;display:grid;place-items:center;margin:0 auto 22px;animation:saeLogoFloat 4.2s ease-in-out infinite;}
+.sae-welcome-logo-wrap:before{content:"";position:absolute;inset:9%;border-radius:50%;background:rgba(255,196,0,.18);filter:blur(25px);z-index:-1;}
+.sae-welcome-logo{display:block;width:100%;height:100%;object-fit:contain;filter:drop-shadow(0 10px 18px rgba(0,0,0,.85)) drop-shadow(0 0 13px rgba(255,196,0,.48));}
+.sae-welcome-title{margin:0;color:#fff;font-size:clamp(25px,7vw,34px);line-height:1.15;font-weight:850;letter-spacing:.1px;text-shadow:0 3px 12px #000,0 0 12px rgba(255,196,0,.28)}
+.sae-welcome-subtitle{margin:8px 0 25px;color:#ffc400;font-size:15px;font-weight:800;letter-spacing:1.4px;text-shadow:0 2px 8px #000}
+.sae-welcome-button{min-width:190px;min-height:48px;padding:10px 25px;border:1.5px solid #ffd43b;border-radius:999px;background:linear-gradient(145deg,#252015,#050505 65%);color:#fff;font-size:16px;font-weight:800;letter-spacing:.2px;box-shadow:0 0 0 3px rgba(255,196,0,.12),0 7px 22px rgba(0,0,0,.6),inset 0 1px 8px rgba(255,196,0,.18);cursor:pointer;-webkit-tap-highlight-color:transparent}
+.sae-welcome-button:active{transform:scale(.97)}
+.sae-welcome-button span{color:#ffc400;margin-left:8px;font-size:19px}
+@keyframes saeLogoFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-9px)}}
+@media(max-height:650px){.sae-welcome-logo-wrap{width:min(48vw,180px);margin-bottom:13px}.sae-welcome-subtitle{margin-bottom:17px}}
+@media(prefers-reduced-motion:reduce){.sae-welcome-logo-wrap{animation:none}#saeWelcomeOverlay{transition:none}}
+</style>
+
 </head>
 
 <body>
+
+<div id="saeWelcomeOverlay" role="dialog" aria-modal="true" aria-label="Selamat datang di SAE">
+  <div class="sae-welcome-content">
+    <div class="sae-welcome-logo-wrap">
+      <img class="sae-welcome-logo" src="sae-logo-bulat.png" alt="Logo SAE Share Post">
+    </div>
+    <h1 class="sae-welcome-title">Selamat Datang</h1>
+    <p class="sae-welcome-subtitle">DI SHARE POST</p>
+    <button class="sae-welcome-button" type="button" onclick="saeOpenAuthFromWelcome()">Daftar/Login <span>›</span></button>
+  </div>
+</div>
+
 <div class="app">
 
 <header class="header">
@@ -1476,12 +1509,23 @@ function selectAuthMode(mode) {
 
   
 function setAuthStatus(message) { document.getElementById("authStatus").textContent = message; }
+function saeHideWelcome() {
+  const welcome = document.getElementById("saeWelcomeOverlay");
+  if (welcome) welcome.classList.add("sae-welcome-hidden");
+}
+function saeOpenAuthFromWelcome() {
+  saeHideWelcome();
+  openAuth();
+}
 function openAuth() {
   document.getElementById("authOverlay").classList.add("show");
   selectAuthMode("");
   setAuthStatus(currentUser ? "Sedang masuk sebagai " + currentUser.email : "");
 }
-function closeAuth() { document.getElementById("authOverlay").classList.remove("show"); }
+function closeAuth() {
+  document.getElementById("authOverlay").classList.remove("show");
+  saeHideWelcome();
+}
 function authOutsideClose(event) { if (event.target.id === "authOverlay") closeAuth(); }
 
 /* SIMPAN POSTINGAN SUPABASE */
@@ -1783,6 +1827,49 @@ function resetMedia() {
   selectedFile = null; document.getElementById("mediaInput").value = ""; resetPreview();
 }
 
+/* BUAT THUMBNAIL DARI FRAME VIDEO - DIPROSES DI PERANGKAT */
+async function createVideoThumbnail(file) {
+  const objectUrl = URL.createObjectURL(file);
+  const video = document.createElement("video");
+  video.preload = "metadata";
+  video.muted = true;
+  video.playsInline = true;
+
+  try {
+    await new Promise((resolve, reject) => {
+      video.onloadedmetadata = resolve;
+      video.onerror = () => reject(new Error("Video tidak dapat dibaca untuk membuat sampul."));
+      video.src = objectUrl;
+    });
+
+    const seekTo = Math.min(1, Math.max(0, (video.duration || 0) * 0.1));
+    await new Promise((resolve, reject) => {
+      video.onseeked = resolve;
+      video.onerror = () => reject(new Error("Frame video tidak dapat dibaca."));
+      try { video.currentTime = seekTo; } catch (error) { reject(error); }
+    });
+
+    const sourceWidth = video.videoWidth || 640;
+    const sourceHeight = video.videoHeight || 360;
+    const scale = Math.min(1, 640 / Math.max(sourceWidth, sourceHeight));
+    const canvas = document.createElement("canvas");
+    canvas.width = Math.max(1, Math.round(sourceWidth * scale));
+    canvas.height = Math.max(1, Math.round(sourceHeight * scale));
+    const context = canvas.getContext("2d");
+    if (!context) throw new Error("Browser tidak mendukung pembuatan gambar sampul.");
+    context.drawImage(video, 0, 0, canvas.width, canvas.height);
+
+    const blob = await new Promise(resolve => canvas.toBlob(resolve, "image/jpeg", 0.72));
+    if (!blob) throw new Error("Gambar sampul video gagal dibuat.");
+    return blob;
+  } finally {
+    video.pause();
+    video.removeAttribute("src");
+    video.load();
+    URL.revokeObjectURL(objectUrl);
+  }
+}
+
 /* PUBLIKASIKAN POSTINGAN */
 async function publishPost() {
   if (!supabaseClient) { alert("Supabase belum terhubung."); return; }
@@ -1796,6 +1883,7 @@ async function publishPost() {
   const publishButton = document.getElementById("publishButton");
   publishButton.disabled = true; publishButton.textContent = "Mengunggah...";
   let mediaUrl = null;
+  let thumbnailUrl = null;
   const mediaType = selectedType === "foto" ? "image" : selectedType === "video" ? "video" : null;
   try {
     if (selectedFile) {
@@ -1806,6 +1894,21 @@ async function publishPost() {
       if (uploadError) throw uploadError;
       const { data: publicData } = supabaseClient.storage.from(STORAGE_BUCKET).getPublicUrl(filePath);
       mediaUrl = publicData.publicUrl;
+
+      // Sampul dibuat dari file lokal, bukan dengan mengunduh ulang video dari Storage.
+      if (mediaType === "video") {
+        const thumbnailBlob = await createVideoThumbnail(selectedFile);
+        const thumbnailPath = currentUser.id + "/thumbnails/" + Date.now() + "-" + crypto.randomUUID() + ".jpg";
+        const { error: thumbnailError } = await supabaseClient.storage.from(STORAGE_BUCKET)
+          .upload(thumbnailPath, thumbnailBlob, {
+            cacheControl: "31536000",
+            upsert: false,
+            contentType: "image/jpeg"
+          });
+        if (thumbnailError) throw thumbnailError;
+        const { data: thumbnailPublicData } = supabaseClient.storage.from(STORAGE_BUCKET).getPublicUrl(thumbnailPath);
+        thumbnailUrl = thumbnailPublicData.publicUrl;
+      }
     }
     const { data: userProfile, error: profileError } = await supabaseClient.from("profiles")
       .select("username, full_name, avatar_url").eq("id", currentUser.id).maybeSingle();
@@ -1816,6 +1919,7 @@ async function publishPost() {
   user_id: currentUser.id, author_name: displayName,
   avatar_url: userProfile?.avatar_url || null, content: caption || null,
   media_url: mediaUrl, media_type: mediaType,
+  thumbnail_url: thumbnailUrl,
   category: category
 };
     const { data, error } = await supabaseClient.from("posts").insert(payload).select().single();
@@ -2039,7 +2143,11 @@ if (post.content) {
     image.src = post.media_url; image.alt = "Foto postingan"; image.style.cursor = "pointer"; article.append(image);
   } else if (post.media_url && post.media_type === "video") {
     const video = document.createElement("video"); video.className = "post-media";
-    video.src = post.media_url; video.controls = true; video.playsInline = true; article.append(video);
+    video.src = post.media_url;
+    video.controls = true;
+    video.playsInline = true;
+    video.preload = "none";
+    article.append(video);
   }
   const icons = actionIconsHTML(); const actions = document.createElement("div"); actions.className = "actions";
   const like = document.createElement("button"); like.type = "button"; like.innerHTML = icons.heart + "<span>0 Like</span>"; like.onclick = () => likePost(like);
@@ -2124,7 +2232,7 @@ async function deletePost(postId) {
   const card = document.querySelector('.post-card[data-post-id="' + postId + '"]');
   try {
     const { data: post, error: fetchError } = await supabaseClient.from("posts")
-      .select("id,user_id,media_url").eq("id", postId).eq("user_id", currentUser.id).single();
+      .select("id,user_id,media_url,thumbnail_url").eq("id", postId).eq("user_id", currentUser.id).single();
     if (fetchError) throw fetchError;
     if (!post) throw new Error("Postingan tidak ditemukan.");
     const { data: deleted, error: deleteError } = await supabaseClient.from("posts")
@@ -2132,20 +2240,28 @@ async function deletePost(postId) {
     if (deleteError) throw deleteError;
     if (!deleted || deleted.length === 0) throw new Error("Postingan tidak berhasil dihapus.");
     let storageWarning = "";
-    if (post.media_url) {
+    const storagePaths = [];
+    const marker = "/storage/v1/object/public/" + STORAGE_BUCKET + "/";
+    for (const mediaValue of [post.media_url, post.thumbnail_url]) {
+      if (!mediaValue) continue;
       try {
-        const marker = "/storage/v1/object/public/" + STORAGE_BUCKET + "/";
-        const url = new URL(post.media_url); const markerIndex = url.pathname.indexOf(marker);
+        const url = new URL(mediaValue);
+        const markerIndex = url.pathname.indexOf(marker);
         if (markerIndex !== -1) {
           const filePath = decodeURIComponent(url.pathname.substring(markerIndex + marker.length));
-          if (filePath.startsWith(currentUser.id + "/")) {
-            const { error: storageError } = await supabaseClient.storage.from(STORAGE_BUCKET).remove([filePath]);
-            if (storageError) throw storageError;
-          }
+          if (filePath.startsWith(currentUser.id + "/")) storagePaths.push(filePath);
         }
+      } catch (urlError) {
+        console.warn("URL media tidak valid saat menghapus:", urlError);
+      }
+    }
+    if (storagePaths.length) {
+      try {
+        const { error: storageError } = await supabaseClient.storage.from(STORAGE_BUCKET).remove([...new Set(storagePaths)]);
+        if (storageError) throw storageError;
       } catch (storageError) {
-        console.error("Gagal menghapus file media:", storageError);
-        storageWarning = "\nNamun file foto/video di penyimpanan belum berhasil dihapus.";
+        console.error("Gagal menghapus file media/sampul:", storageError);
+        storageWarning = "\nNamun file media atau sampul di penyimpanan belum berhasil dihapus.";
       }
     }
     if (card) card.remove();
@@ -2188,7 +2304,7 @@ async function loadReels() {
   if (uploadCard) list.append(uploadCard);
 
   const { data, error } = await supabaseClient.from("posts")
-    .select("id,user_id,author_name,avatar_url,media_url,media_type,created_at")
+    .select("id,user_id,author_name,avatar_url,media_url,thumbnail_url,media_type,created_at")
     .eq("media_type", "video")
     .order("created_at", { ascending: false })
     .limit(12);
@@ -2232,37 +2348,30 @@ async function loadReels() {
 
     const mediaBox = document.createElement("span");
     mediaBox.className = "reel-media";
-    const video = document.createElement("video");
-    video.muted = true;
-    video.loop = false;
-    video.playsInline = true;
-    // Di halaman index hanya tampil cuplikan maksimal 5 detik.
-    // Video penuh tetap dibuka melalui video.html saat kartu diklik.
-    video.preload = "none";
-    video.dataset.src = reel.media_url;
-    video.dataset.previewStarted = "false";
-    video.dataset.previewDone = "false";
-    video.addEventListener("timeupdate", () => {
-      if (video.currentTime >= 5) {
-        video.pause();
-        video.dataset.previewDone = "true";
-      }
-    });
-    video.addEventListener("ended", () => {
-      video.dataset.previewDone = "true";
-    });
-    video.setAttribute("aria-hidden", "true");
-    mediaBox.append(video);
+
+    // Sampul berasal dari frame video, bukan foto profil.
+    // Elemen video tidak dibuat di kartu Reels agar video tidak terunduh sebelum tombol Play ditekan.
+    const cover = document.createElement("img");
+    cover.className = "reel-cover";
+    if (reel.thumbnail_url) cover.src = reel.thumbnail_url;
+    cover.alt = "Cuplikan video Reels";
+    cover.loading = "lazy";
+    cover.decoding = "async";
+    cover.style.cssText = "position:absolute;inset:0;width:100%;height:100%;object-fit:cover;filter:brightness(.72);background:#171717;";
+    mediaBox.append(cover);
 
     const play = document.createElement("span");
     play.className = "reel-play";
     play.textContent = "▶";
+    play.setAttribute("aria-hidden", "true");
     mediaBox.append(play);
 
     const avatar = document.createElement("img");
     avatar.className = "reel-avatar";
     avatar.src = profile?.avatar_url || reel.avatar_url || "https://www.gravatar.com/avatar/?d=mp";
     avatar.alt = "";
+    avatar.loading = "lazy";
+    avatar.decoding = "async";
 
     const name = document.createElement("strong");
     name.className = "reel-name";
@@ -2271,38 +2380,6 @@ async function loadReels() {
     card.append(mediaBox, avatar, name);
     list.append(card);
 
-    // Satu observer bersama untuk semua kartu; video baru dimuat saat terlihat.
-    if ("IntersectionObserver" in window) {
-      if (!window.saeReelObserver) {
-        window.saeReelObserver = new IntersectionObserver(entries => {
-          entries.forEach(entry => {
-            const targetVideo = entry.target.querySelector("video");
-            if (!targetVideo) return;
-            if (entry.isIntersecting) {
-              if (targetVideo.dataset.previewDone === "true") return;
-              if (!targetVideo.src && targetVideo.dataset.src) {
-                targetVideo.src = targetVideo.dataset.src;
-                targetVideo.load();
-              }
-              if (targetVideo.dataset.previewStarted !== "true") {
-                targetVideo.dataset.previewStarted = "true";
-                targetVideo.play().catch(() => {
-                  // Jika autoplay ditolak browser, jangan paksa pemutaran.
-                  targetVideo.dataset.previewStarted = "false";
-                });
-              }
-            } else {
-              targetVideo.pause();
-            }
-          });
-        }, { threshold: 0.55 });
-      }
-      window.saeReelObserver.observe(card);
-    } else {
-      // Fallback tanpa IntersectionObserver: muat cuplikan saat kartu dibuat.
-      video.src = video.dataset.src;
-      video.play().catch(() => {});
-    }
   });
 }
 
@@ -3242,69 +3319,4 @@ if (document.readyState === "loading") {
     const overlay = document.getElementById("commentOverlay");
     if (!overlay || !overlay.classList.contains("show") || !window.visualViewport) return;
     const viewport = window.visualViewport;
-    overlay.style.top = Math.max(0, viewport.offsetTop) + "px";
-    overlay.style.height = viewport.height + "px";
-  }
-  if (window.visualViewport) {
-    window.visualViewport.addEventListener("resize", syncIndexCommentViewport);
-    window.visualViewport.addEventListener("scroll", syncIndexCommentViewport);
-  }
-  window.addEventListener("orientationchange", () => setTimeout(syncIndexCommentViewport, 120));
-  const originalOpenComments = window.openComments;
-  if (typeof originalOpenComments === "function") {
-    window.openComments = function () {
-      const result = originalOpenComments.apply(this, arguments);
-      requestAnimationFrame(syncIndexCommentViewport);
-      return result;
-    };
-  }
-  const originalCloseComments = window.closeComments;
-  if (typeof originalCloseComments === "function") {
-    window.closeComments = function () {
-      const result = originalCloseComments.apply(this, arguments);
-      const overlay = document.getElementById("commentOverlay");
-      if (overlay) {
-        overlay.style.removeProperty("top");
-        overlay.style.removeProperty("height");
-      }
-      return result;
-    };
-  }
-})();
-</script>
-
-<script id="sae-post-top-navigation-fix-v2">
-/* Reset posisi scroll ketika halaman Post dibuka dari halaman mana pun. */
-(function () {
-  if ("scrollRestoration" in window.history) {
-    window.history.scrollRestoration = "manual";
-  }
-
-  function resetTop() {
-    if (typeof window.saeResetPostScrollTop === "function") {
-      window.saeResetPostScrollTop();
-      return;
-    }
-    const scrolling = document.scrollingElement || document.documentElement;
-    if (scrolling) scrolling.scrollTop = 0;
-    document.documentElement.scrollTop = 0;
-    document.body.scrollTop = 0;
-    window.scrollTo(0, 0);
-  }
-
-  window.addEventListener("pageshow", function () {
-    resetTop();
-    requestAnimationFrame(resetTop);
-    setTimeout(resetTop, 100);
-    setTimeout(resetTop, 400);
-  });
-
-  window.addEventListener("load", function () {
-    resetTop();
-    requestAnimationFrame(resetTop);
-  });
-})();
-</script>
-
-</body>
-</html>
+    overlay.style.top = Math.max(0, viewport.off
