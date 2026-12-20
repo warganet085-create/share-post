@@ -239,13 +239,13 @@ html, body, .app, #feed {
 
 <body>
 
-<div id="saeWelcomeOverlay" role="dialog" aria-modal="true" aria-label="Selamat datang di SAE">
+<div id="saeWelcomeOverlay" class="sae-welcome-hidden" role="dialog" aria-modal="true" aria-label="Selamat datang di SAE">
   <div class="sae-welcome-content">
     <div class="sae-welcome-logo-wrap">
       <img class="sae-welcome-logo" src="sae-logo-bulat1.png" alt="Logo SAE Share Post">
     </div>
     <h1 class="sae-welcome-title">Selamat Datang</h1>
-    <p class="sae-welcome-subtitle">DI SHARE POST</p>
+    <p class="sae-welcome-subtitle">S-A-E</p>
     <button class="sae-welcome-button" type="button" onclick="saeOpenAuthFromWelcome()">Daftar/Login <span>›</span></button>
   </div>
 </div>
@@ -1145,6 +1145,7 @@ followManager.bind(followButton, profile.id, referralCode);
 /* INISIALISASI SUPABASE */
 async function initSupabase() {
   if (!window.supabase) {
+    saeShowWelcome();
     alert("Library Supabase gagal dimuat. Periksa koneksi internet.");
     return;
   }
@@ -1183,6 +1184,13 @@ if (error) throw error;
 
 currentUser = data.session?.user || null;
 
+// Tampilkan sambutan hanya jika sesi login memang tidak ada.
+if (currentUser) {
+  saeHideWelcome();
+} else {
+  saeShowWelcome();
+}
+
 updateAccountButton();
 
 // Jangan menahan tampilan feed karena badge/notifikasi sedang dimuat.
@@ -1192,6 +1200,13 @@ void subscribeToNotifications();
 
 supabaseClient.auth.onAuthStateChange((event, session) => {
   currentUser = session?.user || null;
+
+  // Sinkronkan sambutan setiap login, logout, atau pemulihan sesi.
+  if (currentUser) {
+    saeHideWelcome();
+  } else {
+    saeShowWelcome();
+  }
 
   updateAccountButton();
 
@@ -1476,6 +1491,7 @@ async function signUp() {
   if (error) return setAuthStatus(error.message);
   if (data.session) {
     currentUser = data.user;
+    saeHideWelcome();
     updateAccountButton();
     await loadPosts();
     document.getElementById("reelsSection")?.classList.add("sae-ready");
@@ -1493,6 +1509,7 @@ async function signOut() {
   const { error } = await supabaseClient.auth.signOut();
   if (error) { alert("Gagal keluar: " + error.message); return; }
   currentUser = null;
+  saeShowWelcome();
   updateAccountButton();
   await refreshAllLikeStates();
   await refreshAllFollowStates();
@@ -1512,6 +1529,10 @@ function setAuthStatus(message) { document.getElementById("authStatus").textCont
 function saeHideWelcome() {
   const welcome = document.getElementById("saeWelcomeOverlay");
   if (welcome) welcome.classList.add("sae-welcome-hidden");
+}
+function saeShowWelcome() {
+  const welcome = document.getElementById("saeWelcomeOverlay");
+  if (welcome) welcome.classList.remove("sae-welcome-hidden");
 }
 function saeOpenAuthFromWelcome() {
   saeHideWelcome();
@@ -3309,7 +3330,7 @@ if (document.readyState === "loading") {
 } else {
   startSharePost();
 }
-  
+
 </script>
 
 <script>
@@ -3318,5 +3339,19 @@ if (document.readyState === "loading") {
   function syncIndexCommentViewport() {
     const overlay = document.getElementById("commentOverlay");
     if (!overlay || !overlay.classList.contains("show") || !window.visualViewport) return;
+
     const viewport = window.visualViewport;
-    overlay.style.top = Math.max(0, viewport.off
+  }
+
+  if (window.visualViewport) {
+    window.visualViewport.addEventListener("resize", syncIndexCommentViewport);
+    window.visualViewport.addEventListener("scroll", syncIndexCommentViewport);
+  }
+
+  document.addEventListener("DOMContentLoaded", syncIndexCommentViewport);
+  syncIndexCommentViewport();
+})();
+</script>
+
+</body>
+</html>
