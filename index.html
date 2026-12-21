@@ -1460,20 +1460,46 @@ async function signIn() {
   }
 
   // =====================================
-  // LOGIN PENGGUNA BIASA
+  // LOGIN PENGGUNA BIASA — MASUK CEPAT
   // =====================================
 
   updateAccountButton();
+  saeHideWelcome();
 
-  await loadPosts();
-    document.getElementById("reelsSection")?.classList.add("sae-ready");
-  await loadReels();
-  await loadStories();
-  await refreshAllLikeStates();
-  await refreshAllFollowStates();
-
+  // Jangan menunggu feed, Reels, Story, Like, dan Follow selesai
+  // sebelum menutup panel login. Pemeriksaan keamanan akun di atas
+  // tetap wajib selesai terlebih dahulu.
   setAuthStatus("Berhasil masuk.");
-  setTimeout(closeAuth, 700);
+  closeAuth();
+
+  // Muat konten setelah pengguna berhasil masuk.
+  // Semua tugas yang tidak saling bergantung berjalan bersamaan.
+  const loginFeedTask = loadPosts()
+    .then(() => {
+      document.getElementById("reelsSection")?.classList.add("sae-ready");
+    })
+    .catch(error => {
+      console.error("Gagal memuat postingan setelah login:", error);
+    });
+
+  const loginBackgroundTasks = [
+    loginFeedTask,
+    loadReels(),
+    loadStories(),
+    refreshAllLikeStates(),
+    refreshAllFollowStates()
+  ];
+
+  void Promise.allSettled(loginBackgroundTasks).then(results => {
+    results.forEach((result, index) => {
+      if (result.status === "rejected") {
+        console.error(
+          "Pemuatan latar belakang setelah login ke-" + (index + 1) + " gagal:",
+          result.reason
+        );
+      }
+    });
+  });
 }
 
   
