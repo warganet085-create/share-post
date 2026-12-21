@@ -120,43 +120,52 @@
 .bottom-nav.sae-capsule-nav{display:none!important}
 .video-comment-dock{
   position:fixed;left:0;right:0;bottom:0;z-index:9999;
-  box-sizing:border-box;width:100%;min-height:64px;
-  display:flex;align-items:center;gap:10px;
-  padding:9px 12px calc(9px + env(safe-area-inset-bottom));
+  box-sizing:border-box;width:100%;min-height:56px;
+  display:flex;align-items:center;gap:9px;
+  padding:6px 12px calc(6px + env(safe-area-inset-bottom));
   background:#101010;border-top:1px solid #292929;
   box-shadow:0 -4px 16px rgba(0,0,0,.28);
 }
-.video-comment-actions{display:flex;align-items:center;gap:9px;flex:0 0 auto}
-.video-comment-tool{display:grid;place-items:center;width:23px;height:28px;color:#cfcfcf;font-size:18px}
+.video-comment-actions{display:flex;align-items:center;flex:0 0 auto}
 .video-comment-launcher{
-  box-sizing:border-box;min-width:0;flex:1;height:42px;
-  padding:0 15px;border:1px solid #353535;border-radius:22px;
-  outline:none;background:#191919;color:#fff;font-size:13px;
+  box-sizing:border-box;min-width:0;flex:1;height:38px;
+  padding:0 18px;border:1px solid #454545;border-radius:22px;
+  outline:none;background:#191919;color:#fff;font-size:14px;
+  box-shadow:inset 0 1px 2px rgba(255,255,255,.035);
 }
 .video-comment-launcher::placeholder{color:#999}
 .video-comment-launcher:focus{border-color:#ffc400}
-.video-comment-emoji,.video-comment-launch{
-  flex:0 0 auto;width:28px;height:30px;padding:0;border:0;
-  display:grid;place-items:center;background:transparent;cursor:pointer;
-}
-.video-comment-emoji{font-size:18px}
 .video-comment-launch{
-  display:none;width:25px;height:30px;border-radius:0;
-  color:#ffc400;font-size:20px;font-weight:700;
+  display:none;flex:0 0 auto;width:34px;height:34px;padding:0;
+  border:0;border-radius:50%;place-items:center;
+  background:#ffc400;color:#111;cursor:pointer;
+  font-size:19px;font-weight:700;
 }
 .video-comment-dock.is-writing .video-comment-launch{display:grid}
-body{padding-bottom:calc(78px + env(safe-area-inset-bottom))}
-.comment-panel{padding-bottom:calc(82px + env(safe-area-inset-bottom))!important}
+body{padding-bottom:calc(68px + env(safe-area-inset-bottom))}
+.comment-panel{padding-bottom:calc(72px + env(safe-area-inset-bottom))!important}
 @media(max-width:360px){
- .video-comment-dock{gap:5px;padding-left:8px;padding-right:8px}
- .video-comment-actions{gap:6px}
- .video-comment-tool{width:20px;font-size:17px}
- .video-comment-launcher{font-size:12px;padding:0 11px}
- .video-comment-emoji{width:25px}
- .video-comment-launch{width:23px}
+ .video-comment-dock{gap:7px;padding-left:9px;padding-right:9px}
+ .video-comment-launcher{height:36px;font-size:13px;padding:0 14px}
+ .video-comment-launch{width:32px;height:32px}
 }
+/* Saat bottom sheet komentar terbuka, sembunyikan dock bawah agar tidak ada dua input. */
+body.comment-sheet-open .video-comment-dock{display:none!important}
+body.comment-sheet-open{padding-bottom:0!important}
 </style>
 
+<style id="sae-collapsible-comment-replies">
+.comment-replies[hidden]{display:none!important}
+.comment-replies-toggle{
+  display:inline-flex!important;align-items:center!important;
+  margin:6px 0 0 3px!important;padding:0!important;
+  border:0!important;background:transparent!important;
+  color:#aaa!important;font-size:11px!important;
+  line-height:1.3!important;font-weight:700!important;
+  cursor:pointer!important;
+}
+.comment-replies-toggle:active{color:#ffc400!important}
+</style>
 
 <style id="sae-comment-three-visible-fix-v1">
 /* Daftar komentar: target tiga komentar ringkas terlihat */
@@ -220,6 +229,12 @@ body{padding-bottom:calc(78px + env(safe-area-inset-bottom))}
 }
 </style>
 
+<style id="sae-hide-video-three-dots">
+/* Hilangkan menu titik tiga pada seluruh postingan video */
+#videoFeed .more, #videoFeed .video-more, #videoFeed [aria-label="Menu lainnya"] {
+  display: none !important;
+}
+</style>
 </head>
 
 <body>
@@ -284,12 +299,10 @@ body{padding-bottom:calc(78px + env(safe-area-inset-bottom))}
       onclick="document.getElementById('videoCommentDock').classList.add('is-writing');openVisibleVideoComments()"
       onfocus="document.getElementById('videoCommentDock').classList.add('is-writing')"
       oninput="document.getElementById('videoCommentDock').classList.toggle('is-writing',this.value.trim().length>0 || document.activeElement===this)"
-      onblur="if(!this.value.trim())document.getElementById('videoCommentDock').classList.remove('is-writing')"
+      onblur="/* Pertahankan posisi dock agar tidak berkedip saat fokus berpindah ke kolom komentar. */"
       onkeydown="if(event.key==='Enter'){event.preventDefault();openVisibleVideoComments();}"
     >
     <div class="video-comment-actions">
-      <span class="video-comment-tool" title="Lampiran" aria-hidden="true">📎</span>
-      <button type="button" class="video-comment-emoji" aria-label="Tambahkan emoji" onclick="addVideoCommentEmoji()">😊</button>
       <button type="button" class="video-comment-launch" aria-label="Buka kolom komentar" onclick="openVisibleVideoComments()">➤</button>
     </div>
   </div>
@@ -902,7 +915,8 @@ function setupVideoObserver() {
     }
   }, {
     root: null,
-    rootMargin: "700px 0px",
+    // Dekatkan pemuatan ke area layar agar video jauh tidak ikut diminta.
+    rootMargin: "150px 0px",
     threshold: 0.01
   });
 }
@@ -1001,78 +1015,6 @@ function createVideoCard(post) {
     };
   }
 
-  const moreButton = document.createElement("button");
-  moreButton.type = "button";
-  moreButton.className = "more";
-  moreButton.textContent = "⋮";
-  moreButton.setAttribute("aria-label", "Menu lainnya");
-
-  if (isOwnPost) {
-    moreButton.addEventListener("click", async event => {
-      event.stopPropagation();
-
-      const userNow = currentUser || await getCurrentUser();
-
-      document.querySelectorAll(".video-menu")
-        .forEach(menu => menu.remove());
-
-      if (!userNow || userNow.id !== post.user_id) return;
-
-      const menu = document.createElement("div");
-      menu.className = "video-menu";
-
-      const del = document.createElement("button");
-      del.type = "button";
-      del.className = "delete-option";
-      del.textContent = "Hapus Video";
-
-      del.onclick = () => {
-        menu.remove();
-        deleteVideoPost(post);
-      };
-
-      const cancel = document.createElement("button");
-      cancel.type = "button";
-      cancel.textContent = "Batal";
-      cancel.onclick = () => menu.remove();
-
-      menu.append(del, cancel);
-      document.body.append(menu);
-
-      const rect = moreButton.getBoundingClientRect();
-      const width = 115;
-      const height = menu.offsetHeight || 90;
-      const gap = 8;
-
-      let left = rect.right + gap;
-
-      if (left + width > innerWidth - 8) {
-        left = rect.left - width - gap;
-      }
-
-      left = Math.max(8, Math.min(left, innerWidth - width - 8));
-
-      const top = Math.max(
-        8,
-        Math.min(rect.top, innerHeight - height - 8)
-      );
-
-      menu.style.left = left + "px";
-      menu.style.top = top + "px";
-
-      setTimeout(() => {
-        const closeMenu = e => {
-          if (!menu.contains(e.target) && e.target !== moreButton) {
-            menu.remove();
-            document.removeEventListener("click", closeMenu);
-          }
-        };
-
-        document.addEventListener("click", closeMenu);
-      }, 0);
-    });
-  }
-
   // Badge kategori
   if (post.category) {
     const category = document.createElement("div");
@@ -1101,47 +1043,8 @@ function createVideoCard(post) {
     userActions.append(followButton);
   }
 
-  if (isOwnPost) {
-    userActions.append(moreButton);
-  }
-
   user.append(avatar, info, userActions);
   card.append(user);
-
-  if (post.content) {
-    const caption = document.createElement("div");
-    caption.className = "post-text caption-collapsed";
-
-    const captionText = document.createElement("span");
-    captionText.className = "video-caption-text";
-    captionText.textContent = post.content;
-
-    const captionToggle = document.createElement("button");
-    captionToggle.type = "button";
-    captionToggle.className = "video-caption-toggle";
-    captionToggle.textContent = "…Selanjutnya";
-    captionToggle.setAttribute("aria-expanded", "false");
-    captionToggle.hidden = true;
-    captionToggle.addEventListener("click", event => {
-      event.preventDefault();
-      event.stopPropagation();
-      const expanded = caption.classList.toggle("caption-expanded");
-      caption.classList.toggle("caption-collapsed", !expanded);
-      captionToggle.textContent = expanded ? "Sembunyikan" : "…Selanjutnya";
-      captionToggle.setAttribute("aria-expanded", String(expanded));
-    });
-
-    caption.append(captionText, captionToggle);
-    card.append(caption);
-
-    // Periksa setelah kartu masuk ke feed: tombol hanya muncul jika teks
-    // memang lebih panjang dari dua baris.
-    requestAnimationFrame(() => {
-      const lineHeight = parseFloat(getComputedStyle(captionText).lineHeight) || 19.6;
-      const needsExpand = captionText.scrollHeight > (lineHeight * 2 + 2);
-      captionToggle.hidden = !needsExpand;
-    });
-  }
 
   /* =================================
      PEMUTAR VIDEO UTAMA
@@ -1156,28 +1059,38 @@ function createVideoCard(post) {
   video.controls = true;          // Kontrol tetap tampil agar bisa pause manual.
   video.playsInline = true;       // Putar di dalam halaman pada HP.
   video.preload = "none";
-    video.muted = (window.saeSoundEnabled !== true);         // Wajib muted agar autoplay diizinkan browser HP.
-  video.autoplay = true;
-  video.setAttribute("autoplay", "");
+  video.muted = (window.saeSoundEnabled !== true);
+  // Video pertama/berikutnya tidak diputar sendiri saat halaman baru dibuka.
+  // Pengguna menekan Play sekali; video berikutnya lanjut otomatis setelah selesai.
+  video.autoplay = false;
+  video.removeAttribute("autoplay");
   video.setAttribute("aria-label", "Video postingan");
-video.addEventListener("ended", () => {
+video.addEventListener("ended", async () => {
   const currentPost = video.closest(".video-post");
   const visiblePosts = Array.from(
     document.querySelectorAll("#videoFeed .video-post:not([hidden])")
   );
 
   const currentIndex = visiblePosts.indexOf(currentPost);
+  const nextPost = currentIndex >= 0 ? visiblePosts[currentIndex + 1] : null;
 
-  // Lanjut hanya ke video berikutnya dalam urutan feed.
-  // Jika sudah video terakhir, jangan kembali ke video paling atas.
-  const nextPost =
-    currentIndex >= 0 ? visiblePosts[currentIndex + 1] : null;
+  // Jika sudah video terakhir, berhenti di sana (tidak mengulang feed).
+  if (!nextPost) return;
 
-  if (nextPost) {
-    nextPost.scrollIntoView({
-      behavior: "smooth",
-      block: "start"
-    });
+  const nextVideo = nextPost.querySelector("video.video-main");
+  if (!nextVideo) return;
+
+  nextPost.scrollIntoView({ behavior: "smooth", block: "start" });
+
+  // Minta hanya video berikutnya, bukan seluruh video di feed.
+  loadVideoSource(nextVideo);
+  nextVideo.muted = (window.saeSoundEnabled !== true);
+
+  try {
+    await nextVideo.play();
+  } catch (error) {
+    // Jika browser menolak autoplay, kontrol Play tetap tersedia.
+    console.info("Pemutaran otomatis video berikutnya ditolak browser:", error);
   }
 });
   // Mencegah beberapa video utama diputar bersamaan.
@@ -1226,6 +1139,42 @@ video.addEventListener("click", () => {
 
   frame.append(video);
   card.append(frame);
+
+  // Caption ditampilkan tepat di bawah video.
+  if (post.content) {
+    const caption = document.createElement("div");
+    caption.className = "post-text caption-collapsed";
+
+    const captionText = document.createElement("span");
+    captionText.className = "video-caption-text";
+    captionText.textContent = post.content;
+
+    const captionToggle = document.createElement("button");
+    captionToggle.type = "button";
+    captionToggle.className = "video-caption-toggle";
+    captionToggle.textContent = "…Selanjutnya";
+    captionToggle.setAttribute("aria-expanded", "false");
+    captionToggle.hidden = true;
+    captionToggle.addEventListener("click", event => {
+      event.preventDefault();
+      event.stopPropagation();
+      const expanded = caption.classList.toggle("caption-expanded");
+      caption.classList.toggle("caption-collapsed", !expanded);
+      captionToggle.textContent = expanded ? "Sembunyikan" : "…Selanjutnya";
+      captionToggle.setAttribute("aria-expanded", String(expanded));
+    });
+
+    caption.append(captionText, captionToggle);
+    card.append(caption);
+
+    // Periksa setelah kartu masuk ke feed: tombol hanya muncul jika teks
+    // memang lebih panjang dari dua baris.
+    requestAnimationFrame(() => {
+      const lineHeight = parseFloat(getComputedStyle(captionText).lineHeight) || 19.6;
+      const needsExpand = captionText.scrollHeight > (lineHeight * 2 + 2);
+      captionToggle.hidden = !needsExpand;
+    });
+  }
 
   const actions = document.createElement("div");
   actions.className = "actions";
@@ -1954,7 +1903,21 @@ function getVisibleVideoCard() {
   return best;
 }
 
+let openingVideoComments = false;
+
 async function openVisibleVideoComments() {
+  // Cegah pemanggilan berulang dari klik, fokus, atau tombol Enter.
+  if (openingVideoComments) return;
+
+  const overlay = document.getElementById("commentOverlay");
+  const launcher = document.getElementById("videoCommentLauncher");
+  if (overlay?.classList.contains("show")) {
+    const input = document.getElementById("commentInput");
+    if (launcher) launcher.blur();
+    if (input) input.focus({ preventScroll: true });
+    return;
+  }
+
   const card = getVisibleVideoCard();
   if (!card) {
     alert("Belum ada video yang bisa dikomentari.");
@@ -1963,16 +1926,25 @@ async function openVisibleVideoComments() {
   const commentButton = card.querySelector(".actions .action-btn:nth-child(2)");
   const postId = card.dataset.postId;
   if (!postId) return;
-  const launcher = document.getElementById("videoCommentLauncher");
+
+  openingVideoComments = true;
   const draft = launcher ? launcher.value : "";
-  await openComments(postId, commentButton);
-  const input = document.getElementById("commentInput");
-  if (input) {
-    input.value = draft;
-    input.focus();
-    input.setSelectionRange(input.value.length, input.value.length);
+
+  try {
+    // openComments menampilkan sheet secara sinkron sebelum mengambil data.
+    if (launcher) launcher.blur();
+    const opening = openComments(postId, commentButton);
+    const input = document.getElementById("commentInput");
+    if (input && overlay?.classList.contains("show")) {
+      input.value = draft;
+      input.focus({ preventScroll: true });
+      input.setSelectionRange(input.value.length, input.value.length);
+    }
+    if (launcher) launcher.value = "";
+    await opening;
+  } finally {
+    openingVideoComments = false;
   }
-  if (launcher) launcher.value = "";
 }
 
 function addVideoCommentEmoji() {
@@ -1996,6 +1968,7 @@ async function openComments(postId, button) {
   activeCommentPostId = postId;
   activeCommentButton = button || null;
   cancelCommentReply();
+  document.body.classList.add("comment-sheet-open");
   overlay.classList.add("show");
   overlay.setAttribute("aria-hidden", "false");
   list.innerHTML = '<div class="comment-empty">Memuat komentar...</div>';
@@ -2015,9 +1988,14 @@ function closeComments() {
     overlay.style.removeProperty("top");
     overlay.style.removeProperty("height");
   }
+  document.body.classList.remove("comment-sheet-open");
   cancelCommentReply();
   activeCommentPostId = null;
   activeCommentButton = null;
+  const dock = document.getElementById("videoCommentDock");
+  const launcher = document.getElementById("videoCommentLauncher");
+  if (dock) dock.classList.remove("is-writing");
+  if (launcher) launcher.value = "";
 }
 
 function commentOutsideClose(event) {
@@ -2171,8 +2149,25 @@ async function loadComments() {
 
     const commentReplies = repliesByComment.get(comment.id) || [];
     if (commentReplies.length) {
+      const replyToggle = document.createElement("button");
+      replyToggle.type = "button";
+      replyToggle.className = "comment-replies-toggle";
+      replyToggle.textContent = "Lihat " + commentReplies.length + " balasan";
+      replyToggle.setAttribute("aria-expanded", "false");
+
       const replyList = document.createElement("div");
       replyList.className = "comment-replies";
+      replyList.hidden = true;
+
+      replyToggle.addEventListener("click", () => {
+        const willShow = replyList.hidden;
+        replyList.hidden = !willShow;
+        replyToggle.textContent = willShow
+          ? "Sembunyikan balasan"
+          : "Lihat " + commentReplies.length + " balasan";
+        replyToggle.setAttribute("aria-expanded", String(willShow));
+      });
+
       commentReplies.forEach(reply => {
         const replyProfile = profileMap.get(reply.user_id) || {};
         const replyName = replyProfile.full_name || replyProfile.username ||
@@ -2216,7 +2211,7 @@ async function loadComments() {
         replyItem.append(replyAvatar, replyBody);
         replyList.append(replyItem);
       });
-      body.append(replyList);
+      body.append(replyToggle, replyList);
     }
     list.append(item);
   });
@@ -2324,21 +2319,32 @@ async function deleteComment(commentId) {
   }
 }
 
-/* Sesuaikan panel dengan visual viewport ketika keyboard Android terbuka. */
+/* Sesuaikan panel saat tinggi viewport berubah karena keyboard Android.
+   Hindari event scroll visualViewport karena dapat terpanggil berulang saat keyboard bergerak. */
+let commentViewportFrame = 0;
 function syncCommentViewport() {
-  const overlay = document.getElementById("commentOverlay");
-  if (!overlay || !overlay.classList.contains("show")) return;
-  const viewport = window.visualViewport;
-  if (!viewport) return;
-  overlay.style.top = Math.max(0, viewport.offsetTop) + "px";
-  overlay.style.height = viewport.height + "px";
+  if (commentViewportFrame) return;
+  commentViewportFrame = requestAnimationFrame(() => {
+    commentViewportFrame = 0;
+    const overlay = document.getElementById("commentOverlay");
+    if (!overlay || !overlay.classList.contains("show")) return;
+    const viewport = window.visualViewport;
+    if (!viewport) return;
+    const nextTop = Math.max(0, viewport.offsetTop);
+    const nextHeight = viewport.height;
+    if (Math.abs((parseFloat(overlay.style.top) || 0) - nextTop) > 1) {
+      overlay.style.top = nextTop + "px";
+    }
+    if (Math.abs((parseFloat(overlay.style.height) || 0) - nextHeight) > 1) {
+      overlay.style.height = nextHeight + "px";
+    }
+  });
 }
 
 if (window.visualViewport) {
-  window.visualViewport.addEventListener("resize", syncCommentViewport);
-  window.visualViewport.addEventListener("scroll", syncCommentViewport);
+  window.visualViewport.addEventListener("resize", syncCommentViewport, { passive: true });
 }
-window.addEventListener("orientationchange", () => setTimeout(syncCommentViewport, 120));
+window.addEventListener("orientationchange", syncCommentViewport, { passive: true });
 
 /* =================================
    IKUTI
