@@ -6,7 +6,7 @@
   <meta name="theme-color" content="#050505">
   <title>SAE</title>
 
-  <link rel="stylesheet" href="foto.css?v=20261217-2350">
+  <link rel="stylesheet" href="foto.css?v=20261219-followfix">
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
   <script src="follow.js"></script>
   <script src="paid-ads.js"></script>
@@ -38,21 +38,27 @@
 .comment-header{flex:0 0 auto!important;min-height:48px!important;padding:10px 16px!important;border-bottom:1px solid #292929!important}
 .comment-header h3{margin:0!important;font-size:15px!important;font-weight:700!important}
 .comment-list{flex:1 1 auto!important;min-height:0!important;overflow-y:auto!important;padding:14px 14px 18px!important;box-sizing:border-box!important}
-.comment-item{display:flex!important;align-items:flex-start!important;gap:9px!important;margin:0 0 17px!important;padding:0!important;border:0!important;background:transparent!important;box-shadow:none!important}
-.comment-avatar{display:flex;flex:0 0 32px!important;width:32px!important;height:32px!important;align-items:center;justify-content:center;border-radius:50%;background:#303030;color:#eee;font-size:12px;font-weight:700;overflow:hidden}
+.comment-item{display:flex!important;align-items:flex-start!important;gap:9px!important;margin:0 0 15px!important;padding:0!important;border:0!important;background:transparent!important;box-shadow:none!important}
+.comment-avatar{display:block!important;flex:0 0 32px!important;width:32px!important;height:32px!important;border-radius:50%!important;object-fit:cover!important;background:#222!important}
 .comment-main{flex:1 1 auto!important;min-width:0!important}
-.comment-body{display:block!important;min-width:0!important;padding:9px 12px!important;border:0!important;border-radius:4px 14px 14px 14px!important;background:#222!important;box-shadow:none!important}
-.comment-author,.comment-reply-author{display:inline!important;margin:0 5px 0 0!important;color:#fff!important;font-size:12px!important;font-weight:700!important;line-height:1.4!important}
-.comment-content,.comment-reply-content{display:inline!important;color:#eee!important;font-size:13px!important;font-weight:400!important;line-height:1.45!important;overflow-wrap:anywhere!important;white-space:pre-wrap!important}
-.comment-meta{display:flex!important;align-items:center!important;gap:13px!important;margin:5px 0 0 3px!important;padding:0!important;color:#888!important;font-size:10px!important;line-height:1.3!important}
-.comment-reply-toggle,.comment-delete{border:0!important;background:transparent!important;color:#aaa!important;padding:1px 0!important;font-size:10px!important;font-weight:700!important;cursor:pointer!important}
-.comment-reply-toggle:active,.comment-delete:active{color:#ffc400!important}
-.comment-reply-thread{position:relative!important;margin:9px 0 0 15px!important;padding:0 0 0 17px!important;border-left:1px solid #444!important}
-.comment-reply-item{position:relative!important;display:block!important;margin:0 0 10px!important;padding:0!important;min-width:0!important}
-.comment-reply-item::before{content:"";position:absolute;left:-18px;top:13px;width:12px;height:1px;background:#444}
-.comment-reply-avatar{display:inline-flex;width:23px;height:23px;margin:0 6px 0 0;vertical-align:top;align-items:center;justify-content:center;border-radius:50%;background:#303030;color:#eee;font-size:9px;font-weight:700}
-.comment-reply-bubble{display:inline-block;max-width:calc(100% - 34px);padding:7px 10px;border-radius:4px 12px 12px 12px;background:#1b1b1b;vertical-align:top;overflow-wrap:anywhere}
-.comment-reply-item .comment-delete{display:block;margin:3px 0 0 31px!important}
+.comment-body{display:flex!important;flex-direction:column!important;align-items:flex-start!important;min-width:0!important;width:100%!important;padding:0!important;background:transparent!important}
+.comment-bubble{display:inline-block!important;max-width:100%!important;padding:9px 12px!important;border-radius:13px!important;background:#171717!important;overflow-wrap:anywhere!important}
+.comment-author,.comment-reply-author{display:block!important;margin:0 0 3px!important;color:#f5f5f5!important;font-size:12px!important;font-weight:800!important;line-height:1.3!important}
+.comment-content,.comment-reply-content{display:block!important;color:#e5e5e5!important;font-size:13px!important;font-weight:400!important;line-height:1.45!important;overflow-wrap:anywhere!important;white-space:pre-wrap!important}
+.comment-meta{display:flex!important;align-items:center!important;gap:12px!important;margin:5px 0 0 3px!important;padding:0!important;color:#888!important;font-size:10px!important;line-height:1.3!important}
+.comment-meta button,.comment-reply-toggle,.comment-delete{border:0!important;background:transparent!important;color:#aaa!important;padding:0!important;font-size:10px!important;font-weight:700!important;cursor:pointer!important}
+.comment-meta button:active,.comment-reply-toggle:active,.comment-delete:active{color:#ffc400!important}
+.comment-like-btn{display:inline-flex!important;align-items:center!important;gap:4px!important;padding:0 2px!important;color:#aaa!important;font-size:10px!important;font-weight:700!important}
+.comment-like-btn.liked{color:#2587ee!important}
+.comment-like-btn:disabled{opacity:.55!important;cursor:wait!important}
+.comment-reply-thread[hidden]{display:none!important}.comment-replies-toggle{display:inline-flex!important;margin:6px 0 0 3px!important;padding:0!important;border:0!important;background:transparent!important;color:#aaa!important;font-size:11px!important;font-weight:700!important;cursor:pointer!important}.comment-replies-toggle:active{color:#ffc400!important}.comment-reply-thread{display:block!important;position:static!important;width:calc(100% - 39px)!important;max-width:calc(100% - 39px)!important;box-sizing:border-box!important;margin:10px 0 0 39px!important;padding:0 0 0 10px!important;border-left:1px solid #343434!important}
+.comment-reply-item{display:flex!important;align-items:flex-start!important;gap:7px!important;margin:0 0 11px!important;padding:0!important;min-width:0!important}
+.comment-reply-avatar{display:block!important;flex:0 0 24px!important;width:24px!important;height:24px!important;border-radius:50%!important;object-fit:cover!important;background:#222!important}
+.comment-reply-bubble{display:block!important;max-width:100%!important;padding:7px 10px!important;border-radius:11px!important;background:#121212!important;overflow-wrap:anywhere!important}
+.comment-reply-bubble .comment-author{font-size:11px!important}
+.comment-reply-bubble .comment-content{font-size:12px!important}
+.comment-reply-item .comment-meta{margin-top:4px!important}
+@media(max-width:380px){.comment-avatar{width:29px!important;height:29px!important;flex-basis:29px!important}.comment-reply-thread{margin-left:32px!important;width:calc(100% - 32px)!important;max-width:calc(100% - 32px)!important}}
 .comment-status{display:flex!important;align-items:center!important;justify-content:space-between!important;gap:10px!important;min-height:0!important;margin:0!important;padding:0 14px!important;color:#bbb!important;font-size:11px!important}
 .comment-reply-context{padding:7px 0!important;color:#aaa!important}
 .comment-reply-context strong{color:#ffc400!important}
@@ -184,18 +190,53 @@
 </div>
 
 <!-- MENU UPLOAD: sama seperti Index -->
-<div class="create-overlay" id="createOverlay" onclick="outsideClose(event)" aria-hidden="true">
-  <section class="create-panel" onclick="event.stopPropagation()" role="dialog" aria-modal="true" aria-label="Pilih jenis upload">
+<div class="create-overlay" id="createOverlay" onclick="outsideClose(event)">
+  <section class="create-panel" onclick="event.stopPropagation()">
     <div class="create-handle"></div>
+
     <div class="create-heading">
-      <div class="create-heading-icon" aria-hidden="true">＋</div>
-      <div><h2 class="create-title">Buat <span class="gold">Postingan</span></h2><p class="create-subtitle">Pilih jenis konten</p></div>
+      <svg class="create-heading-icon" viewBox="0 0 100 100" fill="none">
+        <path d="M18 28H73V82H18V28Z" stroke="currentColor" stroke-width="9" stroke-linejoin="round"/>
+        <path d="M30 18H66M33 44H57M33 59H52" stroke="currentColor" stroke-width="8" stroke-linecap="round"/>
+        <path d="M57 19L83 45L70 58L45 32L57 19Z" fill="currentColor"/>
+      </svg>
+      <div>
+        <h2 class="create-title">Buat <span class="gold">Postingan</span></h2>
+        <p class="create-subtitle">Pilih jenis konten</p>
+      </div>
     </div>
+
     <div class="create-options">
-      <button class="create-option" type="button" onclick="goToUpload('post')"><span class="option-icon">▤</span><strong>Post</strong><small>Tulisan atau teks</small></button>
-      <button class="create-option" type="button" onclick="goToUpload('foto')"><span class="option-icon">▧</span><strong>Foto</strong><small>Pilih dari galeri</small></button>
-      <button class="create-option" type="button" onclick="goToUpload('video')"><span class="option-icon">▷</span><strong>Video</strong><small>Pilih dari galeri</small></button>
+      <button class="create-option" type="button" onclick="goToUpload('post')">
+        <svg class="option-icon" viewBox="0 0 80 80" fill="none">
+          <path d="M18 8H53L66 21V67H18V8Z" stroke="currentColor" stroke-width="7"/>
+          <path d="M53 8V21H66M29 32H54M29 43H54M29 54H48" stroke="currentColor" stroke-width="6" stroke-linecap="round"/>
+        </svg>
+        <strong>Post</strong>
+        <small>Tulisan atau teks</small>
+      </button>
+
+      <button class="create-option" type="button" onclick="goToUpload('foto')">
+        <svg class="option-icon" viewBox="0 0 80 80" fill="none">
+          <rect x="9" y="10" width="62" height="60" rx="10" stroke="currentColor" stroke-width="7"/>
+          <circle cx="29" cy="29" r="7" fill="currentColor"/>
+          <path d="M15 61L34 43L46 54L56 44L68 59" stroke="currentColor" stroke-width="7"/>
+        </svg>
+        <strong>Foto</strong>
+        <small>Pilih dari galeri</small>
+      </button>
+
+      <button class="create-option" type="button" onclick="goToUpload('video')">
+        <svg class="option-icon" viewBox="0 0 90 80" fill="none">
+          <rect x="8" y="14" width="61" height="52" rx="10" stroke="currentColor" stroke-width="7"/>
+          <path d="M37 29L53 40L37 51V29Z" fill="currentColor"/>
+          <path d="M69 29L83 21V59L69 51V29Z" stroke="currentColor" stroke-width="7"/>
+        </svg>
+        <strong>Video</strong>
+        <small>Pilih dari galeri</small>
+      </button>
     </div>
+
     <button class="create-cancel" type="button" onclick="closeCreateMenu()">Batal</button>
   </section>
 </div>
@@ -560,6 +601,8 @@ async function searchUsers() {
     avatar.src = user.avatar_url ||
       "https://www.gravatar.com/avatar/?d=mp";
     avatar.alt = "Foto profil";
+    avatar.loading = "lazy";
+    avatar.decoding = "async";
     avatar.style.cursor = "pointer";
     avatar.addEventListener("click", () => {
       if (profile.id) window.location.href = "profil.html?user=" + encodeURIComponent(profile.id);
@@ -605,7 +648,7 @@ function filterCategory(category) {
   });
 }
 
-const FOTO_PAGE_SIZE = 12;
+const FOTO_PAGE_SIZE = 8;
 let fotoOffset = 0;
 let fotoHasMore = true;
 let fotoLoading = false;
@@ -679,7 +722,7 @@ async function loadImages() {
       .eq("follower_id", currentUser.id)
       .in("following_id", authorIds);
     if (followBatchError) console.error("Follow status:", followBatchError.message);
-    followedIds = new Set((followRows || []).map(row => row.following_id));
+    followedIds = new Set((followRows || []).map(row => String(row.following_id)));
   }
 
   const renderedCards = [];
@@ -698,6 +741,8 @@ card.dataset.category = post.category || "";
     avatar.src = post.avatar_url ||
       "https://www.gravatar.com/avatar/?d=mp";
     avatar.alt = "Avatar pengguna";
+    avatar.loading = "lazy";
+    avatar.decoding = "async";
     avatar.style.cursor = "pointer";
     avatar.addEventListener("click", (event) => {
       event.stopPropagation();
@@ -758,17 +803,26 @@ card.dataset.category = post.category || "";
     const isOwnPost =
       currentUser && currentUser.id === post.user_id;
 
-    if (isOwnPost) {
+    if (isOwnPost || !post.user_id) {
       followButton.hidden = true;
+      followButton.dataset.followStatusReady = "true";
     } else {
-      followButton.dataset.targetUser = post.user_id;
-      const isFollowing = followedIds.has(post.user_id);
-      followButton.textContent = isFollowing ? "✓" : "+ Ikuti";
-      followButton.classList.toggle("following", isFollowing);
+      const targetUserId = String(post.user_id);
+      // Samakan atribut dengan follow.js agar visibility guard tidak
+      // menyembunyikan tombol selamanya.
+      followButton.dataset.targetUser = targetUserId;
+      followButton.dataset.followUserId = targetUserId;
+
+      const isFollowing = followedIds.has(targetUserId);
+      followButton.textContent = "+ Ikuti";
+      followButton.classList.remove("following");
       followButton.hidden = isFollowing;
+      followButton.style.display = isFollowing ? "none" : "inline-flex";
+      // Status database halaman ini sudah diperiksa sebelum tombol dibuat.
+      followButton.dataset.followStatusReady = "true";
 
       followButton.addEventListener("click", () =>
-        toggleFollow(post.user_id, followButton)
+        toggleFollow(targetUserId, followButton)
       );
     }
 
@@ -928,7 +982,7 @@ image.className = "post-media";
 image.alt = "Foto postingan";
 image.loading = "lazy";
 image.decoding = "async";
-image.fetchPriority = fotoOffset <= FOTO_PAGE_SIZE ? "high" : "auto";
+image.fetchPriority = (fotoOffset === FOTO_PAGE_SIZE && renderedCards.length === 0) ? "high" : "low";
 image.style.cursor = "pointer";
 
 image.onload = () => {
@@ -1019,7 +1073,7 @@ card.append(image);
   if (fotoHasMore && "IntersectionObserver" in window) {
     fotoObserver = new IntersectionObserver(entries => {
       if (entries.some(entry => entry.isIntersecting)) loadImages();
-    }, { root: null, rootMargin: "700px 0px", threshold: 0 });
+    }, { root: null, rootMargin: "350px 0px", threshold: 0 });
     fotoObserver.observe(sentinel);
   } else if (!fotoHasMore) {
     sentinel.remove();
@@ -1470,6 +1524,59 @@ function commentOutsideClose(event) {
   if (event.target && event.target.id === "commentOverlay") closeComments();
 }
 
+function makeCommentAvatar(url, name, sizeClass) {
+  const img = document.createElement("img");
+  img.className = sizeClass || "comment-avatar";
+  img.src = url || "https://www.gravatar.com/avatar/?d=mp";
+  img.alt = "Foto profil " + (name || "pengguna");
+  img.loading = "lazy";
+  img.onerror = () => {
+    img.onerror = null;
+    img.src = "https://www.gravatar.com/avatar/?d=mp";
+  };
+  return img;
+}
+
+async function toggleCommentLike(targetType, targetId, button) {
+  if (!currentUser && !(await getCurrentUser())) {
+    requireLogin();
+    return;
+  }
+  if (!db || !currentUser || !targetId || !button) return;
+
+  button.disabled = true;
+  try {
+    const key = targetType === "reply" ? "reply_id" : "comment_id";
+    const { data: existing, error: findError } = await db
+      .from("post_comment_likes")
+      .select("id")
+      .eq(key, targetId)
+      .eq("user_id", currentUser.id)
+      .maybeSingle();
+    if (findError) throw findError;
+
+    if (existing) {
+      const { error } = await db.from("post_comment_likes")
+        .delete().eq("id", existing.id).eq("user_id", currentUser.id);
+      if (error) throw error;
+    } else {
+      const payload = {
+        user_id: currentUser.id,
+        comment_id: targetType === "comment" ? targetId : null,
+        reply_id: targetType === "reply" ? targetId : null
+      };
+      const { error } = await db.from("post_comment_likes").insert(payload);
+      if (error) throw error;
+    }
+    await loadComments();
+  } catch (error) {
+    console.error("Gagal memberi like komentar:", error);
+    const status = document.getElementById("commentStatus");
+    if (status) status.textContent = "Like gagal: " + (error.message || error);
+    button.disabled = false;
+  }
+}
+
 async function loadComments() {
   if (!activeCommentPostId) return;
   const postId = activeCommentPostId;
@@ -1477,88 +1584,120 @@ async function loadComments() {
   if (!list) return;
 
   list.innerHTML = '<div class="comment-empty">Memuat komentar...</div>';
-  const { data, error } = await db.from("post_comments")
+  const { data: comments, error } = await db.from("post_comments")
     .select("id,user_id,content,created_at")
     .eq("post_id", postId)
     .order("created_at", { ascending: true });
 
   if (activeCommentPostId !== postId) return;
-
   if (error) {
     console.error("Gagal memuat komentar:", error);
     list.innerHTML = '<div class="comment-empty">Gagal memuat komentar.</div>';
     return;
   }
-
-  const commentIds = (data || []).map(comment => comment.id);
-  let replyRows = [];
-  if (commentIds.length) {
-    const replyResult = await db.from("post_comment_replies")
-      .select("id,comment_id,user_id,content,created_at")
-      .in("comment_id", commentIds)
-      .order("created_at", { ascending: true });
-    if (replyResult.error) console.error("Gagal memuat balasan:", replyResult.error);
-    else replyRows = replyResult.data || [];
-  }
-
-  if (!data || data.length === 0) {
+  if (!comments || comments.length === 0) {
     list.innerHTML = '<div class="comment-empty">Belum ada komentar. Jadilah yang pertama!</div>';
     await refreshCommentCount(postId);
     return;
   }
 
-  list.replaceChildren();
-  const makeAvatar = (label, className = "comment-avatar") => {
-    const avatar = document.createElement("span");
-    avatar.className = className;
-    avatar.textContent = String(label || "P").trim().slice(0, 1).toUpperCase();
-    avatar.setAttribute("aria-hidden", "true");
-    return avatar;
-  };
-  const shortTime = value => {
-    if (!value) return "";
-    const date = new Date(value);
-    const seconds = Math.max(0, Math.floor((Date.now() - date.getTime()) / 1000));
-    if (seconds < 60) return "Baru saja";
-    if (seconds < 3600) return Math.floor(seconds / 60) + " mnt";
-    if (seconds < 86400) return Math.floor(seconds / 3600) + " jam";
-    if (seconds < 604800) return Math.floor(seconds / 86400) + " hari";
-    return date.toLocaleDateString("id-ID", {day:"numeric", month:"short", year: date.getFullYear() !== new Date().getFullYear() ? "numeric" : undefined});
-  };
+  const commentIds = comments.map(comment => comment.id);
+  const { data: replies, error: replyError } = await db.from("post_comment_replies")
+    .select("id,comment_id,user_id,content,created_at")
+    .in("comment_id", commentIds)
+    .order("created_at", { ascending: true });
+  if (activeCommentPostId !== postId) return;
+  if (replyError) console.error("Gagal memuat balasan:", replyError);
 
-  data.forEach(comment => {
+  const replyRows = replies || [];
+  const replyIds = replyRows.map(reply => reply.id);
+  let commentLikes = [];
+  let replyLikes = [];
+
+  const commentLikeResult = await db.from("post_comment_likes")
+    .select("id,comment_id,user_id").in("comment_id", commentIds);
+  if (commentLikeResult.error) console.error("Gagal memuat like komentar:", commentLikeResult.error);
+  else commentLikes = commentLikeResult.data || [];
+
+  if (replyIds.length) {
+    const replyLikeResult = await db.from("post_comment_likes")
+      .select("id,reply_id,user_id").in("reply_id", replyIds);
+    if (replyLikeResult.error) console.error("Gagal memuat like balasan:", replyLikeResult.error);
+    else replyLikes = replyLikeResult.data || [];
+  }
+
+  const userIds = [...new Set([
+    ...comments.map(comment => comment.user_id),
+    ...replyRows.map(reply => reply.user_id)
+  ].filter(Boolean))];
+
+  const { data: profiles, error: profileError } = userIds.length
+    ? await db.from("profiles").select("id,username,full_name,avatar_url").in("id", userIds)
+    : { data: [], error: null };
+  if (activeCommentPostId !== postId) return;
+  if (profileError) console.error("Gagal memuat profil komentar:", profileError);
+
+  const profileMap = new Map((profiles || []).map(profile => [profile.id, profile]));
+  const repliesByComment = new Map();
+  replyRows.forEach(reply => {
+    if (!repliesByComment.has(reply.comment_id)) repliesByComment.set(reply.comment_id, []);
+    repliesByComment.get(reply.comment_id).push(reply);
+  });
+
+  list.replaceChildren();
+  comments.forEach(comment => {
+    const profile = profileMap.get(comment.user_id) || {};
+    const authorName = profile.full_name || profile.username ||
+      (currentUser?.id === comment.user_id ? "Kamu" : "Pengguna");
     const item = document.createElement("article");
     item.className = "comment-item";
-    const displayName = currentUser && comment.user_id === currentUser.id
-      ? "Kamu" : "Pengguna " + String(comment.user_id || "").slice(0, 6);
-    item.append(makeAvatar(displayName));
+    item.dataset.commentId = String(comment.id);
 
+    const avatar = makeCommentAvatar(profile.avatar_url, authorName, "comment-avatar");
     const main = document.createElement("div");
     main.className = "comment-main";
     const body = document.createElement("div");
     body.className = "comment-body";
+    const bubble = document.createElement("div");
+    bubble.className = "comment-bubble";
+
     const author = document.createElement("strong");
     author.className = "comment-author";
-    author.textContent = displayName;
-    const content = document.createElement("span");
+    author.textContent = currentUser?.id === comment.user_id ? "Kamu" : authorName;
+    const content = document.createElement("div");
     content.className = "comment-content";
     content.textContent = comment.content || "";
-    body.append(author, content);
+    bubble.append(author, content);
 
     const meta = document.createElement("div");
     meta.className = "comment-meta";
     const date = document.createElement("span");
-    date.textContent = shortTime(comment.created_at);
-    meta.append(date);
+    date.textContent = comment.created_at
+      ? new Date(comment.created_at).toLocaleString("id-ID")
+      : "";
     const replyButton = document.createElement("button");
     replyButton.type = "button";
     replyButton.className = "comment-reply-toggle";
     replyButton.textContent = "Balas";
-    replyButton.addEventListener("click", () => {
-      setCommentReplyMode(activeReplyCommentId === comment.id ? null : comment.id, displayName);
-    });
-    meta.append(replyButton);
-    if (currentUser && currentUser.id === comment.user_id) {
+    replyButton.addEventListener("click", () =>
+      setCommentReplyMode(comment.id, profile.username || authorName)
+    );
+
+    const ownCommentLikes = commentLikes.filter(like =>
+      String(like.comment_id) === String(comment.id)
+    );
+    const likeButton = document.createElement("button");
+    likeButton.type = "button";
+    likeButton.className = "comment-like-btn" +
+      (ownCommentLikes.some(like => like.user_id === currentUser?.id) ? " liked" : "");
+    likeButton.innerHTML = "👍 <span>" + ownCommentLikes.length + "</span>";
+    likeButton.setAttribute("aria-label", "Sukai komentar");
+    likeButton.addEventListener("click", () =>
+      toggleCommentLike("comment", comment.id, likeButton)
+    );
+
+    meta.append(date, replyButton, likeButton);
+    if (currentUser?.id === comment.user_id) {
       const remove = document.createElement("button");
       remove.type = "button";
       remove.className = "comment-delete";
@@ -1566,50 +1705,109 @@ async function loadComments() {
       remove.addEventListener("click", () => deleteComment(comment.id));
       meta.append(remove);
     }
-    main.append(body, meta);
+    body.append(bubble, meta);
+    main.append(body);
 
-    const replies = replyRows.filter(reply => reply.comment_id === comment.id);
-    if (replies.length) {
+    const commentReplies = repliesByComment.get(comment.id) || [];
+    if (commentReplies.length) {
       const thread = document.createElement("div");
       thread.className = "comment-reply-thread";
-      replies.forEach(reply => {
+      thread.hidden = true;
+
+      const repliesToggle = document.createElement("button");
+      repliesToggle.type = "button";
+      repliesToggle.className = "comment-replies-toggle";
+      repliesToggle.textContent = "Lihat " + commentReplies.length + " balasan";
+      repliesToggle.setAttribute("aria-expanded", "false");
+      repliesToggle.addEventListener("click", () => {
+        const willShow = thread.hidden;
+        thread.hidden = !willShow;
+        repliesToggle.textContent = willShow
+          ? "Sembunyikan balasan"
+          : "Lihat " + commentReplies.length + " balasan";
+        repliesToggle.setAttribute("aria-expanded", String(willShow));
+      });
+      body.append(repliesToggle);
+
+      commentReplies.forEach(reply => {
+        const replyProfile = profileMap.get(reply.user_id) || {};
+        const replyName = replyProfile.full_name || replyProfile.username ||
+          (currentUser?.id === reply.user_id ? "Kamu" : "Pengguna");
         const replyItem = document.createElement("div");
         replyItem.className = "comment-reply-item";
-        const replyName = currentUser && reply.user_id === currentUser.id
-          ? "Kamu" : "Pengguna " + String(reply.user_id || "").slice(0, 6);
-        replyItem.append(makeAvatar(replyName, "comment-reply-avatar"));
-        const bubble = document.createElement("div");
-        bubble.className = "comment-reply-bubble";
+        const replyAvatar = makeCommentAvatar(
+          replyProfile.avatar_url, replyName, "comment-reply-avatar"
+        );
+        const replyBody = document.createElement("div");
+        replyBody.className = "comment-main";
+        const replyBubble = document.createElement("div");
+        replyBubble.className = "comment-bubble comment-reply-bubble";
         const replyAuthor = document.createElement("strong");
-        replyAuthor.className = "comment-reply-author";
-        replyAuthor.textContent = replyName;
-        const replyContent = document.createElement("span");
-        replyContent.className = "comment-reply-content";
+        replyAuthor.className = "comment-author";
+        replyAuthor.textContent = currentUser?.id === reply.user_id ? "Kamu" : replyName;
+        const replyContent = document.createElement("div");
+        replyContent.className = "comment-content";
         replyContent.textContent = reply.content || "";
-        bubble.append(replyAuthor, replyContent);
-        replyItem.append(bubble);
-        if (currentUser && reply.user_id === currentUser.id) {
-          const del = document.createElement("button");
-          del.type = "button";
-          del.textContent = "Hapus";
-          del.className = "comment-delete";
-          del.addEventListener("click", async () => {
-            if (!confirm("Hapus balasan ini?")) return;
-            const {error} = await db.from("post_comment_replies").delete().eq("id", reply.id).eq("user_id", currentUser.id);
-            if (error) alert("Gagal menghapus balasan: " + error.message);
-            else await loadComments();
-          });
-          replyItem.append(del);
+        replyBubble.append(replyAuthor, replyContent);
+
+        const replyMeta = document.createElement("div");
+        replyMeta.className = "comment-meta";
+        const replyDate = document.createElement("span");
+        replyDate.textContent = reply.created_at
+          ? new Date(reply.created_at).toLocaleString("id-ID")
+          : "";
+        const ownReplyLikes = replyLikes.filter(like =>
+          String(like.reply_id) === String(reply.id)
+        );
+        const replyLikeButton = document.createElement("button");
+        replyLikeButton.type = "button";
+        replyLikeButton.className = "comment-like-btn" +
+          (ownReplyLikes.some(like => like.user_id === currentUser?.id) ? " liked" : "");
+        replyLikeButton.innerHTML = "👍 <span>" + ownReplyLikes.length + "</span>";
+        replyLikeButton.setAttribute("aria-label", "Sukai balasan");
+        replyLikeButton.addEventListener("click", () =>
+          toggleCommentLike("reply", reply.id, replyLikeButton)
+        );
+        replyMeta.append(replyDate, replyLikeButton);
+
+        if (currentUser?.id === reply.user_id) {
+          const deleteReplyButton = document.createElement("button");
+          deleteReplyButton.type = "button";
+          deleteReplyButton.className = "comment-delete";
+          deleteReplyButton.textContent = "Hapus";
+          deleteReplyButton.addEventListener("click", () => deleteCommentReply(reply.id));
+          replyMeta.append(deleteReplyButton);
         }
+
+        replyBody.append(replyBubble, replyMeta);
+        replyItem.append(replyAvatar, replyBody);
         thread.append(replyItem);
       });
       main.append(thread);
     }
-    item.append(main);
+
+    item.append(avatar, main);
     list.append(item);
   });
+
   list.scrollTop = list.scrollHeight;
   await refreshCommentCount(postId);
+}
+
+async function deleteCommentReply(replyId) {
+  if (!db || !currentUser || !replyId) return;
+  if (!confirm("Yakin ingin menghapus balasan ini?")) return;
+  const status = document.getElementById("commentStatus");
+  try {
+    const { error } = await db.from("post_comment_replies")
+      .delete().eq("id", replyId).eq("user_id", currentUser.id);
+    if (error) throw error;
+    if (status) status.textContent = "Balasan berhasil dihapus.";
+    await loadComments();
+  } catch (error) {
+    console.error("Gagal menghapus balasan:", error);
+    if (status) status.textContent = "Balasan gagal dihapus: " + error.message;
+  }
 }
 
 async function refreshCommentCount(postId) {
@@ -1740,6 +1938,7 @@ function syncFollowButtons(targetId, following) {
     followButton.textContent = following ? "✓" : "+ Ikuti";
     followButton.classList.toggle("following", following);
     followButton.hidden = following;
+    followButton.style.display = following ? "none" : "inline-flex";
   });
 }
 
