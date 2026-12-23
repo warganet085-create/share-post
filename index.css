@@ -2339,3 +2339,10 @@ body *::after {
   stroke-linecap:round!important;
   stroke-linejoin:round!important;
 }
+
+.header-icons > .profile-icon > img {
+  border: none !important;
+  outline: none !important;
+  box-shadow: none !important;
+  border-radius: 50% !important;
+}
