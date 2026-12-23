@@ -1,3 +1,5 @@
+
+
 <!DOCTYPE html>
 <html lang="id">
 <head>
@@ -235,6 +237,47 @@ html, body, .app, #feed {
 @media(prefers-reduced-motion:reduce){.sae-welcome-logo-wrap{animation:none}#saeWelcomeOverlay{transition:none}}
 </style>
 
+<style id="sae-header-message-style">
+.header-icons .header-message{
+  position:relative!important;display:flex!important;align-items:center!important;justify-content:center!important;
+  flex:0 0 36px!important;width:36px!important;height:36px!important;min-width:36px!important;
+  padding:0!important;margin:0!important;border:1px solid rgba(255,196,0,.42)!important;
+  border-radius:50%!important;background:#111!important;color:#ffc400!important;
+  box-shadow:0 0 0 2px rgba(255,196,0,.06)!important;cursor:pointer!important;
+  -webkit-tap-highlight-color:transparent;
+}
+.header-icons .header-message svg{width:19px!important;height:19px!important;fill:none!important;
+  stroke:currentColor!important;stroke-width:1.8!important;stroke-linecap:round!important;stroke-linejoin:round!important}
+#messageBadge{position:absolute!important;top:-5px!important;right:-5px!important;min-width:17px!important;height:17px!important;
+  box-sizing:border-box!important;padding:0 4px!important;display:flex;align-items:center;justify-content:center;
+  border:2px solid #050505!important;border-radius:999px!important;background:#ef3038!important;color:#fff!important;
+  font:800 9px/1 Arial,sans-serif!important;white-space:nowrap!important}
+#messageBadge[hidden]{display:none!important}
+</style>
+
+<style id="sae-uniform-header-circles">
+/* Keempat tombol header memakai ukuran, warna, garis, dan ikon yang sama. */
+.header-icons{display:flex!important;align-items:center!important;gap:8px!important}
+.header-icons > button{
+  position:relative!important;box-sizing:border-box!important;
+  display:inline-flex!important;align-items:center!important;justify-content:center!important;
+  flex:0 0 36px!important;width:36px!important;height:36px!important;
+  min-width:36px!important;min-height:36px!important;max-width:36px!important;max-height:36px!important;
+  padding:0!important;margin:0!important;border:1px solid rgba(255,196,0,.42)!important;
+  border-radius:50%!important;background:#111!important;color:#ffc400!important;
+  box-shadow:0 0 0 2px rgba(255,196,0,.06)!important;
+  font-size:0!important;line-height:1!important;font-weight:400!important;
+  -webkit-tap-highlight-color:transparent!important;
+}
+.header-icons > button svg{
+  display:block!important;width:19px!important;height:19px!important;flex:0 0 19px!important;
+  fill:none!important;stroke:#ffc400!important;stroke-width:1.8!important;
+  stroke-linecap:round!important;stroke-linejoin:round!important;
+}
+.header-icons > button:active{background:#111!important;transform:scale(.97)}
+#messageBadge,#notificationBadge{z-index:2!important}
+</style>
+
 </head>
 
 <body>
@@ -260,11 +303,27 @@ html, body, .app, #feed {
 
   <div class="header-icons">
 
+    <!-- PESAN PRIBADI -->
+    <button class="header-message"
+      id="headerMessageButton"
+      type="button"
+      onclick="window.location.href='pesan.html'"
+      aria-label="Pesan pribadi"
+      title="Pesan">
+      <svg viewBox="0 0 24 24" aria-hidden="true">
+        <path d="M4 5.5h16a1.5 1.5 0 0 1 1.5 1.5v10a1.5 1.5 0 0 1-1.5 1.5h-16A1.5 1.5 0 0 1 2.5 17V7A1.5 1.5 0 0 1 4 5.5Z"/>
+        <path d="m3.5 7 8.5 6 8.5-6"/>
+      </svg>
+      <span id="messageBadge" hidden>0</span>
+    </button>
+
     <!-- PENCARIAN -->
     <button class="search"
       type="button"
       onclick="openUserSearch()"
-      aria-label="Cari">⌕</button>
+      aria-label="Cari">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.6"/><path d="m16 16 4.2 4.2"/></svg>
+    </button>
 
 <button class="header-notification"
   id="headerNotificationButton"
@@ -283,7 +342,9 @@ html, body, .app, #feed {
     <button class="profile-icon"
       type="button"
       onclick="openAuth()"
-      aria-label="Akun">♙</button>
+      aria-label="Akun">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="3.5"/><path d="M4.8 20c.7-3.5 3.3-5.4 7.2-5.4s6.5 1.9 7.2 5.4"/></svg>
+    </button>
 
   </div>
 </header>
@@ -362,9 +423,19 @@ html, body, .app, #feed {
   <a href="profil.html" class="nav-item" aria-label="Profil">
     <svg class="sae-nav-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="7.5" r="4"/><path d="M4.5 21c.4-4.2 3.2-6.5 7.5-6.5s7.1 2.3 7.5 6.5"/></svg><small>Profil</small>
   </a>
-  <button class="nav-create" type="button" onclick="openCreateMenu()" aria-label="Upload">
-    <span class="nav-create-btn" aria-hidden="true">＋</span><small>Upload</small>
-  </button>
+
+<button class="nav-create" type="button"
+  onclick="openCreateMenu()" aria-label="Upload">
+  <span class="nav-create-btn" aria-hidden="true">
+    <svg viewBox="0 0 24 24">
+      <path d="M12 16V4"/>
+      <path d="m7 9 5-5 5 5"/>
+      <path d="M5 14v5h14v-5"/>
+    </svg>
+  </span>
+  <small>Upload</small>
+</button>
+
 </nav>
 </div>
 
@@ -532,6 +603,17 @@ html, body, .app, #feed {
   <div class="story-viewer-caption" id="storyViewerCaption"></div>
   <button class="story-next" type="button" onclick="changeStory(1)" aria-label="Story berikutnya"></button>
 </div>
+
+<script>
+/* BADGE PESAN PRIBADI SAE. Dipanggil oleh halaman pesan setelah jumlah pesan belum dibaca diketahui. */
+window.setMessageUnreadCount = function (value) {
+  const badge = document.getElementById("messageBadge");
+  if (!badge) return;
+  const total = Math.max(0, Number(value) || 0);
+  badge.textContent = total > 99 ? "99+" : String(total);
+  badge.hidden = total === 0;
+};
+</script>
 
 <script>
 /* KONFIGURASI SUPABASE */
@@ -2018,6 +2100,99 @@ function filterCategory(category, button) {
   });
 }
 
+  
+/* =================================
+   LAPORKAN POSTINGAN SAE MEDIA
+================================= */
+async function reportPost(postId) {
+  if (!supabaseClient) {
+    alert("Supabase belum terhubung.");
+    return;
+  }
+
+  if (!currentUser) {
+    alert("Silakan login terlebih dahulu.");
+    openAuth();
+    return;
+  }
+
+  const reasons = [
+    "1. SARA atau diskriminasi",
+    "2. Kekerasan atau ancaman",
+    "3. Konten seksual",
+    "4. Pelecehan atau perundungan",
+    "5. Penipuan atau aktivitas ilegal",
+    "6. Pelanggaran privasi",
+    "7. Spam atau manipulasi",
+    "8. Pelanggaran hak cipta",
+    "9. Lainnya"
+  ];
+
+  const choice = prompt(
+    "Pilih alasan laporan:\n\n" +
+    reasons.join("\n") +
+    "\n\nMasukkan angka 1–9:"
+  );
+
+  if (choice === null) return;
+
+  const reasonMap = {
+    "1": "sara",
+    "2": "violence",
+    "3": "sexual",
+    "4": "harassment",
+    "5": "fraud",
+    "6": "privacy",
+    "7": "spam",
+    "8": "copyright",
+    "9": "other"
+  };
+
+  const reason = reasonMap[choice.trim()];
+
+  if (!reason) {
+    alert("Pilihan alasan laporan tidak valid.");
+    return;
+  }
+
+  const description = prompt(
+    "Tambahkan keterangan laporan (opsional):"
+  );
+
+  if (description === null) return;
+
+  if (description.trim().length > 1000) {
+    alert("Keterangan maksimal 1000 karakter.");
+    return;
+  }
+
+  try {
+    const { data, error } = await supabaseClient.rpc(
+      "sae_submit_content_report",
+      {
+        p_target_type: "post",
+        p_target_id: postId,
+        p_reason: reason,
+        p_description: description.trim() || null,
+        p_media_type: "text"
+      }
+    );
+
+    if (error) throw error;
+
+    alert("Laporan berhasil dikirim. Terima kasih telah membantu menjaga komunitas SAE MEDIA.");
+
+  } catch (error) {
+    console.error("Gagal mengirim laporan:", error);
+
+    alert(
+      error.message?.includes("pernah melaporkan")
+        ? "Kamu sudah pernah melaporkan postingan ini."
+        : "Laporan gagal dikirim: " + error.message
+    );
+  }
+}
+
 /* TAMPILKAN POSTINGAN DATABASE */
 function addPostToFeed(post, prepend = false) {
   if (!post || !post.id) return;
@@ -2077,8 +2252,14 @@ if (post.category) {
 });
   if (post.user_id && followManager) { followManager.bind(follow, post.user_id); follow.textContent = "+ Ikuti"; }
   else { follow.textContent = "Tidak tersedia"; follow.disabled = true; }
-  const more = document.createElement("button"); more.type = "button"; more.className = "more";
-  more.textContent = "⋮"; more.title = "Hapus postingan";
+  
+
+  
+const more = document.createElement("button");
+more.type = "button";
+more.className = "more";
+more.textContent = "⋮";
+more.title = "Menu postingan";
 
 more.onclick = (event) => {
   event.stopPropagation();
@@ -2089,70 +2270,63 @@ more.onclick = (event) => {
     return;
   }
 
-  if (currentUser.id !== post.user_id) {
-    alert("Kamu hanya bisa menghapus postingan milik sendiri.");
-    return;
-  }
+  document.querySelectorAll(".post-menu-popup")
+    .forEach(el => el.remove());
 
-  // Tutup menu sebelumnya
-  document.querySelectorAll(".post-menu-popup").forEach(el => el.remove());
+  const isOwner = currentUser.id === post.user_id;
 
   const menu = document.createElement("div");
   menu.className = "post-menu-popup";
 
-  const deleteButton = document.createElement("button");
-  deleteButton.className = "delete-option";
-  deleteButton.textContent =
-    post.media_type === "video" ? "Hapus Video" : "Hapus Postingan";
+  const actionButton = document.createElement("button");
+  actionButton.className = "delete-option";
+
+  actionButton.textContent = isOwner
+    ? "Hapus Postingan"
+    : "Laporkan Postingan";
 
   const cancelButton = document.createElement("button");
   cancelButton.textContent = "Batal";
 
-  menu.appendChild(deleteButton);
-  menu.appendChild(cancelButton);
+  menu.append(actionButton, cancelButton);
   document.body.appendChild(menu);
 
-  // Posisi popup tepat di samping tombol titik tiga
   const rect = more.getBoundingClientRect();
-  const menuWidth = 115;
+  const menuWidth = 150;
   const menuHeight = menu.offsetHeight;
   const gap = 8;
 
   let left = rect.left - menuWidth - gap;
 
-  // Jika sisi kiri tidak cukup, tampilkan di sisi kanan
   if (left < 8) {
     left = rect.right + gap;
   }
 
-  // Pastikan popup tidak keluar layar
   left = Math.max(
     8,
     Math.min(left, window.innerWidth - menuWidth - 8)
   );
 
-  let top = rect.top;
-
-  top = Math.max(
+  let top = Math.max(
     8,
-    Math.min(top, window.innerHeight - menuHeight - 8)
+    Math.min(rect.top, window.innerHeight - menuHeight - 8)
   );
 
   menu.style.left = left + "px";
   menu.style.top = top + "px";
 
-  // Hapus postingan
-  deleteButton.onclick = async () => {
+  actionButton.onclick = async () => {
     menu.remove();
-    await deletePost(post.id);
+
+    if (isOwner) {
+      await deletePost(post.id);
+    } else {
+      await reportPost(post.id);
+    }
   };
 
-  // Batalkan
-  cancelButton.onclick = () => {
-    menu.remove();
-  };
+  cancelButton.onclick = () => menu.remove();
 
-  // Tutup jika menekan area luar
   setTimeout(() => {
     const closeMenu = (e) => {
       if (!menu.contains(e.target) && e.target !== more) {
@@ -2170,8 +2344,8 @@ more.onclick = (event) => {
 userActions.append(follow);
 if (categoryElement) userActions.append(categoryElement);
 
-// Tombol titik tiga hanya untuk postingan milik sendiri.
-if (currentUser && currentUser.id === post.user_id) {
+// Menu tersedia untuk semua postingan bagi pengguna yang login.
+if (currentUser) {
   userActions.append(more);
 }
 
@@ -3343,11 +3517,49 @@ async function startSharePost() {
 
   const params = new URLSearchParams(window.location.search);
 
+  // Buka editor upload yang diminta dari halaman Foto/Video pada kunjungan
+  // pertama. initSupabase() sudah menunggu pemulihan sesi sebelum bagian ini.
+  const uploadType = params.get("upload");
+  if (["post", "foto", "video"].includes(uploadType)) {
+    if (currentUser) {
+      openCreateMenu();
+
+      const uploadButton = Array.from(
+        document.querySelectorAll(".create-option")
+      ).find(button =>
+        button.getAttribute("onclick")?.includes(`selectType('${uploadType}'`)
+      );
+
+      if (uploadButton) {
+        // Pilih jenis konten langsung; jangan menunggu klik kedua pengguna.
+        selectType(uploadType, uploadButton);
+      }
+    } else {
+      openAuth();
+      setAuthStatus("Silakan login terlebih dahulu untuk membuat postingan.");
+    }
+
+    // Hapus hanya parameter upload dan pertahankan parameter lain/hash.
+    const cleanUrl = new URL(window.location.href);
+    cleanUrl.searchParams.delete("upload");
+    window.history.replaceState(
+      {},
+      document.title,
+      cleanUrl.pathname + cleanUrl.search + cleanUrl.hash
+    );
+  }
+
   if (params.get("openAuth") === "1") {
     openAuth();
 
-    // Bersihkan parameter agar tidak membuka login lagi saat halaman di-refresh.
-    window.history.replaceState({}, document.title, window.location.pathname);
+    // Bersihkan parameter login tanpa menghapus parameter lain.
+    const cleanUrl = new URL(window.location.href);
+    cleanUrl.searchParams.delete("openAuth");
+    window.history.replaceState(
+      {},
+      document.title,
+      cleanUrl.pathname + cleanUrl.search + cleanUrl.hash
+    );
   }
 }
 
