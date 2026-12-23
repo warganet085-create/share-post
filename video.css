@@ -15,7 +15,7 @@ button,input,textarea,select{font:inherit}button{cursor:pointer;-webkit-tap-high
 .video-post .video-frame{width:100%;aspect-ratio:14/16;height:auto;min-height:0;margin:10px 0;display:flex;align-items:center;justify-content:center;overflow:hidden;border-radius:12px;background:#080808}.video-post .video-main{display:block;width:100%;height:100%;max-height:100%;margin:0;object-fit:cover;background:transparent}.video-post video{width:100%;max-height:65vh;object-fit:contain;background:#080808;border-radius:12px}.video-post .post-media{display:block;width:100%;max-height:450px;margin:10px 0;object-fit:contain;background:#080808;border-radius:12px}
 .post-card .actions{display:flex!important;align-items:center;justify-content:space-between;gap:3px;padding-top:7px;border-top:1px solid #242424}.post-card .actions button{flex:1 1 0;min-width:0;display:inline-flex;align-items:center;justify-content:center;gap:4px;padding:4px 2px;border:0;background:transparent;color:var(--gold)}.post-card .actions .action-icon{display:block!important;width:16px!important;height:16px!important;flex-shrink:0;color:var(--gold);stroke:var(--gold);stroke-width:1.8;fill:none}.post-card .actions button span{display:inline;color:#ccc;font-size:10px;line-height:1;white-space:nowrap}.post-card .actions button.liked .action-icon{fill:var(--gold);transform:scale(1.07)}.post-card .actions button.liked span{color:var(--gold)}.post-card .actions button:active{transform:scale(.95)}.post-card .actions button:disabled{opacity:.65}.save-post-btn.saved .action-icon{fill:var(--gold)}.save-post-btn.saved span{color:var(--gold)!important}
 .video-menu,.image-menu{position:fixed;z-index:100000;width:125px;min-width:125px;padding:4px 0;background:#111;border:1px solid #303020;border-radius:10px;box-shadow:0 5px 14px rgba(0,0,0,.4)}.video-menu button,.image-menu button{display:block;width:100%;padding:9px 11px;border:0;background:transparent;color:#eee;text-align:left;font-size:12px}.video-menu .delete-option,.image-menu .delete-option{color:#e98282}.video-menu button:last-child,.image-menu button:last-child{color:var(--gold)}
-.promotion-card{display:block!important;width:100%;box-sizing:border-box;margin:12px 0 16px;padding:14px!important;background:#0d0d0d!important;border:1px solid #292929!important;border-radius:16px!important;color:#fff;overflow:hidden}.promotion-main{display:flex;align-items:center;gap:12px;min-width:0}.promotion-avatar{width:66px!important;height:66px!important;flex:0 0 66px;object-fit:cover;border-radius:50%;border:2px solid var(--gold);padding:2px}.promotion-info{flex:1;min-width:0;display:flex;flex-direction:column;gap:4px}.promotion-name{font-size:15px;font-weight:800}.promotion-username,.promotion-bio{font-size:11px;color:#aaa}.promotion-follow{min-width:76px;padding:8px 11px;border:0;border-radius:9px;background:var(--gold);color:#111;font-size:12px;font-weight:800}.promotion-divider{height:1px;background:#292929;margin:13px 0 10px}.promotion-stats{display:flex;gap:26px;align-items:center;flex-wrap:nowrap}.promotion-stat{display:flex;gap:5px;align-items:baseline;font-size:12px;color:#aaa}.promotion-stat strong{font-size:14px;color:#fff}.promotion-stats .promotion-follow{margin-left:auto}.promotion-cta{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:13px;padding-top:12px;border-top:1px solid #292929}.promotion-cta-text{font-size:11px;color:#bdbdbd;flex:1}.promotion-start{padding:8px 10px;border:1px solid var(--gold);border-radius:9px;background:transparent;color:var(--gold);font-size:11px;font-weight:800}
+.promotion-card{display:block!important;width:100%;box-sizing:border-box;margin:12px 0 16px;padding:14px!important;background:#0d0d0d!important;border:1px solid #292929!important;border-radius:16px!important;color:#fff;overflow:hidden}.promotion-main{display:flex;align-items:center;gap:12px;min-width:0}.promotion-avatar{display:block!important;width:66px!important;height:66px!important;min-width:66px!important;min-height:66px!important;max-width:66px!important;max-height:66px!important;flex:0 0 66px!important;aspect-ratio:1/1!important;object-fit:cover!important;object-position:center!important;border-radius:50%!important;overflow:hidden;border:2px solid var(--gold);padding:2px}.promotion-info{flex:1;min-width:0;display:flex;flex-direction:column;gap:4px}.promotion-name{font-size:15px;font-weight:800}.promotion-username,.promotion-bio{font-size:11px;color:#aaa}.promotion-follow{min-width:76px;padding:8px 11px;border:0;border-radius:9px;background:var(--gold);color:#111;font-size:12px;font-weight:800}.promotion-divider{height:1px;background:#292929;margin:13px 0 10px}.promotion-stats{display:flex;gap:26px;align-items:center;flex-wrap:nowrap}.promotion-stat{display:flex;gap:5px;align-items:baseline;font-size:12px;color:#aaa}.promotion-stat strong{font-size:14px;color:#fff}.promotion-stats .promotion-follow{margin-left:auto}.promotion-cta{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:13px;padding-top:12px;border-top:1px solid #292929}.promotion-cta-text{font-size:11px;color:#bdbdbd;flex:1}.promotion-start{padding:8px 10px;border:1px solid var(--gold);border-radius:9px;background:transparent;color:var(--gold);font-size:11px;font-weight:800}
 .bottom-nav{position:fixed;right:0;bottom:0;left:0;z-index:500;width:100%;max-width:430px;min-height:68px;margin:0 auto;padding:7px 5px calc(7px + env(safe-area-inset-bottom));display:flex;align-items:center;justify-content:space-around;gap:2px;border-top:1px solid #292929;background:rgba(7,7,7,.98)}.nav-item,.nav-create{min-width:0;flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;border:0;background:transparent;color:#888;text-decoration:none}.nav-item span{font-size:20px;line-height:1.2}.nav-item small,.nav-create small{font-size:9px;color:inherit}.nav-item.active{color:var(--gold)}.nav-create{color:#bdbdbd;padding:0}.nav-create-btn{width:38px;height:38px;display:grid;place-items:center;border:1.5px solid #555;border-radius:10px;background:#080808;color:#bdbdbd;font-size:25px;line-height:1}.nav-create.is-active,.nav-create.is-active small{color:var(--gold)}.nav-create.is-active .nav-create-btn{background:var(--gold);color:#000;border-color:var(--gold)}
 .create-overlay,.auth-overlay{position:fixed;inset:0;background:rgba(0,0,0,.78);backdrop-filter:blur(3px);display:none;align-items:flex-end;justify-content:center;z-index:99999}.create-overlay.show,.auth-overlay.show{display:flex}.create-panel,.auth-panel{width:100%;max-width:600px;max-height:82vh;overflow-y:auto;background:#080808;border:1px solid rgba(255,196,0,.45);border-bottom:0;border-radius:24px 24px 0 0;padding:12px 16px 20px;color:#fff;animation:slideUp .22s ease}.create-handle{width:32px;height:4px;background:var(--gold);border-radius:10px;margin:0 auto 18px}.create-heading{display:flex;align-items:center;gap:12px;margin-bottom:15px}.create-heading-icon{width:40px;height:40px;flex-shrink:0;color:var(--gold);font-size:34px;text-align:center}.create-title{font-size:20px;font-weight:800}.create-subtitle{display:none}.create-options{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px}.create-option{min-height:105px;padding:9px 4px;border-radius:16px;background:#111;border:1px solid #39321b;color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center}.create-option:active,.create-option.selected{border-color:var(--gold);background:#191506}.option-icon{width:34px;height:34px;color:var(--gold);margin-bottom:7px;font-size:28px}.create-option strong{font-size:15px;margin-bottom:4px}.create-option small{font-size:10px;color:#aaa}.create-cancel{width:100%;padding:10px;margin-top:14px;border:1px solid var(--gold);border-radius:14px;background:#050505;color:var(--gold);font-weight:700;font-size:14px}
 @keyframes slideUp{from{transform:translateY(100%)}to{transform:translateY(0)}}
@@ -451,7 +451,6 @@ body { padding-bottom:0 !important; }
   bottom: calc(64px + env(safe-area-inset-bottom)) !important;
 }
 
-
 /* =========================================================
    SAE - PENYELARASAN TAMPILAN BERSAMA INDEX.CSS
    Hanya menyamakan tampilan komponen umum.
@@ -621,4 +620,151 @@ body *::after {
   .comment-panel {
     animation: none !important;
   }
+}
+
+/* PROMOSI AKUN RINGKAS - POJOK KIRI ATAS VIDEO */
+#videoPromotionOverlay {
+  position: fixed !important;
+  top: calc(10px + env(safe-area-inset-top)) !important;
+  left: 10px !important;
+  right: auto !important;
+  bottom: auto !important;
+  width: min(72vw, 360px) !important;
+  max-width: calc(100vw - 20px) !important;
+  transform: none !important;
+  z-index: 99999 !important;
+  display: block !important;
+  pointer-events: none !important;
+  animation: saePromotionInCompact .3s ease-out;
+}
+
+#videoPromotionOverlay[hidden] { display: none !important; }
+
+#videoPromotionOverlay .promotion-card,
+#videoPromotionOverlay .promotion-card-compact {
+  position: relative !important;
+  display: block !important;
+  width: 100% !important;
+  box-sizing: border-box !important;
+  margin: 0 !important;
+  padding: 9px 34px 10px 10px !important;
+  pointer-events: auto !important;
+  background: rgba(12,12,12,.94) !important;
+  border: 1px solid #ffc400 !important;
+  border-radius: 12px !important;
+  box-shadow: 0 4px 18px #0009 !important;
+  overflow: hidden !important;
+}
+
+#videoPromotionOverlay .promotion-heading {
+  margin: 0 0 7px !important;
+  font-size: 10px !important;
+  line-height: 1.2 !important;
+  letter-spacing: .7px !important;
+}
+
+#videoPromotionOverlay .promotion-main {
+  align-items: center !important;
+  gap: 8px !important;
+}
+
+#videoPromotionOverlay .promotion-avatar {
+  display: block !important;
+  width: 46px !important;
+  height: 46px !important;
+  min-width: 46px !important;
+  min-height: 46px !important;
+  max-width: 46px !important;
+  max-height: 46px !important;
+  aspect-ratio: 1 / 1 !important;
+  flex: 0 0 46px !important;
+  border-radius: 50% !important;
+  object-fit: cover !important;
+  object-position: center !important;
+  overflow: hidden !important;
+  padding: 1px !important;
+  border-width: 1.5px !important;
+}
+
+#videoPromotionOverlay .promotion-info {
+  min-width: 0 !important;
+  gap: 2px !important;
+}
+
+/* Tombol Ikuti di samping informasi akun pada kartu promosi ringkas */
+#videoPromotionOverlay .promotion-main {
+  display: flex !important;
+  align-items: center !important;
+  gap: 7px !important;
+}
+#videoPromotionOverlay .promotion-info {
+  flex: 1 1 auto !important;
+  min-width: 0 !important;
+  padding-right: 0 !important;
+}
+#videoPromotionOverlay .promotion-follow {
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  flex: 0 0 auto !important;
+  min-width: 58px !important;
+  max-width: 82px !important;
+  margin: 0 !important;
+  padding: 6px 8px !important;
+  border: 0 !important;
+  border-radius: 8px !important;
+  background: #ffc400 !important;
+  color: #090909 !important;
+  font-size: 10px !important;
+  line-height: 1.15 !important;
+  font-weight: 800 !important;
+  white-space: nowrap !important;
+  cursor: pointer !important;
+}
+
+#videoPromotionOverlay .promotion-name {
+  display: block !important;
+  max-width: 100% !important;
+  overflow: hidden !important;
+  text-overflow: ellipsis !important;
+  white-space: nowrap !important;
+  font-size: 12px !important;
+}
+
+#videoPromotionOverlay .promotion-username,
+#videoPromotionOverlay .promotion-bio {
+  display: block !important;
+  max-width: 100% !important;
+  overflow: hidden !important;
+  text-overflow: ellipsis !important;
+  white-space: nowrap !important;
+  font-size: 10px !important;
+  line-height: 1.25 !important;
+}
+
+#videoPromotionOverlay .promotion-divider,
+#videoPromotionOverlay .promotion-stats,
+#videoPromotionOverlay .promotion-cta {
+  display: none !important;
+}
+
+#videoPromotionOverlay .promotion-compact-close {
+  position: absolute !important;
+  top: 4px !important;
+  right: 5px !important;
+  z-index: 2 !important;
+  width: 25px !important;
+  height: 25px !important;
+  padding: 0 !important;
+  border: 0 !important;
+  background: transparent !important;
+  color: #fff !important;
+  font-size: 22px !important;
+  line-height: 22px !important;
+  cursor: pointer !important;
+}
+
+@keyframes saePromotionInCompact {
+  from { opacity: 0; transform: translateY(-8px); }
+  to { opacity: 1; transform: translateY(0); }
 }
