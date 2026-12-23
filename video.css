@@ -450,3 +450,175 @@ body { padding-bottom:0 !important; }
 #videoFeed > .video-post > .post-text.caption-expanded {
   bottom: calc(64px + env(safe-area-inset-bottom)) !important;
 }
+
+
+/* =========================================================
+   SAE - PENYELARASAN TAMPILAN BERSAMA INDEX.CSS
+   Hanya menyamakan tampilan komponen umum.
+   Tidak mengubah struktur HTML, JavaScript, atau fungsi fitur.
+   Logo mengikuti aturan asli index.css.
+========================================================= */
+
+/* FONT GLOBAL */
+html,
+body,
+body *,
+body *::before,
+body *::after {
+  font-family: Roboto, Arial, sans-serif !important;
+}
+
+/* HEADER ICON - ukuran dan warna mengikuti index.css */
+.header-icons > button {
+  width: 32px !important;
+  height: 32px !important;
+  min-width: 32px !important;
+  min-height: 32px !important;
+  flex: 0 0 32px !important;
+  border: 1px solid #666666 !important;
+  border-radius: 50% !important;
+  background: #090909 !important;
+  color: #bdbdbd !important;
+  padding: 0 !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  box-sizing: border-box !important;
+}
+
+.header-icons > button svg {
+  width: 17px !important;
+  height: 17px !important;
+  stroke: #bdbdbd !important;
+}
+
+/* KATEGORI - mengikuti bentuk kategori di index.css */
+.category-chip {
+  flex: 0 0 auto !important;
+  border: none !important;
+  border-radius: 20px !important;
+  background: transparent !important;
+  color: #bdbdbd !important;
+  padding: 8px 14px !important;
+  font-size: 12px !important;
+  font-weight: 600 !important;
+  white-space: nowrap !important;
+  cursor: pointer !important;
+}
+
+.category-chip.active {
+  color: #fff !important;
+  background: #292929 !important;
+  border: none !important;
+}
+
+/* LOGO SAE - PERTAHANKAN WARNA ASLI INDEX.CSS */
+.logo .plane {
+  color: #ffc400 !important;
+  -webkit-text-fill-color: #ffc400 !important;
+}
+
+.logo .split-letter,
+.logo .gold {
+  background: linear-gradient(to right, #ffc400 50%, #ffffff 50%) !important;
+  -webkit-background-clip: text !important;
+  background-clip: text !important;
+  -webkit-text-fill-color: transparent !important;
+  color: transparent !important;
+}
+
+/* NAVIGASI BAWAH - ikon upload modern seperti index.css */
+.bottom-nav.sae-capsule-nav .nav-create-btn {
+  width: 29px !important;
+  height: 29px !important;
+  min-width: 29px !important;
+  min-height: 29px !important;
+  display: grid !important;
+  place-items: center !important;
+  border: 1.5px solid #ffc400 !important;
+  border-radius: 9px !important;
+  background: #111 !important;
+  color: #ffc400 !important;
+  box-shadow: 0 0 7px rgba(255,196,0,.12) !important;
+}
+
+.bottom-nav.sae-capsule-nav .nav-create-btn svg {
+  width: 19px !important;
+  height: 19px !important;
+  fill: none !important;
+  stroke: currentColor !important;
+  stroke-width: 1.8 !important;
+  stroke-linecap: round !important;
+  stroke-linejoin: round !important;
+}
+
+/* PANEL KOMENTAR - ukuran dan perilaku sama dengan index.css */
+.comment-overlay {
+  padding-top: 18px !important;
+  overflow: hidden !important;
+  overscroll-behavior: contain !important;
+}
+
+.comment-panel {
+  width: 100% !important;
+  max-width: 600px !important;
+  max-height: min(82dvh, 760px) !important;
+  height: min(680px, 82dvh) !important;
+  min-height: 240px !important;
+  display: flex !important;
+  flex-direction: column !important;
+  box-sizing: border-box !important;
+  padding: 10px 15px calc(12px + env(safe-area-inset-bottom)) !important;
+  overflow: hidden !important;
+  animation: commentSheetUp .22s ease-out !important;
+}
+
+.comment-list {
+  flex: 1 1 auto !important;
+  min-height: 80px !important;
+  overscroll-behavior: contain !important;
+  -webkit-overflow-scrolling: touch !important;
+}
+
+.comment-status,
+.comment-form {
+  flex: 0 0 auto !important;
+}
+
+.comment-form {
+  padding-bottom: 2px !important;
+}
+
+.comment-form input {
+  min-height: 42px !important;
+  box-sizing: border-box !important;
+}
+
+.comment-send {
+  min-width: 42px !important;
+  min-height: 42px !important;
+  flex: 0 0 42px !important;
+  display: grid !important;
+  place-items: center !important;
+  cursor: pointer !important;
+}
+
+@media (max-height: 500px) {
+  .comment-panel {
+    height: 96dvh !important;
+    max-height: 96dvh !important;
+    min-height: 180px !important;
+  }
+  .comment-handle {
+    margin-bottom: 8px !important;
+  }
+  .comment-list {
+    min-height: 50px !important;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .comment-panel {
+    animation: none !important;
+  }
+}
