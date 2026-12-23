@@ -314,6 +314,35 @@
       font-size: 10px;
       text-align: right;
     }
+    .private-message-actions {
+      display: flex;
+      justify-content: flex-end;
+      gap: 10px;
+      margin-top: 7px;
+    }
+    .private-message-action {
+      padding: 3px 0;
+      border: 0;
+      background: transparent;
+      color: #b8b8b8;
+      font-size: 10px;
+      cursor: pointer;
+    }
+    .private-message-action.withdraw {
+      color: #d6ad36;
+    }
+    .private-message-action.delete {
+      color: #aaa;
+    }
+    .private-message-action:disabled {
+      opacity: .5;
+      cursor: wait;
+    }
+    .private-message-bubble.withdrawn-message {
+      color: #929292;
+      font-style: italic;
+      border-style: dashed;
+    }
     .private-message-compose {
       display: flex;
       align-items: flex-end;
@@ -772,6 +801,15 @@
     .sae-profile-details-panel[hidden] {
       display: none !important;
     }
+    /* Data profil kosong disembunyikan utuh, termasuk label dan ruangnya. */
+    .sae-profile-details-panel .profile-fullname-row[hidden],
+    .sae-profile-details-panel #profileWebsiteWrap[hidden],
+    .sae-profile-details-panel #profileCityRow[hidden],
+    .sae-profile-details-panel #profileGenderRow[hidden],
+    .sae-profile-details-panel #profileRegisteredRow[hidden],
+    .sae-profile-details-panel .profile-bio-row[hidden] {
+      display: none !important;
+    }
     .sae-profile-details-panel .profile-detail-row {
       display: flex;
       flex-direction: column;
@@ -999,6 +1037,54 @@
   }
 </style>
 
+  <style id="profile-website-empty-final-fix">
+    #profileWebsiteWrap[hidden] {
+      display: none !important;
+      visibility: hidden !important;
+      height: 0 !important;
+      min-height: 0 !important;
+      margin: 0 !important;
+      padding: 0 !important;
+      overflow: hidden !important;
+    }
+  </style>
+  <style id="profile-website-layout-spacing-fix">
+    /* Saat Website disembunyikan, baris berikutnya naik tanpa menyisakan ruang. */
+    .sae-profile-details-panel {
+      gap: 0 !important;
+    }
+    .sae-profile-details-panel #profileWebsiteWrap[hidden] {
+      display: none !important;
+      height: 0 !important;
+      min-height: 0 !important;
+      margin: 0 !important;
+      padding: 0 !important;
+      border: 0 !important;
+    }
+    .sae-profile-details-panel #profileWebsiteWrap:not([hidden]) {
+      margin: 8px 0 !important;
+    }
+    .sae-profile-details-panel #profileExtraInfo {
+      margin: 0 !important;
+    }
+    .sae-profile-details-panel .profile-extra-item[hidden] {
+      display: none !important;
+      margin: 0 !important;
+      padding: 0 !important;
+    }
+  </style>
+  <style id="profile-empty-bio-final-fix">
+    #profileBioRow[hidden],
+    .sae-profile-details-panel #profileBioRow[hidden] {
+      display: none !important;
+      height: 0 !important;
+      min-height: 0 !important;
+      margin: 0 !important;
+      padding: 0 !important;
+      border: 0 !important;
+      overflow: hidden !important;
+    }
+  </style>
 </head>
 
 <body>
@@ -1033,9 +1119,9 @@
         <span class="username sae-profile-username" id="profileUsername">@username</span>
 
         <div class="sae-profile-details-panel" id="profileDetailsPanel">
-          <div class="profile-detail-row profile-fullname-row">
+          <div class="profile-detail-row profile-fullname-row" id="profileFullNameRow" hidden>
             <span class="profile-extra-label">Nama Lengkap</span>
-            <h2 id="profileName">Memuat profil...</h2>
+            <h2 id="profileName"></h2>
           </div>
 
           <div id="profileWebsiteWrap" class="profile-website-wrap" hidden>
@@ -1540,6 +1626,16 @@ function actionHTML(type, count, label) {
   new MutationObserver(update).observe(source, { childList: true, characterData: true, subtree: true });
 })();
 
+function renderProfileFullName(value) {
+  const row = document.getElementById("profileFullNameRow");
+  const name = document.getElementById("profileName");
+  if (!row || !name) return;
+
+  const fullName = String(value || "").trim();
+  name.textContent = fullName;
+  row.hidden = fullName.length === 0;
+}
+
 function renderProfileBio(value) {
   const bioElement = document.getElementById("profileBio");
   const bioRow = document.getElementById("profileBioRow");
@@ -1547,7 +1643,22 @@ function renderProfileBio(value) {
 
   const bioText = String(value || "").trim();
   bioElement.textContent = bioText;
-  bioRow.hidden = bioText.length === 0;
+
+  const isEmpty = bioText.length === 0;
+  bioRow.hidden = isEmpty;
+
+  // Pastikan label Bio dan seluruh barisnya benar-benar hilang saat kosong.
+  if (isEmpty) {
+    bioRow.style.setProperty("display", "none", "important");
+    bioRow.style.setProperty("margin", "0", "important");
+    bioRow.style.setProperty("padding", "0", "important");
+    bioRow.style.setProperty("border", "0", "important");
+  } else {
+    bioRow.style.removeProperty("display");
+    bioRow.style.removeProperty("margin");
+    bioRow.style.removeProperty("padding");
+    bioRow.style.removeProperty("border");
+  }
 }
 
 function renderProfileWebsite(value) {
@@ -1555,13 +1666,16 @@ function renderProfileWebsite(value) {
   const wrap = document.getElementById("profileWebsiteWrap");
   if (!link || !wrap) return;
 
+  // Kosongkan dan sembunyikan seluruh baris Website jika isinya dihapus.
   wrap.hidden = true;
   link.removeAttribute("href");
   link.textContent = "";
-  if (!value) return;
+
+  const websiteValue = String(value || "").trim();
+  if (!websiteValue) return;
 
   try {
-    const url = new URL(value);
+    const url = new URL(websiteValue);
     if (!["http:", "https:"].includes(url.protocol)) return;
     link.href = url.href;
     link.textContent = url.hostname.replace(/^www\./i, "");
@@ -1588,16 +1702,20 @@ function renderProfileExtraInfo(profile) {
     registeredValue.textContent = new Date(registeredAt).toLocaleDateString("id-ID", {
       day: "numeric", month: "long", year: "numeric"
     });
-    registeredRow.hidden = false;
   } else {
-    registeredValue.textContent = "";
-    registeredRow.hidden = true;
+    registeredValue.textContent = "—";
   }
+  registeredRow.hidden = false;
 
-  cityValue.textContent = profile?.city || "";
-  cityRow.hidden = !profile?.city;
-  genderValue.textContent = profile?.gender || "";
-  genderRow.hidden = !profile?.gender;
+  const city = String(profile?.city || "").trim();
+  cityValue.textContent = city;
+  cityRow.hidden = city.length === 0;
+
+  const gender = String(profile?.gender || "").trim();
+  const hasAnsweredGender = gender.length > 0 &&
+    gender.toLocaleLowerCase("id-ID") !== "memilih tidak menjawab";
+  genderValue.textContent = hasAnsweredGender ? gender : "";
+  genderRow.hidden = !hasAnsweredGender;
 }
 
 // =================================
@@ -1789,7 +1907,7 @@ refreshNotificationBadge();
       isFollowingViewedUser = false;
       followButton.hidden = true;
 
-      document.getElementById("profileName").textContent = "Selamat Datang";
+      renderProfileFullName("");
       document.getElementById("profileUsername").textContent = "Belum login";
       document.getElementById("profileBio").textContent =
         "Masuk atau daftar untuk mulai menggunakan SAE.";
@@ -1869,8 +1987,7 @@ console.log("RPC JSON:", JSON.stringify(profileRows));
       if (walletSection) walletSection.hidden = true;
       followButton.hidden = true;
 
-      document.getElementById("profileName").textContent =
-        "Profil belum ditemukan";
+      renderProfileFullName("");
 
       document.getElementById("profileUsername").textContent = "";
       document.getElementById("profileBio").textContent =
@@ -1965,8 +2082,7 @@ followButton.textContent = isFollowingViewedUser
   ? "✓ Mengikuti"
   : "＋ Ikuti";
 
-      document.getElementById("profileName").textContent =
-        profile.full_name || profile.username || "Pengguna";
+      renderProfileFullName(profile.full_name);
 
       document.getElementById("profileUsername").textContent =
         "@" + (profile.username || "");
@@ -2012,7 +2128,7 @@ followButton.textContent = isFollowingViewedUser
     const displayName =
       profile.full_name || profile.username || "Pengguna";
 
-    document.getElementById("profileName").textContent = displayName;
+    renderProfileFullName(profile.full_name);
 
     document.getElementById("profileUsername").textContent =
       "@" + (profile.username || "");
@@ -3480,8 +3596,7 @@ async function saveProfile() {
       );
     }
 
-    document.getElementById("profileName").textContent =
-      data.full_name || data.username || "Pengguna";
+    renderProfileFullName(data.full_name);
 
     document.getElementById("profileUsername").textContent =
       "@" + (data.username || "");
@@ -3616,9 +3731,24 @@ async function loadPrivateMessages() {
     } else {
       list.innerHTML = visibleMessages.map(item => {
         const mine = item.sender_id === currentUserId;
-        return '<div class="private-message-bubble ' + (mine ? 'mine' : '') + '">' +
-          escapePrivateMessageText(item.message) +
+        const withdrawn = item.message === "Pesan ini telah ditarik.";
+        const ageMs = Date.now() - new Date(item.created_at).getTime();
+        const canWithdraw = mine && !withdrawn && Number.isFinite(ageMs) && ageMs >= 0 && ageMs < 60000;
+        const messageText = withdrawn
+          ? "Pesan ini telah ditarik."
+          : escapePrivateMessageText(item.message);
+        const actions = mine
+          ? '<div class="private-message-actions">' +
+              (canWithdraw
+                ? '<button type="button" class="private-message-action withdraw" onclick="withdrawPrivateMessage(\'' + escapePrivateMessageText(item.id) + '\')">Tarik Pesan</button>'
+                : '') +
+              '<button type="button" class="private-message-action delete" onclick="hideOwnPrivateMessage(\'' + escapePrivateMessageText(item.id) + '\')">Hapus</button>' +
+            '</div>'
+          : '';
+        return '<div class="private-message-bubble ' + (mine ? 'mine' : '') + (withdrawn ? ' withdrawn-message' : '') + '">' +
+          messageText +
           '<span class="private-message-time">' + formatPrivateMessageTime(item.created_at) + '</span>' +
+          actions +
           '</div>';
       }).join("");
       list.scrollTop = list.scrollHeight;
@@ -3642,6 +3772,56 @@ async function loadPrivateMessages() {
     list.innerHTML = '<p class="private-message-empty">Pesan gagal dimuat: ' + escapePrivateMessageText(error.message) + '</p>';
   } finally {
     privateMessageLoading = false;
+  }
+}
+
+// Tarik pesan hanya dalam 60 detik. Teks penanda tetap dikirim ke akun penerima
+// sehingga notifikasi belum dibaca tetap dihitung dan penerima melihat keterangannya.
+async function withdrawPrivateMessage(messageId) {
+  if (!currentUserId || !messageId) return;
+  if (!confirm("Tarik pesan ini? Pesan akan berubah menjadi keterangan di akun penerima.")) return;
+
+  const cutoff = new Date(Date.now() - 60000).toISOString();
+  try {
+    const { data, error } = await db
+      .from("sae_private_messages")
+      .update({ message: "Pesan ini telah ditarik." })
+      .eq("id", messageId)
+      .eq("sender_id", currentUserId)
+      .gt("created_at", cutoff)
+      .neq("message", "Pesan ini telah ditarik.")
+      .select("id");
+
+    if (error) throw error;
+    if (!data || data.length === 0) {
+      alert("Waktu untuk menarik pesan sudah lewat atau pesan tidak dapat ditarik.");
+      await loadPrivateMessages();
+      return;
+    }
+    await loadPrivateMessages();
+  } catch (error) {
+    console.error("Gagal menarik pesan:", error);
+    alert("Pesan gagal ditarik: " + error.message);
+  }
+}
+
+// Hapus hanya dari tampilan akun pengirim. Pesan di akun penerima tetap ada.
+async function hideOwnPrivateMessage(messageId) {
+  if (!currentUserId || !messageId) return;
+  if (!confirm("Hapus pesan ini dari akun kamu saja? Pesan di akun penerima tetap ada.")) return;
+
+  try {
+    const { error } = await db
+      .from("sae_private_messages")
+      .update({ sender_hidden: true })
+      .eq("id", messageId)
+      .eq("sender_id", currentUserId);
+
+    if (error) throw error;
+    await loadPrivateMessages();
+  } catch (error) {
+    console.error("Gagal menghapus pesan dari akun sendiri:", error);
+    alert("Pesan gagal dihapus: " + error.message);
   }
 }
 
