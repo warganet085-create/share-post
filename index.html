@@ -1,5 +1,3 @@
-
-
 <!DOCTYPE html>
 <html lang="id">
 <head>
@@ -142,9 +140,13 @@ html, body, .app, #feed {
 .comment-author{font-size:12px;font-weight:750;line-height:1.35;margin:0 0 3px;color:#fff}
 .comment-content{font-size:13px;line-height:1.45;white-space:pre-wrap;overflow-wrap:anywhere;color:#eee}
 .comment-meta{display:flex;align-items:center;gap:13px;margin:5px 0 0 10px;color:#888;font-size:10px;line-height:1.3}
-.comment-reply-button,.comment-delete{padding:0;border:0;background:none;color:#aaa;font-size:10px;font-weight:700;cursor:pointer}
+.comment-reply-button,.comment-delete,.comment-like-button{padding:0;border:0;background:none;color:#aaa;font-size:10px;font-weight:700;cursor:pointer}
 .comment-reply-button:active,.comment-delete:active{color:#ffc400}
-.comment-replies{margin:10px 0 0 13px;padding-left:11px;border-left:1px solid #383838}
+.comment-like-button{display:inline-flex;align-items:center;gap:4px}
+.comment-like-button .thumb{font-size:13px;line-height:1}
+.comment-like-button.liked{color:#ffc400}
+.comment-like-button:disabled{opacity:.55;cursor:wait}
+.comment-replies{margin:10px 0 0 13px;padding-left:0;border-left:0}
 .comment-reply-item{display:flex;align-items:flex-start;gap:8px;margin:0 0 11px;min-width:0}
 .comment-reply-item:last-child{margin-bottom:2px}
 .comment-reply-avatar{width:25px;height:25px;min-width:25px;flex:0 0 25px;border-radius:50%;object-fit:cover}
@@ -161,7 +163,7 @@ html, body, .app, #feed {
 .comment-form.reply-mode{border-top:1px solid rgba(255,196,0,.22)}
 .comment-status{padding:0 14px;font-size:11px}
 .comment-empty{padding:30px 12px;text-align:center;font-size:13px;color:#888}
-@media(max-width:420px){.comment-list{padding:12px 12px 16px}.comment-item{gap:8px;margin-bottom:15px}.comment-avatar{width:30px!important;height:30px!important;min-width:30px;flex-basis:30px}.comment-bubble{padding:8px 10px}.comment-replies{margin-left:9px;padding-left:9px}}
+@media(max-width:420px){.comment-list{padding:12px 12px 16px}.comment-item{gap:8px;margin-bottom:15px}.comment-avatar{width:30px!important;height:30px!important;min-width:30px;flex-basis:30px}.comment-bubble{padding:8px 10px}.comment-replies{margin-left:9px;padding-left:0;border-left:0}}
 
 </style>
 
@@ -250,7 +252,7 @@ html, body, .app, #feed {
   stroke:currentColor!important;stroke-width:1.8!important;stroke-linecap:round!important;stroke-linejoin:round!important}
 #messageBadge{position:absolute!important;top:-5px!important;right:-5px!important;min-width:17px!important;height:17px!important;
   box-sizing:border-box!important;padding:0 4px!important;display:flex;align-items:center;justify-content:center;
-  border:2px solid #050505!important;border-radius:999px!important;background:#ef3038!important;color:#fff!important;
+  border:2px solid #050505!important;border-radius:999px!important;background:#777!important;color:#fff!important;
   font:800 9px/1 Arial,sans-serif!important;white-space:nowrap!important}
 #messageBadge[hidden]{display:none!important}
 </style>
@@ -605,6 +607,45 @@ html, body, .app, #feed {
 </div>
 
 <script>
+/* FUNGSI HASHTAG CADANGAN SAE.
+   Dipakai bila hashtag.js gagal dimuat atau belum menyediakan renderHashtags.
+   Tautan tetap menuju halaman hashtag.html seperti sistem hashtag SHARE POST. */
+if (typeof window.renderHashtags !== "function") {
+  window.renderHashtags = function (value) {
+    const fragment = document.createDocumentFragment();
+    const source = String(value == null ? "" : value);
+    const pattern = /(^|\s)(#[\p{L}\p{N}_]+)/gu;
+    let lastIndex = 0;
+    let match;
+
+    while ((match = pattern.exec(source)) !== null) {
+      const full = match[0];
+      const prefix = match[1] || "";
+      const tag = match[2];
+      const start = match.index;
+      const tagStart = start + prefix.length;
+
+      if (tagStart > lastIndex) {
+        fragment.appendChild(document.createTextNode(source.slice(lastIndex, tagStart)));
+      } else if (prefix) {
+        fragment.appendChild(document.createTextNode(prefix));
+      }
+
+      const link = document.createElement("a");
+      link.href = "hashtag.html?tag=" + encodeURIComponent(tag.slice(1));
+      link.className = "hashtag-link";
+      link.textContent = tag;
+      fragment.appendChild(link);
+      lastIndex = tagStart + tag.length;
+    }
+
+    if (lastIndex < source.length) {
+      fragment.appendChild(document.createTextNode(source.slice(lastIndex)));
+    }
+    return fragment;
+  };
+}
+
 /* BADGE PESAN PRIBADI SAE. Dipanggil oleh halaman pesan setelah jumlah pesan belum dibaca diketahui. */
 window.setMessageUnreadCount = function (value) {
   const badge = document.getElementById("messageBadge");
@@ -635,6 +676,7 @@ let previewObjectURL = null;
 let realtimeChannel = null;
 let activeCommentPostId = null;
 let activeReplyCommentId = null;
+let expandedReplyCommentId = null;
 let activeReplyAuthorName = "";
 
   /* SISTEM NOTIFIKASI SAE */
@@ -677,6 +719,94 @@ async function refreshNotificationBadge() {
     console.error("Gagal memuat jumlah notifikasi:", error);
   }
 }
+
+/* BADGE PESAN PRIBADI: hitung pesan masuk yang belum dibaca. */
+let privateMessageChannel = null;
+let privateMessageBadgeTimer = null;
+
+async function refreshMessageBadge() {
+  const badge = document.getElementById("messageBadge");
+
+  if (!badge || !supabaseClient || !currentUser) {
+    if (badge) {
+      badge.textContent = "0";
+      badge.hidden = true;
+    }
+    return;
+  }
+
+  try {
+    const { count, error } = await supabaseClient
+      .from("sae_private_messages")
+      .select("id", { count: "exact", head: true })
+      .eq("recipient_id", currentUser.id)
+      .is("read_at", null)
+      // Pesan lama yang recipient_hidden-nya NULL juga tetap dihitung.
+      .or("recipient_hidden.is.null,recipient_hidden.eq.false");
+
+    if (error) throw error;
+    window.setMessageUnreadCount(count || 0);
+  } catch (error) {
+    console.error("Gagal memuat jumlah pesan belum dibaca:", error);
+  }
+}
+
+/* Realtime pesan masuk: badge akun penerima berubah tanpa perlu refresh. */
+async function subscribeToPrivateMessages() {
+  if (!supabaseClient) return;
+
+  if (privateMessageChannel) {
+    await supabaseClient.removeChannel(privateMessageChannel);
+    privateMessageChannel = null;
+  }
+
+  if (!currentUser) {
+    if (privateMessageBadgeTimer) {
+      clearInterval(privateMessageBadgeTimer);
+      privateMessageBadgeTimer = null;
+    }
+    await refreshMessageBadge();
+    return;
+  }
+
+  const userId = currentUser.id;
+  await refreshMessageBadge();
+
+  // Cadangan jika Realtime Supabase terlambat atau belum tersambung.
+  // Hanya menghitung pesan belum dibaca saat halaman Post terbuka.
+  if (privateMessageBadgeTimer) {
+    clearInterval(privateMessageBadgeTimer);
+  }
+  privateMessageBadgeTimer = setInterval(() => {
+    if (!document.hidden && currentUser && currentUser.id === userId) {
+      void refreshMessageBadge();
+    }
+  }, 15000);
+
+  privateMessageChannel = supabaseClient
+    .channel("sae-private-message-badge-" + userId)
+    .on(
+      "postgres_changes",
+      {
+        event: "*",
+        schema: "public",
+        table: "sae_private_messages",
+        filter: "recipient_id=eq." + userId
+      },
+      () => {
+        void refreshMessageBadge();
+      }
+    )
+    .subscribe();
+}
+
+/* Perbarui angka setelah kembali dari halaman pesan atau aplikasi latar belakang. */
+window.addEventListener("focus", () => {
+  void refreshMessageBadge();
+});
+document.addEventListener("visibilitychange", () => {
+  if (!document.hidden) void refreshMessageBadge();
+});
 
 /* REALTIME NOTIFIKASI */
 
@@ -1279,6 +1409,8 @@ updateAccountButton();
 // Keduanya berjalan di latar belakang setelah sesi akun tersedia.
 void refreshNotificationBadge();
 void subscribeToNotifications();
+void refreshMessageBadge();
+void subscribeToPrivateMessages();
 
 supabaseClient.auth.onAuthStateChange((event, session) => {
   currentUser = session?.user || null;
@@ -1293,10 +1425,13 @@ supabaseClient.auth.onAuthStateChange((event, session) => {
   updateAccountButton();
 
   setTimeout(async () => {
+    // Refresh pesan dilakukan lebih awal agar badge akun penerima segera sinkron.
+    void refreshMessageBadge();
     await refreshAllLikeStates();
     await refreshAllSavedStates();
     await refreshAllFollowStates();
     await subscribeToNotifications();
+    await subscribeToPrivateMessages();
     await loadStories();
     await loadReels();
     await loadAdaptivePromotion("post");
@@ -1827,7 +1962,7 @@ async function likePost(button) {
 async function refreshLikeCount(postId) {
   if (!supabaseClient || !postId) return;
   const { count, error } = await supabaseClient.from("post_likes")
-    .select("user_id", { count: "exact", head: true }).eq("post_id", postId);
+    .select("user_id", { count: "exact", head: true  }).eq("post_id", postId);
   if (error) { console.error("Gagal menghitung Like:", error); return; }
   const card = document.querySelector('.post-card[data-post-id="' + postId + '"]');
   if (!card) return;
@@ -1836,7 +1971,8 @@ async function refreshLikeCount(postId) {
   const label = button.querySelector("span");
   if (label) label.textContent = (count || 0) + " Like";
   if (currentUser) {
-    const { data, error: likeError } = await supabaseClient.from("post_likes")
+    const { data,
+             error: likeError } = await supabaseClient.from("post_likes")
       .select("post_id").eq("post_id", postId).eq("user_id", currentUser.id).maybeSingle();
     if (likeError) { console.error("Gagal memeriksa status Like:", likeError); return; }
     button.classList.toggle("liked", !!data);
@@ -1865,7 +2001,8 @@ function openCreateMenu() {
 }
 function closeCreateMenu() {
   document.getElementById("createOverlay").classList.remove("show");
-  document.querySelector(".nav-create").classList.remove("is-active");
+  document.querySelector
+  (".nav-create").classList.remove("is-active");
   resetMedia();
 }
 function outsideClose(event) { if (event.target.id === "createOverlay") closeCreateMenu(); }
@@ -2013,21 +2150,26 @@ async function publishPost() {
   publishButton.disabled = true; publishButton.textContent = "Mengunggah...";
   let mediaUrl = null;
   let thumbnailUrl = null;
+  let uploadStage = "Menyiapkan postingan";
   const mediaType = selectedType === "foto" ? "image" : selectedType === "video" ? "video" : null;
   try {
     if (selectedFile) {
+      uploadStage = "Mengunggah file ke Storage (post-media)";
       const extension = (selectedFile.name.split(".").pop() || "bin").toLowerCase().replace(/[^a-z0-9]/g, "");
       const filePath = currentUser.id + "/" + Date.now() + "-" + crypto.randomUUID() + "." + extension;
       const { error: uploadError } = await supabaseClient.storage.from(STORAGE_BUCKET)
         .upload(filePath, selectedFile, { cacheControl: "3600", upsert: false, contentType: selectedFile.type });
       if (uploadError) throw uploadError;
       const { data: publicData } = supabaseClient.storage.from(STORAGE_BUCKET).getPublicUrl(filePath);
+      if (!publicData?.publicUrl) throw new Error("URL media publik gagal dibuat.");
       mediaUrl = publicData.publicUrl;
 
       // Sampul dibuat dari file lokal, bukan dengan mengunduh ulang video dari Storage.
       if (mediaType === "video") {
+        uploadStage = "Membuat gambar sampul video";
         const thumbnailBlob = await createVideoThumbnail(selectedFile);
         const thumbnailPath = currentUser.id + "/thumbnails/" + Date.now() + "-" + crypto.randomUUID() + ".jpg";
+        uploadStage = "Mengunggah gambar sampul video";
         const { error: thumbnailError } = await supabaseClient.storage.from(STORAGE_BUCKET)
           .upload(thumbnailPath, thumbnailBlob, {
             cacheControl: "31536000",
@@ -2039,6 +2181,7 @@ async function publishPost() {
         thumbnailUrl = thumbnailPublicData.publicUrl;
       }
     }
+    uploadStage = "Mengambil profil akun";
     const { data: userProfile, error: profileError } = await supabaseClient.from("profiles")
       .select("username, full_name, avatar_url").eq("id", currentUser.id).maybeSingle();
     if (profileError) throw profileError;
@@ -2051,6 +2194,7 @@ async function publishPost() {
   thumbnail_url: thumbnailUrl,
   category: category
 };
+    uploadStage = "Menyimpan data postingan ke tabel posts";
     const { data, error } = await supabaseClient.from("posts").insert(payload).select().single();
     if (error) throw error;
     if (data.media_type === null) addPostToFeed(data, true);
@@ -2070,8 +2214,8 @@ if (data.media_type === "video") {
 alert("Postingan berhasil dipublikasikan.");
     
   } catch (error) {
-    console.error("Gagal mempublikasikan:", error);
-    alert("Postingan gagal disimpan: " + (error.message || "Kesalahan tidak diketahui"));
+    console.error("Gagal mempublikasikan pada tahap: " + uploadStage, error);
+    alert("Postingan gagal disimpan.\nTahap: " + uploadStage + "\nPesan: " + (error.message || "Kesalahan tidak diketahui") + "\nPeriksa koneksi internet dan coba lagi setelah tahap kegagalan diketahui.");
   } finally { publishButton.disabled = false; publishButton.textContent = "Publikasikan"; }
 }
 
@@ -2733,6 +2877,7 @@ function openComments(postId) {
     alert("Ini postingan contoh. Komentar database tersedia pada postingan yang tersimpan di Supabase."); return;
   }
   activeCommentPostId = postId;
+  expandedReplyCommentId = null;
   cancelCommentReply();
   document.getElementById("commentOverlay").classList.add("show");
   document.getElementById("commentList").innerHTML = '<div class="comment-empty">Memuat komentar...</div>';
@@ -2743,6 +2888,7 @@ function openComments(postId) {
 function closeComments() {
   document.getElementById("commentOverlay").classList.remove("show");
   activeCommentPostId = null;
+  expandedReplyCommentId = null;
   cancelCommentReply();
 }
 function commentOutsideClose(event) { if (event.target.id === "commentOverlay") closeComments(); }
@@ -2758,6 +2904,43 @@ async function refreshCommentCount(postId) {
     const label = card.querySelector(".comment-count");
     if (label) label.textContent = (count || 0) + " Komentar";
   });
+}
+
+/* LIKE KOMENTAR UTAMA - ikon jempol tangan */
+async function toggleCommentLike(commentId, button) {
+  if (!currentUser) {
+    alert("Silakan masuk terlebih dahulu untuk menyukai komentar.");
+    if (typeof openAuth === "function") openAuth();
+    return;
+  }
+  if (!supabaseClient || !commentId || !button) return;
+  button.disabled = true;
+  try {
+    const { data: existing, error: findError } = await supabaseClient
+      .from("post_comment_likes")
+      .select("id")
+      .eq("comment_id", commentId)
+      .eq("user_id", currentUser.id)
+      .is("reply_id", null)
+      .maybeSingle();
+    if (findError) throw findError;
+    if (existing) {
+      const { error } = await supabaseClient.from("post_comment_likes")
+        .delete().eq("id", existing.id).eq("user_id", currentUser.id);
+      if (error) throw error;
+    } else {
+      const { error } = await supabaseClient.from("post_comment_likes").insert({
+        user_id: currentUser.id, comment_id: commentId, reply_id: null
+      });
+      if (error) throw error;
+    }
+    await loadComments();
+  } catch (error) {
+    console.error("Gagal memberi like komentar:", error);
+    const status = document.getElementById("commentStatus");
+    if (status) status.textContent = "Like gagal: " + (error.message || error);
+    button.disabled = false;
+  }
 }
 
 /* MUAT KOMENTAR + BALASAN */
@@ -2787,6 +2970,16 @@ async function loadComments() {
     .in("comment_id", commentIds).order("created_at", { ascending: true });
   if (replyError) console.error("Gagal memuat balasan komentar:", replyError);
   else replies = replyData || [];
+
+  // Ambil jumlah like komentar utama dan status like pengguna saat ini.
+  let commentLikes = [];
+  const { data: likeData, error: likeError } = await supabaseClient
+    .from("post_comment_likes")
+    .select("id,user_id,comment_id,reply_id")
+    .in("comment_id", commentIds)
+    .is("reply_id", null);
+  if (likeError) console.error("Gagal memuat like komentar:", likeError);
+  else commentLikes = likeData || [];
 
   const userIds = [...new Set([
     ...data.map(c => c.user_id),
@@ -2821,15 +3014,58 @@ async function loadComments() {
     const content = document.createElement("div"); content.className = "comment-content"; content.textContent = comment.content;
     bubble.append(author, content);
 
+    const commentReplies = replies.filter(r => String(r.comment_id) === String(comment.id));
+
     const meta = document.createElement("div"); meta.className = "comment-meta";
-    const time = document.createElement("span"); time.textContent = formatPostTime(comment.created_at); meta.append(time);
-    const replyButton = document.createElement("button"); replyButton.type = "button";
-    replyButton.className = "comment-reply-button"; replyButton.textContent = "Balas";
+    // Waktu/tanggal komentar sengaja tidak ditampilkan.
+    const replyButton = document.createElement("button");
+    replyButton.type = "button";
+    replyButton.className = "comment-reply-button";
+    const updateReplyButton = () => {
+      const isExpanded = String(expandedReplyCommentId) === String(comment.id);
+      replyButton.textContent = commentReplies.length
+        ? (isExpanded ? "Sembunyikan balasan (" + commentReplies.length + ")" : "Balas (" + commentReplies.length + ")")
+        : "Balas";
+      replyButton.setAttribute("aria-expanded", String(isExpanded));
+    };
+    updateReplyButton();
     replyButton.onclick = () => {
-      if (activeReplyCommentId === comment.id) cancelCommentReply();
-      else setCommentReplyMode(comment.id, authorName);
+      const wasExpanded = String(expandedReplyCommentId) === String(comment.id);
+      if (wasExpanded) {
+        expandedReplyCommentId = null;
+        replyList.hidden = true;
+        if (String(activeReplyCommentId) === String(comment.id)) cancelCommentReply();
+      } else {
+        // Accordion tunggal: buka komentar yang dipilih dan tutup balasan lain.
+        expandedReplyCommentId = comment.id;
+        list.querySelectorAll(".comment-replies").forEach(thread => { thread.hidden = true; });
+        list.querySelectorAll(".comment-reply-button").forEach(button => {
+          const owner = button.closest(".comment-item");
+          const ownerId = owner?.dataset.commentId;
+          const ownerCount = owner?.querySelector(".comment-replies")?.children.length || 0;
+          button.textContent = ownerCount ? "Balas (" + ownerCount + ")" : "Balas";
+          button.setAttribute("aria-expanded", "false");
+        });
+        replyList.hidden = false;
+        setCommentReplyMode(comment.id, authorName);
+      }
+      updateReplyButton();
     };
     meta.append(replyButton);
+
+    const ownLikes = commentLikes.filter(like =>
+      String(like.comment_id) === String(comment.id)
+    );
+    const likedByMe = !!currentUser && ownLikes.some(like => like.user_id === currentUser.id);
+    const likeButton = document.createElement("button");
+    likeButton.type = "button";
+    likeButton.className = "comment-like-button" + (likedByMe ? " liked" : "");
+    likeButton.innerHTML = '<span class="thumb" aria-hidden="true">👍</span><span>' + ownLikes.length + '</span>';
+    likeButton.setAttribute("aria-label", "Sukai komentar");
+    likeButton.setAttribute("aria-pressed", String(likedByMe));
+    likeButton.onclick = () => toggleCommentLike(comment.id, likeButton);
+    meta.append(likeButton);
+
     if (currentUser && currentUser.id === comment.user_id) {
       const remove = document.createElement("button"); remove.type = "button";
       remove.className = "comment-delete"; remove.textContent = "Hapus";
@@ -2837,8 +3073,10 @@ async function loadComments() {
     }
     body.append(bubble, meta);
 
-    const replyList = document.createElement("div"); replyList.className = "comment-replies";
-    replies.filter(r => r.comment_id === comment.id).forEach(reply => {
+    const replyList = document.createElement("div");
+    replyList.className = "comment-replies";
+    replyList.hidden = true;
+    commentReplies.forEach(reply => {
       const rp = profileMap.get(reply.user_id);
       const replyItem = document.createElement("div"); replyItem.className = "comment-reply-item";
       const replyAvatar = document.createElement("img"); replyAvatar.className = "comment-reply-avatar";
@@ -2852,8 +3090,7 @@ async function loadComments() {
       replyContent.textContent = reply.content;
       replyBubble.append(replyAuthor, replyContent);
       const replyMeta = document.createElement("div"); replyMeta.className = "comment-meta";
-      const replyTime = document.createElement("span"); replyTime.textContent = formatPostTime(reply.created_at);
-      replyMeta.append(replyTime);
+      // Waktu/tanggal balasan sengaja tidak ditampilkan.
       if (currentUser && currentUser.id === reply.user_id) {
         const delReply = document.createElement("button"); delReply.type = "button";
         delReply.className = "comment-delete"; delReply.textContent = "Hapus";
@@ -2864,6 +3101,7 @@ async function loadComments() {
       replyList.append(replyItem);
     });
     body.append(replyList);
+    item.dataset.commentId = String(comment.id);
     item.append(avatar, body); list.append(item);
   });
   list.scrollTop = list.scrollHeight;
@@ -2894,7 +3132,8 @@ async function sendComment(event) {
       cancelCommentReply();
       status.textContent = "Balasan berhasil dikirim.";
     } else {
-      const { data: userProfile, error: profileError } = await supabaseClient.from("profiles")
+      uploadStage = "Mengambil profil akun";
+    const { data: userProfile, error: profileError } = await supabaseClient.from("profiles")
         .select("username, full_name, avatar_url").eq("id", currentUser.id).maybeSingle();
       if (profileError) console.error("Gagal mengambil profil:", profileError);
       const authorName = userProfile?.full_name || userProfile?.username || currentUser.email?.split("@")[0] || "Pengguna";
