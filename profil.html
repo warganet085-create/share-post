@@ -180,6 +180,182 @@
     #editProfileButton span[aria-hidden="true"] {
       font-size: 14px !important;
     }
+    /* Tombol profil dibuat ringkas dan minimalis. */
+    .profile-card {
+      position: relative !important;
+    }
+    .profile-action-row {
+      display: flex !important;
+      align-items: center !important;
+      justify-content: center !important;
+      flex-wrap: wrap !important;
+      gap: 8px !important;
+      min-height: 58px;
+    }
+    #messageProfileButton {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 116px !important;
+      min-width: 116px !important;
+      min-height: 38px !important;
+      margin: 10px auto !important;
+      padding: 7px 14px !important;
+      border: 1px solid #ffc400 !important;
+      border-radius: 11px !important;
+      background: #ffc400 !important;
+      color: #050505 !important;
+      font-size: 13px !important;
+      font-weight: 700 !important;
+      letter-spacing: .2px;
+      cursor: pointer;
+    }
+    #messageProfileButton[hidden] { display: none !important; }
+
+    /* Tombol Ikuti dipindahkan ke pojok kiri atas kartu profil. */
+    #followProfileButton {
+      position: absolute !important;
+      top: 14px !important;
+      right: 14px !important;
+      left: auto !important;
+      z-index: 5 !important;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: auto !important;
+      min-width: 88px !important;
+      min-height: 32px !important;
+      margin: 0 !important;
+      padding: 6px 11px !important;
+      border: 1px solid #ffc400 !important;
+      border-radius: 9px !important;
+      background: #ffc400 !important;
+      color: #050505 !important;
+      font-size: 11px !important;
+      font-weight: 700 !important;
+      line-height: 1.2 !important;
+      cursor: pointer;
+    }
+    #followProfileButton[hidden] { display: none !important; }
+
+    #privateMessageModal {
+      position: fixed;
+      inset: 0;
+      z-index: 9999;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 14px;
+      background: rgba(0,0,0,.78);
+      box-sizing: border-box;
+    }
+    #privateMessageModal .private-message-panel {
+      display: flex;
+      flex-direction: column;
+      width: 100%;
+      max-width: 460px;
+      height: min( min(720px, 88dvh), 720px );
+      min-height: 360px;
+      overflow: hidden;
+      border: 1px solid #292929;
+      border-radius: 16px;
+      background: #080808;
+      box-shadow: 0 16px 50px rgba(0,0,0,.6);
+    }
+    .private-message-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 14px 16px;
+      border-bottom: 1px solid #252525;
+    }
+    .private-message-header strong { color: #ffc400; font-size: 14px; }
+    .private-message-header button {
+      border: 0; background: transparent; color: #c9c9c9;
+      font-size: 24px; cursor: pointer;
+    }
+    #privateMessageList {
+      flex: 1;
+      min-height: 0;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+      padding: 14px;
+    }
+    .private-message-empty {
+      margin: auto;
+      color: #888;
+      text-align: center;
+      font-size: 13px;
+    }
+    .private-message-bubble {
+      max-width: 82%;
+      padding: 9px 12px;
+      border: 1px solid #292929;
+      border-radius: 13px;
+      background: #151515;
+      color: #eee;
+      font-size: 13px;
+      line-height: 1.45;
+      overflow-wrap: anywhere;
+      white-space: pre-wrap;
+    }
+    .private-message-bubble.mine {
+      align-self: flex-end;
+      border-color: rgba(255,196,0,.35);
+      background: #211b08;
+    }
+    .private-message-time {
+      display: block;
+      margin-top: 5px;
+      color: #929292;
+      font-size: 10px;
+      text-align: right;
+    }
+    .private-message-compose {
+      display: flex;
+      align-items: flex-end;
+      gap: 8px;
+      padding: 11px;
+      border-top: 1px solid #252525;
+    }
+    #privateMessageInput {
+      flex: 1;
+      min-width: 0;
+      min-height: 42px;
+      max-height: 110px;
+      resize: vertical;
+      padding: 10px 12px;
+      border: 1px solid #333;
+      border-radius: 11px;
+      outline: none;
+      background: #111;
+      color: #eee;
+      font: inherit;
+      font-size: 13px;
+      box-sizing: border-box;
+    }
+    #privateMessageSendButton {
+      min-height: 42px;
+      padding: 0 15px;
+      border: 1px solid #ffc400;
+      border-radius: 11px;
+      background: #ffc400;
+      color: #050505;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    #privateMessageSendButton:disabled { opacity: .55; cursor: wait; }
+    #privateMessageStatus {
+      min-height: 16px;
+      margin: 0;
+      padding: 0 12px 8px;
+      color: #d7b84e;
+      font-size: 11px;
+    }
     .profile-stats { margin-top: 18px; }
     @media (max-width: 420px) {
       .profile-photo { width: 96px !important; height: 96px !important; min-width: 96px !important; }
@@ -270,7 +446,6 @@
       }
     }
 
-
     /* Menu titik tiga untuk mengelola postingan milik sendiri */
     .profile-post-card { position: relative; }
     .profile-post-tools {
@@ -282,10 +457,10 @@
     .profile-post-more {
       width: 34px;
       height: 34px;
-      border: 1px solid rgba(255,196,0,.22);
+      border: 1px solid rgba(160,160,160,.22);
       border-radius: 50%;
       background: rgba(5,5,5,.88);
-      color: #ffc400;
+      color: #a0a0a0;
       font-size: 21px;
       line-height: 1;
       display: grid;
@@ -316,105 +491,599 @@
     }
     .profile-post-delete:disabled { opacity: .55; }
 
-  </style>
+  
+    /* PROFIL SAE - tampilan minimalis terinspirasi referensi */
+    .profile-card {
+      background: #101010;
+      border: 1px solid #242424;
+      border-radius: 18px;
+      padding: 22px 14px 18px;
+      overflow: hidden;
+    }
+    .profile-top {
+      gap: 10px !important;
+    }
+    .profile-photo {
+      width: 112px !important;
+      height: 112px !important;
+      min-width: 112px !important;
+      border-radius: 50% !important;
+      overflow: hidden;
+      object-fit: cover;
+    }
+    .profile-info {
+      text-align: center !important;
+    }
+    #profileBio {
+      text-align: center;
+      color: #999;
+    }
+    .profile-identity-info,
+    .profile-website-wrap,
+    .profile-extra-info {
+      margin-left: auto;
+      margin-right: auto;
+    }
+    .profile-stats {
+      border-top: 1px solid #292929;
+      border-bottom: 1px solid #292929;
+      margin-top: 18px !important;
+    }
+    .profile-action-row {
+      margin-top: 10px;
+    }
+    /* Header dan pencarian atas dihilangkan; navigasi bawah tetap aktif. */
+
+    /* Layout profil mengikuti referensi: statistik mengapit foto profil. */
+    .sae-profile-card {
+      position: relative !important;
+      width: calc(100% - 18px) !important;
+      max-width: 430px !important;
+      margin: 12px auto 16px !important;
+      padding: 14px 14px 18px !important;
+      border: 1px solid #252525 !important;
+      border-radius: 18px !important;
+      background:
+        repeating-linear-gradient(120deg, rgba(255,255,255,.018) 0 42px, transparent 42px 105px),
+        #101010 !important;
+      box-sizing: border-box !important;
+      overflow: hidden !important;
+    }
+    .sae-profile-topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 34px;
+      margin: 0 0 6px;
+    }
+    .sae-profile-back,
+    .sae-profile-more {
+      width: 32px;
+      height: 32px;
+      display: grid;
+      place-items: center;
+      padding: 0;
+      border: 0;
+      background: transparent;
+      color: #eee;
+      font-size: 25px;
+      line-height: 1;
+      cursor: pointer;
+    }
+    .sae-profile-topline {
+      width: 82px;
+      height: 9px;
+      border-radius: 20px;
+      background: #242424;
+    }
+    .sae-profile-hero {
+      display: grid;
+      grid-template-columns: minmax(52px, 1fr) 116px minmax(52px, 1fr);
+      align-items: end;
+      gap: 8px;
+      width: 100%;
+      max-width: 330px;
+      margin: 10px auto 14px;
+    }
+    .sae-profile-photo {
+      width: 116px !important;
+      height: 116px !important;
+      min-width: 116px !important;
+      margin: 0 auto !important;
+      border-radius: 50% !important;
+      overflow: hidden !important;
+      border: 0 !important;
+      background: #252525 !important;
+      box-shadow: 0 0 0 1px rgba(255,255,255,.08);
+    }
+    .sae-profile-photo img {
+      display: block;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      border-radius: 50%;
+    }
+    .sae-profile-side-stat {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 3px;
+      padding-bottom: 12px;
+      min-width: 0;
+      color: #eee;
+      text-align: center;
+    }
+    .sae-profile-side-stat strong {
+      font-size: 17px;
+      line-height: 1.15;
+      font-weight: 700;
+    }
+    .sae-profile-side-stat span {
+      color: #858585;
+      font-size: 11px;
+      line-height: 1.2;
+    }
+    .sae-profile-info {
+      width: 100% !important;
+      padding: 0 8px !important;
+      text-align: center !important;
+      box-sizing: border-box !important;
+    }
+    .sae-profile-info #profileName {
+      margin: 2px 0 2px !important;
+      color: #f1f1f1 !important;
+      font-size: 21px !important;
+      line-height: 1.25 !important;
+      font-weight: 700 !important;
+      text-align: center;
+    }
+    .sae-profile-username {
+      display: block;
+      margin: 0 auto 7px;
+      color: #888 !important;
+      font-size: 12px !important;
+      text-align: center;
+    }
+    .sae-profile-info #profileBio {
+      max-width: 330px;
+      margin: 0 auto 12px !important;
+      color: #999 !important;
+      font-size: 12px !important;
+      line-height: 1.45 !important;
+      text-align: center;
+    }
+    .sae-profile-info .profile-website-wrap,
+    .sae-profile-info .profile-extra-info {
+      max-width: 330px !important;
+      margin: 8px auto 0 !important;
+      text-align: left !important;
+    }
+    .sae-profile-info .profile-website-wrap,
+    .sae-profile-info .profile-extra-item {
+      font-size: 11px !important;
+      line-height: 1.4 !important;
+    }
+    .sae-profile-hidden-stats {
+      display: none !important;
+    }
+    .sae-profile-actions {
+      display: flex !important;
+      justify-content: center !important;
+      align-items: center !important;
+      min-height: 42px !important;
+      margin: 12px 0 0 !important;
+      gap: 10px !important;
+    }
+    .sae-profile-actions #editProfileButton,
+    .sae-profile-actions #followProfileButton,
+    .sae-profile-actions #messageProfileButton {
+      position: static !important;
+      display: inline-flex !important;
+      align-items: center !important;
+      justify-content: center !important;
+      width: auto !important;
+      min-width: 112px !important;
+      min-height: 38px !important;
+      margin: 0 !important;
+      padding: 8px 18px !important;
+      border: 1px solid #aaa !important;
+      border-radius: 22px !important;
+      background: transparent !important;
+      color: #eee !important;
+      font-size: 12px !important;
+      font-weight: 500 !important;
+      line-height: 1.2 !important;
+      box-shadow: none !important;
+    }
+    .sae-profile-actions #editProfileButton[style*="display: none"] {
+      display: none !important;
+    }
+    .sae-profile-actions #followProfileButton[hidden],
+    .sae-profile-actions #messageProfileButton[hidden] {
+      display: none !important;
+    }
+    .sae-profile-actions #followProfileButton:not([hidden]),
+    .sae-profile-actions #messageProfileButton:not([hidden]) {
+      display: inline-flex !important;
+    }
+    @media (max-width: 420px) {
+      .sae-profile-card { width: calc(100% - 14px) !important; }
+      .sae-profile-hero {
+        grid-template-columns: minmax(48px, 1fr) 108px minmax(48px, 1fr);
+      }
+      .sae-profile-photo {
+        width: 108px !important;
+        height: 108px !important;
+        min-width: 108px !important;
+      }
+      .sae-profile-side-stat strong { font-size: 16px; }
+    }
+
+    /* Username saja yang tampak; detail profil dibuka melalui panah. */
+    .sae-profile-info #profileName,
+    .sae-profile-info #profileBio,
+    .sae-profile-info #profileWebsiteWrap,
+    .sae-profile-info #profileExtraInfo {
+      display: none !important;
+    }
+    .sae-profile-details-toggle {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 5px;
+      margin: 3px auto 0;
+      padding: 5px 16px 2px;
+      border: 0;
+      background: transparent;
+      color: #888;
+      cursor: pointer;
+      -webkit-tap-highlight-color: transparent;
+    }
+    .sae-profile-triangle {
+      width: 0;
+      height: 0;
+      border-left: 7px solid transparent;
+      border-right: 7px solid transparent;
+      border-top: 8px solid #bdbdbd;
+      transition: transform .22s ease;
+    }
+    .sae-profile-details-toggle.is-open .sae-profile-triangle {
+      transform: rotate(180deg);
+    }
+    .sae-profile-toggle-label {
+      font-size: 10px;
+      line-height: 1.2;
+      color: #777;
+    }
+    .sae-profile-details-panel {
+      width: 100%;
+      max-width: 330px;
+      margin: 10px auto 0;
+      padding: 13px 14px;
+      border: 1px solid #292929;
+      border-radius: 12px;
+      background: #090909;
+      text-align: left;
+      box-sizing: border-box;
+      animation: saeProfileSlide .22s ease both;
+    }
+    .sae-profile-details-panel[hidden] {
+      display: none !important;
+    }
+    .sae-profile-details-panel .profile-detail-row {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 3px;
+      margin: 0 0 10px;
+      text-align: left;
+    }
+    .sae-profile-details-panel .profile-extra-label,
+    .sae-profile-details-panel .profile-website-label {
+      color: var(--muted, #999);
+    }
+    .sae-profile-details-panel .profile-username-row #profileUsernameDetails {
+      color: inherit;
+    }
+    .sae-profile-details-panel .profile-bio-row p {
+      margin: 0;
+      text-align: left;
+    }
+
+    .sae-profile-details-panel #profileName {
+      display: block !important;
+      margin: 0 0 10px !important;
+      color: #eee !important;
+      font-size: 16px !important;
+      text-align: left !important;
+    }
+    .sae-profile-details-panel #profileWebsiteWrap,
+    .sae-profile-details-panel #profileExtraInfo {
+      display: block !important;
+      margin: 8px 0 !important;
+      color: #aaa;
+      font-size: 12px;
+    }
+    .sae-profile-details-panel .profile-extra-item {
+      display: flex;
+      gap: 8px;
+      margin: 7px 0;
+      color: #aaa;
+      font-size: 12px;
+    }
+    .sae-profile-details-panel .profile-extra-label,
+    .sae-profile-details-panel .profile-website-label {
+      min-width: 100px;
+      color: #777;
+    }
+    .sae-profile-details-panel #profileBio {
+      display: block !important;
+      margin: 10px 0 0 !important;
+      padding-top: 10px;
+      border-top: 1px solid #292929;
+      color: #aaa !important;
+      font-size: 12px !important;
+      line-height: 1.5 !important;
+      text-align: left !important;
+      white-space: pre-wrap;
+    }
+    .sae-profile-details-panel .profile-website {
+      color: #d6ad36;
+      overflow-wrap: anywhere;
+    }
+    @keyframes saeProfileSlide {
+      from { opacity: 0; transform: translateY(-7px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+</style>
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
+<style id="profile-gray-accents">
+  /* Tab POST / IMAGE / VIDEO: abu-abu saat aktif maupun ditekan. */
+  .profile-tabs .tab-btn,
+  .profile-tabs .tab-btn.active,
+  .profile-tabs .tab-btn:active,
+  .profile-tabs .tab-btn:focus {
+    color: #b8b8b8 !important;
+    background: #171717 !important;
+    background-color: #171717 !important;
+    border-color: #555 !important;
+    box-shadow: none !important;
+    -webkit-tap-highlight-color: transparent;
+  }
+  .profile-tabs .tab-btn.active {
+    background: #303030 !important;
+    background-color: #303030 !important;
+    color: #ededed !important;
+    border-color: #777 !important;
+  }
+
+  /* Ikon pada menu profil, termasuk Notifikasi, Privasi, Bantuan,
+     dan Tentang SAE, menggunakan warna abu-abu. */
+  .profile-menu-item .menu-icon {
+    color: #b8b8b8 !important;
+    background: #202020 !important;
+    border-color: #555 !important;
+  }
+  .profile-menu-item .menu-icon svg,
+  .profile-menu-item .menu-icon svg * {
+    color: #b8b8b8 !important;
+    stroke: #b8b8b8 !important;
+    fill: none;
+  }
+</style>
+
+<style id="profile-full-screen-width">
+  /* Kartu profil menyisakan ruang di sisi layar. */
+  html, body {
+    width: 100% !important;
+    max-width: none !important;
+    margin: 0 !important;
+    overflow-x: hidden !important;
+  }
+  .app,
+  main.feed {
+    display: block !important;
+    width: 100% !important;
+    max-width: none !important;
+    min-height: 0 !important;
+    height: auto !important;
+    margin: 0 !important;
+    padding-left: 0 !important;
+    padding-right: 0 !important;
+    box-sizing: border-box !important;
+  }
+  .sae-profile-card {
+    position: relative !important;
+    left: auto !important;
+    width: calc(100% - 36px) !important;
+    max-width: none !important;
+    margin: 12px 18px 16px !important;
+    box-sizing: border-box !important;
+    border-radius: 24px !important;
+  }
+
+  /* Tab tetap di alur dokumen, bukan mengambang di atas postingan. */
+  .profile-tabs {
+    position: relative !important;
+    display: flex !important;
+    left: auto !important;
+    top: auto !important;
+    width: 100% !important;
+    max-width: none !important;
+    margin: 0 !important;
+    padding: 10px !important;
+    box-sizing: border-box !important;
+    z-index: 1 !important;
+  }
+  .tab-content {
+    position: relative !important;
+    display: block;
+    left: auto !important;
+    top: auto !important;
+    width: 100% !important;
+    max-width: none !important;
+    margin: 0 !important;
+    padding-top: 0 !important;
+    box-sizing: border-box !important;
+    clear: both !important;
+  }
+  .tab-content[hidden] {
+    display: none !important;
+  }
+</style>
+
+<style id="profile-info-order-bio-center">
+  /* Urutan informasi: Nama, Kota, Website, Jenis Kelamin, Bergabung. */
+  .sae-profile-details-panel .profile-fullname-row { order: 1; }
+  .sae-profile-details-panel #profileExtraInfo { display: contents !important; }
+  .sae-profile-details-panel #profileCityRow { order: 2; }
+  .sae-profile-details-panel #profileWebsiteWrap { order: 3; }
+  .sae-profile-details-panel #profileGenderRow { order: 4; }
+  .sae-profile-details-panel #profileRegisteredRow { order: 5; }
+  .sae-profile-details-panel {
+    display: flex;
+    flex-direction: column;
+  }
+  .sae-profile-details-panel .profile-bio-row {
+    order: 6;
+    width: 100%;
+    box-sizing: border-box;
+    margin: 14px 0 0 !important;
+    padding: 16px 0 0 !important;
+    border-top: 1px solid rgba(150,150,150,.28);
+    text-align: center !important;
+  }
+  .sae-profile-details-panel .profile-bio-row[hidden] {
+    display: none !important;
+  }
+  .sae-profile-details-panel .profile-bio-row > .profile-extra-label {
+    display: block;
+    width: 100%;
+    text-align: center !important;
+  }
+  .sae-profile-details-panel #profileBio {
+    display: block !important;
+    width: 100%;
+    max-width: 520px;
+    margin: 8px auto 4px !important;
+    text-align: center !important;
+    overflow-wrap: anywhere;
+  }
+  .sae-profile-details-panel .profile-fullname-row,
+  .sae-profile-details-panel #profileCityRow,
+  .sae-profile-details-panel #profileWebsiteWrap,
+  .sae-profile-details-panel #profileGenderRow,
+  .sae-profile-details-panel #profileRegisteredRow {
+    width: 100%;
+    box-sizing: border-box;
+  }
+  .sae-profile-details-panel #profileExtraInfo {
+    display: contents !important;
+  }
+</style>
+
+<style id="profile-details-always-visible">
+  .sae-profile-details-panel {
+    display: flex !important;
+    flex-direction: column !important;
+    width: 100% !important;
+    max-width: none !important;
+    margin: 12px auto 0 !important;
+  }
+  .sae-profile-details-panel[hidden] {
+    display: none !important;
+  }
+</style>
+
 </head>
 
 <body>
 <div class="app">
+<main class="feed">
+    <section class="profile-card sae-profile-card">
+      <div class="sae-profile-topbar">
+        <button class="sae-profile-back" type="button"
+          onclick="history.length > 1 ? history.back() : window.location.href='index.html'"
+          aria-label="Kembali">‹</button>
+        <span class="sae-profile-topline"></span>
+        <button class="sae-profile-more" type="button"
+          onclick="const m=document.getElementById('profileMenu'); if(m) m.hidden=!m.hidden;"
+          aria-label="Menu profil">⋮</button>
+      </div>
 
-  <header class="header">
-    <div class="logo" aria-label="SAE">
-      <span class="plane">➤</span>
-      <span class="split-letter">S</span><span class="split-letter">A</span><span class="split-letter">E</span>
-      
-    </div>
+      <div class="sae-profile-hero">
+        <div class="sae-profile-side-stat">
+          <strong id="followerCount">0</strong>
+          <span>followers</span>
+        </div>
 
-    
-<div class="header-icons">
+        <div class="profile-photo sae-profile-photo" id="profilePhoto">U</div>
 
-  <!-- TOMBOL PENCARIAN -->
-  <button class="search" id="openUserSearch"
-    type="button"
-    aria-label="Cari pengguna"
-    aria-expanded="false">⌕</button>
+        <div class="sae-profile-side-stat">
+          <strong id="postCount">0</strong>
+          <span>Posts</span>
+        </div>
+      </div>
 
-  <!-- TOMBOL NOTIFIKASI -->
-  <button class="header-notification"
-    id="headerNotificationButton"
-    type="button"
-    aria-label="Notifikasi"
-    onclick="openNotifications()">
+      <div class="profile-info sae-profile-info">
+        <span class="username sae-profile-username" id="profileUsername">@username</span>
 
-    <svg viewBox="0 0 24 24" aria-hidden="true">
-      <path d="M18 8a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9Z"/>
-      <path d="M10 21h4"/>
-    </svg>
-
-    <span id="notificationBadge" hidden>0</span>
-  </button>
-
-</div>
-    
-  </header>
-
-  <section class="user-search" id="userSearchBox" hidden>
-    <input type="search" id="user-search-input"
-      placeholder="Cari nama atau username..." autocomplete="off">
-    <div id="user-search-results" aria-live="polite"></div>
-  </section>
-
-  <main class="feed">
-    <section class="profile-card">
-      <div class="profile-top">
-        <div class="profile-photo" id="profilePhoto">U</div>
-        <div class="profile-info">
-          <p id="profileBio">Memuat informasi profil...</p>
-          <div class="profile-identity-info">
-            <div class="profile-identity-row">
-              <span class="profile-identity-label"><svg class="profile-label-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M5 21a7 7 0 0 1 14 0"/></svg><span>Nama</span></span>
-              <h2 id="profileName">Memuat profil...</h2>
-            </div>
-            <div class="profile-identity-row">
-              <span class="profile-identity-label"><svg class="profile-label-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M16 8v5a2 2 0 0 0 4 0v-1a8 8 0 1 0-2.5 5.8"/><circle cx="12" cy="12" r="3"/></svg><span>Username</span></span>
-              <span class="username" id="profileUsername">@username</span>
-            </div>
+        <div class="sae-profile-details-panel" id="profileDetailsPanel">
+          <div class="profile-detail-row profile-fullname-row">
+            <span class="profile-extra-label">Nama Lengkap</span>
+            <h2 id="profileName">Memuat profil...</h2>
           </div>
+
           <div id="profileWebsiteWrap" class="profile-website-wrap" hidden>
-            <span class="profile-website-label"><svg class="profile-label-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M2 12h20M12 2a15 15 0 0 1 0 20M12 2a15 15 0 0 0 0 20"/></svg><span>Website</span></span>
+            <span class="profile-website-label">Website</span>
             <a id="profileWebsite" class="profile-website"
               target="_blank" rel="noopener noreferrer"></a>
           </div>
-          <div class="profile-extra-info" id="profileExtraInfo">
-            <div class="profile-extra-item" id="profileRegisteredRow" hidden>
-              <span class="profile-extra-label"><svg class="profile-label-icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M16 3v4M8 3v4M3 10h18"/></svg><span>Bergabung</span></span>
-              <span id="profileRegisteredAt"></span>
-            </div>
+
+          <div class="profile-extra-info sae-profile-extra" id="profileExtraInfo">
             <div class="profile-extra-item" id="profileCityRow" hidden>
-              <span class="profile-extra-label"><svg class="profile-label-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.5"/></svg><span>Kota</span></span>
+              <span class="profile-extra-label">Kota</span>
               <span id="profileCity"></span>
             </div>
             <div class="profile-extra-item" id="profileGenderRow" hidden>
-              <span class="profile-extra-label"><svg class="profile-label-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M16 11a4 4 0 1 0-8 0 4 4 0 0 0 8 0ZM4 21a8 8 0 0 1 16 0M12 15v6M9 18h6"/></svg><span>Jenis Kelamin</span></span>
+              <span class="profile-extra-label">Jenis Kelamin</span>
               <span id="profileGender"></span>
             </div>
+            <div class="profile-extra-item" id="profileRegisteredRow" hidden>
+              <span class="profile-extra-label">Bergabung</span>
+              <span id="profileRegisteredAt"></span>
+            </div>
+          </div>
+
+          <div class="profile-detail-row profile-bio-row" id="profileBioRow" hidden>
+            <span class="profile-extra-label">Bio</span>
+            <p id="profileBio"></p>
           </div>
         </div>
       </div>
 
-      <div class="profile-stats">
-        <div><strong id="postCount">0</strong><span>Post</span></div>
-        <div><strong id="followerCount">0</strong><span>Pengikut</span></div>
+      <!-- Nilai mengikuti tetap dipertahankan untuk fungsi penghitung akun,
+           tetapi tidak ditampilkan agar susunan statistik sama dengan referensi. -->
+      <div class="profile-stats sae-profile-hidden-stats" aria-hidden="true">
+        <div><strong>0</strong><span>Post</span></div>
+        <div><strong>0</strong><span>Pengikut</span></div>
         <div><strong id="followingCount">0</strong><span>Mengikuti</span></div>
       </div>
 
-      <div class="profile-action-row" style="text-align:center; width:100%;">
+      <div class="profile-action-row sae-profile-actions">
         <button class="edit-btn" id="editProfileButton" type="button"
-          onclick="editProfile()"
-          style="display:none; width:180px; min-height:42px; justify-content:center; font-size:15px; margin:12px auto;"
-          aria-label="Edit profil">
+          onclick="editProfile()" aria-label="Edit profil">
           <span aria-hidden="true">✎</span>
           <span>Edit Profil</span>
+        </button>
+
+        <button id="messageProfileButton" type="button"
+          onclick="openPrivateMessage()" hidden aria-label="Pesan pengguna">
+          PESAN
         </button>
 
         <button class="follow-profile-btn" id="followProfileButton"
@@ -698,6 +1367,25 @@
   </section>
 </div>
 
+<!-- MODAL PESAN PRIBADI -->
+<div id="privateMessageModal" onclick="privateMessageOutsideClose(event)">
+  <section class="private-message-panel" onclick="event.stopPropagation()" aria-label="Pesan pribadi">
+    <div class="private-message-header">
+      <strong id="privateMessageTitle">Chats</strong>
+      <button type="button" onclick="closePrivateMessage()" aria-label="Tutup pesan">×</button>
+    </div>
+    <div id="privateMessageList" aria-live="polite">
+      <p class="private-message-empty">Memuat pesan...</p>
+    </div>
+    <p id="privateMessageStatus"></p>
+    <form class="private-message-compose" onsubmit="sendPrivateMessage(event)">
+      <textarea id="privateMessageInput" maxlength="2000" rows="1"
+        placeholder="Tulis pesan..." aria-label="Tulis pesan"></textarea>
+      <button id="privateMessageSendButton" type="submit">KIRIM</button>
+    </form>
+  </section>
+</div>
+
 <!-- MODAL NOTIFIKASI -->
 <div id="notificationsModal" class="feature-modal" style="display:none;">
   <div class="feature-modal-content notifications-content">
@@ -816,122 +1504,6 @@ async function subscribeToNotifications() {
 
   
 // =================================
-// PENCARIAN PENGGUNA
-// =================================
-
-const openUserSearch = document.getElementById("openUserSearch");
-const userSearchBox = document.getElementById("userSearchBox");
-const userSearchInput = document.getElementById("user-search-input");
-const userSearchResults = document.getElementById("user-search-results");
-
-let searchTimeout = null;
-
-openUserSearch.addEventListener("click", function() {
-  const isOpening = userSearchBox.hidden;
-  userSearchBox.hidden = !isOpening;
-  openUserSearch.setAttribute("aria-expanded", String(isOpening));
-
-  if (isOpening) {
-    userSearchInput.focus();
-  } else {
-    userSearchInput.value = "";
-    userSearchResults.replaceChildren();
-  }
-});
-
-userSearchInput.addEventListener("input", function() {
-  clearTimeout(searchTimeout);
-  const keyword = this.value.trim();
-
-  if (keyword.length < 2) {
-    userSearchResults.textContent =
-      keyword.length === 0 ? "" : "Ketik minimal 2 karakter.";
-    return;
-  }
-
-  userSearchResults.textContent = "Mencari pengguna...";
-  searchTimeout = setTimeout(() => searchUsers(keyword), 350);
-});
-
-async function searchUsers(keyword) {
-  try {
-    const [nameResult, usernameResult] = await Promise.all([
-      db.from("profiles")
-        .select("id, username, full_name, avatar_url")
-        .ilike("full_name", "%" + keyword + "%")
-        .limit(15),
-
-      db.from("profiles")
-        .select("id, username, full_name, avatar_url")
-        .ilike("username", "%" + keyword + "%")
-        .limit(15)
-    ]);
-
-    if (nameResult.error) throw nameResult.error;
-    if (usernameResult.error) throw usernameResult.error;
-
-    const combined = [
-      ...(nameResult.data || []),
-      ...(usernameResult.data || [])
-    ];
-
-    const uniqueUsers = [
-      ...new Map(combined.map(user => [user.id, user])).values()
-    ].slice(0, 15);
-
-    renderUserSearchResults(uniqueUsers);
-  } catch (error) {
-    console.error("Pencarian pengguna gagal:", error);
-    userSearchResults.textContent =
-      "Gagal mencari pengguna. Periksa koneksi atau izin akses profil.";
-  }
-}
-
-function renderUserSearchResults(users) {
-  userSearchResults.replaceChildren();
-
-  if (!users || users.length === 0) {
-    userSearchResults.textContent = "Pengguna tidak ditemukan.";
-    return;
-  }
-
-  users.forEach(user => {
-    const item = document.createElement("button");
-    item.type = "button";
-    item.className = "search-user-item";
-
-    const photo = document.createElement("img");
-    photo.alt = "Foto profil";
-
-    if (user.avatar_url) {
-      photo.src = user.avatar_url;
-      photo.onerror = () => photo.removeAttribute("src");
-    } else {
-      photo.style.display = "none";
-    }
-
-    const info = document.createElement("span");
-    info.className = "search-user-info";
-
-    const name = document.createElement("strong");
-    name.textContent = user.full_name || user.username || "Pengguna";
-
-    const username = document.createElement("small");
-    username.textContent = "@" + (user.username || "");
-
-    info.append(name, username);
-    item.append(photo, info);
-
-    item.addEventListener("click", function() {
-      window.location.href =
-        "profil.html?user=" + encodeURIComponent(user.id);
-    });
-
-    userSearchResults.appendChild(item);
-  });
-}
-
-// =================================
 // IKON LIKE, KOMENTAR, SHARE
 // =================================
 
@@ -958,12 +1530,24 @@ function actionHTML(type, count, label) {
 // TAMPILKAN TAUTAN WEBSITE PROFIL
 // =================================
 
+// Sinkronkan username di panel dropdown dengan username utama profil.
+(function syncProfileUsernameDetails() {
+  const source = document.getElementById("profileUsername");
+  const target = document.getElementById("profileUsernameDetails");
+  if (!source || !target) return;
+  const update = () => { target.textContent = source.textContent || ""; };
+  update();
+  new MutationObserver(update).observe(source, { childList: true, characterData: true, subtree: true });
+})();
+
 function renderProfileBio(value) {
   const bioElement = document.getElementById("profileBio");
-  const bioText = String(value || "").trim();
+  const bioRow = document.getElementById("profileBioRow");
+  if (!bioElement || !bioRow) return;
 
+  const bioText = String(value || "").trim();
   bioElement.textContent = bioText;
-  bioElement.hidden = bioText.length === 0;
+  bioRow.hidden = bioText.length === 0;
 }
 
 function renderProfileWebsite(value) {
@@ -1122,7 +1706,9 @@ async function loadProfile() {
   const status = document.getElementById("profileStatus");
   const loginButton = document.getElementById("loginProfileButton");
   const editButton = document.getElementById("editProfileButton");
+  const messageButton = document.getElementById("messageProfileButton");
   const followButton = document.getElementById("followProfileButton");
+  if (messageButton) messageButton.hidden = true;
   const profileMenu = document.getElementById("profileMenu");
 
   try {
@@ -1248,6 +1834,16 @@ refreshNotificationBadge();
     // Ambil profil melalui RPC SECURITY DEFINER agar pembacaan tidak
     // bergantung pada policy SELECT tabel yang saat ini mengembalikan kosong.
     // RPC tetap memeriksa hak pemilik / privasi sebelum mengembalikan data.
+    {
+  const sessionCheck = await db.auth.getSession();
+
+  console.log("SESSION ERROR:", sessionCheck.error);
+  console.log("SESSION USER ID:", sessionCheck.data?.session?.user?.id);
+  console.log("AUTH USER ID:", authUser?.id);
+  console.log("TARGET USER ID:", viewedUserId);
+}
+
+    
     const { data: profileRows, error: profileError } = await db.rpc(
       "sp_get_profile_for_app",
       { p_target_user_id: viewedUserId }
@@ -1255,7 +1851,10 @@ refreshNotificationBadge();
 
     console.log("HASIL RPC:", profileRows);
     console.log("ERROR RPC:", profileError);
-
+console.log("RPC TYPE:", typeof profileRows);
+console.log("RPC IS ARRAY:", Array.isArray(profileRows));
+console.log("RPC LENGTH:", profileRows?.length);
+console.log("RPC JSON:", JSON.stringify(profileRows));
     if (profileError) throw profileError;
 
     const profile = Array.isArray(profileRows)
@@ -1264,6 +1863,7 @@ refreshNotificationBadge();
 
     if (!profile) {
       loadedProfile = null;
+      if (messageButton) messageButton.hidden = true;
 
       const walletSection = document.getElementById("walletSection");
       if (walletSection) walletSection.hidden = true;
@@ -1357,6 +1957,7 @@ refreshNotificationBadge();
     }
 
     if (!canViewProfile) {
+      if (messageButton) messageButton.hidden = true;
       const walletSection = document.getElementById("walletSection");
       if (walletSection) walletSection.hidden = true;
   followButton.hidden = isOwnProfile;
@@ -1439,6 +2040,7 @@ followButton.textContent = isFollowingViewedUser
     }
 
     editButton.style.display = isOwnProfile ? "inline-flex" : "none";
+    if (messageButton) messageButton.hidden = !currentUserId || isOwnProfile;
     followButton.hidden = isOwnProfile;
     loginButton.style.display = currentUserId ? "none" : "block";
     profileMenu.hidden = !isOwnProfile;
@@ -1826,28 +2428,40 @@ async function logoutProfile() {
 // STATISTIK PENGIKUT
 // =================================
 async function loadFollowStats() {
-  console.log("viewedUserId:", viewedUserId);
-
   const followerElement = document.getElementById("followerCount");
   const followingElement = document.getElementById("followingCount");
 
-  const { data, error } = await db.rpc(
-    "get_profile_follow_stats",
-    { target_user_id: viewedUserId }
-  );
+  if (!viewedUserId || !followerElement || !followingElement) return;
 
-  console.log("Hasil RPC:", data);
-  console.log("Error RPC:", error);
+  // Statistik bukan syarat untuk menampilkan postingan.
+  // Coba ulang sekali jika koneksi mengalami gangguan sementara.
+  for (let attempt = 1; attempt <= 2; attempt++) {
+    try {
+      const { data, error } = await db.rpc(
+        "get_profile_follow_stats",
+        { target_user_id: viewedUserId }
+      );
 
-  if (error) {
-    console.error("Gagal memuat statistik:", error);
-    return;
+      if (error) throw error;
+
+      const stats = Array.isArray(data) ? data[0] : data;
+      followerElement.textContent = stats?.followers_count ?? 0;
+      followingElement.textContent = stats?.following_count ?? 0;
+      return;
+    } catch (error) {
+      console.warn(
+        `Gagal memuat statistik profil (percobaan ${attempt}/2):`,
+        error
+      );
+
+      const message = String(error?.message || error || "").toLowerCase();
+      const temporary = /failed to fetch|network|timeout|load failed|connection/.test(message);
+
+      if (!temporary || attempt === 2) return;
+
+      await new Promise(resolve => setTimeout(resolve, 600));
+    }
   }
-
-  const stats = data?.[0];
-
-  followerElement.textContent = stats?.followers_count ?? 0;
-  followingElement.textContent = stats?.following_count ?? 0;
 }
 
 // =================================
@@ -1921,6 +2535,7 @@ async function createProfilePost(post, type) {
     img.src = post.media_url;
     img.alt = "Foto unggahan";
     img.loading = "lazy";
+    img.decoding = "async";
 
     const hint = document.createElement("span");
     hint.className = "image-expand-hint";
@@ -1960,10 +2575,14 @@ async function createProfilePost(post, type) {
 
     const video = document.createElement("video");
     video.className = "profile-post-media";
-    video.src = post.media_url;
+    video.dataset.src = post.media_url;
+    if (post.thumbnail_url) {
+      video.poster = post.thumbnail_url;
+    }
     video.controls = false;
     video.playsInline = true;
-    video.preload = "metadata";
+    video.preload = "none";
+    video.setAttribute("preload", "none");
 
     const hint = document.createElement("span");
     hint.className = "video-expand-hint";
@@ -1989,6 +2608,13 @@ async function createProfilePost(post, type) {
       card.classList.add("expanded");
       video.controls = true;
       hint.style.display = "none";
+
+      // Video baru diminta dari Storage setelah pengguna membukanya.
+      if (!video.getAttribute("src") && video.dataset.src) {
+        video.src = video.dataset.src;
+        video.load();
+      }
+
       card.scrollIntoView({ behavior: "smooth", block: "nearest" });
     });
 
@@ -2005,40 +2631,56 @@ async function createProfilePost(post, type) {
     : "";
   card.appendChild(date);
 
-  const { count: likeCount, error: likeError } = await db
-    .from("post_likes")
-    .select("*", { count: "exact", head: true })
-    .eq("post_id", post.id);
+  // Statistik dan status aksi dimuat secara terpisah.
+  // Gangguan pada salah satu permintaan tidak boleh menggagalkan kartu postingan.
+  const safeCount = async (table, label) => {
+    try {
+      const { count, error } = await db
+        .from(table)
+        .select("*", { count: "exact", head: true })
+        .eq("post_id", post.id);
 
-  if (likeError) console.error("Like:", likeError);
+      if (error) throw error;
+      return Number(count || 0);
+    } catch (error) {
+      console.warn(`Gagal memuat ${label} untuk postingan ${post.id}:`, error);
+      return 0;
+    }
+  };
 
-  let isLiked = false;
+  const safeExists = async (table, label, filters) => {
+    try {
+      let query = db.from(table).select(table === "saved_posts" ? "id" : "post_id");
+      for (const [column, value] of filters) {
+        query = query.eq(column, value);
+      }
+      const { data, error } = await query.maybeSingle();
+      if (error) throw error;
+      return !!data;
+    } catch (error) {
+      console.warn(`Gagal memeriksa ${label} untuk postingan ${post.id}:`, error);
+      return false;
+    }
+  };
 
-  if (currentUserId) {
-    const { data: myLike, error: myLikeError } = await db
-      .from("post_likes")
-      .select("post_id")
-      .eq("post_id", post.id)
-      .eq("user_id", currentUserId)
-      .maybeSingle();
-
-    if (myLikeError) console.error("Cek Like:", myLikeError);
-    isLiked = !!myLike;
-  }
-
-  const { count: commentCount, error: commentError } = await db
-    .from("post_comments")
-    .select("*", { count: "exact", head: true })
-    .eq("post_id", post.id);
-
-  if (commentError) console.error("Komentar:", commentError);
-
-  const { count: shareCount, error: shareError } = await db
-    .from("post_shares")
-    .select("*", { count: "exact", head: true })
-    .eq("post_id", post.id);
-
-  if (shareError) console.error("Share:", shareError);
+  const [likeCount, commentCount, shareCount, isLiked, isSaved] =
+    await Promise.all([
+      safeCount("post_likes", "jumlah like"),
+      safeCount("post_comments", "jumlah komentar"),
+      safeCount("post_shares", "jumlah share"),
+      currentUserId
+        ? safeExists("post_likes", "status like", [
+            ["post_id", post.id],
+            ["user_id", currentUserId]
+          ])
+        : Promise.resolve(false),
+      currentUserId
+        ? safeExists("saved_posts", "status simpanan", [
+            ["user_id", currentUserId],
+            ["post_id", post.id]
+          ])
+        : Promise.resolve(false)
+    ]);
 
   const actions = document.createElement("div");
   actions.className = "actions";
@@ -2065,20 +2707,6 @@ async function createProfilePost(post, type) {
   const saveButton = document.createElement("button");
   saveButton.type = "button";
   saveButton.className = "action-btn";
-
-  let isSaved = false;
-
-  if (currentUserId) {
-    const { data: savedData, error: savedError } = await db
-      .from("saved_posts")
-      .select("id")
-      .eq("user_id", currentUserId)
-      .eq("post_id", post.id)
-      .maybeSingle();
-
-    if (savedError) console.error("Cek simpanan:", savedError);
-    isSaved = !!savedData;
-  }
 
   saveButton.textContent = isSaved ? "✓ Disimpan" : "▢ Simpan";
   saveButton.onclick = () => toggleSavePost(post.id, saveButton);
@@ -2149,109 +2777,137 @@ async function loadUserPosts() {
   const videosContainer = document.getElementById("videos");
   const postCountElement = document.getElementById("postCount");
 
-  // Bersihkan isi tab sebelumnya.
+  if (!postsContainer || !imagesContainer || !videosContainer || !postCountElement) {
+    console.error("Elemen kontainer postingan profil tidak ditemukan.");
+    return;
+  }
+
   postsContainer.replaceChildren();
   imagesContainer.replaceChildren();
   videosContainer.replaceChildren();
 
-  try {
-    const { data: userPosts, error } = await db
-      .from("posts")
-      .select(`
-        id,
-        user_id,
-        content,
-        media_url,
-        media_type,
-        created_at,
-        author_name,
-        avatar_url
-      `)
-      .eq("user_id", viewedUserId)
-      .order("created_at", { ascending: false });
+  // Hanya ulangi permintaan untuk kegagalan jaringan sementara.
+  let userPosts = null;
+  let lastError = null;
 
-    if (error) throw error;
+  for (let attempt = 1; attempt <= 3; attempt++) {
+    try {
+      const result = await db
+        .from("posts")
+        .select(`
+          id,
+          user_id,
+          content,
+          media_url,
+          thumbnail_url,
+          media_type,
+          created_at,
+          author_name,
+          avatar_url
+        `)
+        .eq("user_id", viewedUserId)
+        .order("created_at", { ascending: false });
 
-    const posts = userPosts || [];
+      if (result.error) throw result.error;
 
-    // Perbarui jumlah seluruh postingan.
-    postCountElement.textContent = posts.length;
-
-    // Pisahkan postingan berdasarkan jenisnya.
-    const textPosts = posts.filter(post =>
-      post.media_type !== "image" &&
-      post.media_type !== "video"
-    );
-
-    const imagePosts = posts.filter(post =>
-      post.media_type === "image"
-    );
-
-    const videoPosts = posts.filter(post =>
-      post.media_type === "video"
-    );
-
-    // Tampilkan postingan teks.
-    for (const post of textPosts) {
-      const card = await createProfilePost(post, "post");
-      postsContainer.appendChild(card);
-    }
-
-    // Tampilkan foto.
-    for (const post of imagePosts) {
-      const card = await createProfilePost(post, "image");
-      imagesContainer.appendChild(card);
-    }
-
-    // Tampilkan video.
-    for (const post of videoPosts) {
-      const card = await createProfilePost(post, "video");
-      videosContainer.appendChild(card);
-    }
-
-    // Tampilkan pesan jika tab kosong.
-    if (textPosts.length === 0) {
-      showProfileEmpty(
-        postsContainer,
-        "▤",
-        "Postingan Teks",
-        "Belum ada postingan teks."
+      userPosts = result.data || [];
+      lastError = null;
+      break;
+    } catch (error) {
+      lastError = error;
+      console.warn(
+        `Gagal mengambil postingan profil (percobaan ${attempt}/3):`,
+        error
       );
+
+      const message = String(error?.message || error || "").toLowerCase();
+      const temporary = /failed to fetch|network|timeout|load failed|connection/.test(message);
+
+      if (!temporary || attempt === 3) break;
+
+      await new Promise(resolve => setTimeout(resolve, attempt * 800));
     }
+  }
 
-    if (imagePosts.length === 0) {
-      showProfileEmpty(
-        imagesContainer,
-        "▧",
-        "Foto Saya",
-        "Belum ada foto yang dibagikan."
-      );
-    }
+  if (lastError) {
+    console.error("Gagal memuat postingan profil:", lastError);
+    postCountElement.textContent = "—";
 
-    if (videoPosts.length === 0) {
-      showProfileEmpty(
-        videosContainer,
-        "▷",
-        "Video Saya",
-        "Belum ada video yang dibagikan."
-      );
-    }
-
-  } catch (error) {
-    console.error("Gagal memuat postingan profil:", error);
-
-    postCountElement.textContent = "0";
-
+    // Jangan mengosongkan tab Foto/Video dengan angka nol seolah tidak ada konten.
     showProfileEmpty(
       postsContainer,
-      "!",
-      "Gagal Memuat Postingan",
-      error.message
+      "↻",
+      "Koneksi Terganggu",
+      "Postingan belum dapat dimuat. Periksa koneksi internet lalu muat ulang halaman."
     );
+    showProfileEmpty(
+      imagesContainer,
+      "↻",
+      "Koneksi Terganggu",
+      "Foto belum dapat dimuat. Coba muat ulang halaman."
+    );
+    showProfileEmpty(
+      videosContainer,
+      "↻",
+      "Koneksi Terganggu",
+      "Video belum dapat dimuat. Coba muat ulang halaman."
+    );
+    return;
   }
-}
 
-  
+  const posts = userPosts || [];
+  postCountElement.textContent = String(posts.length);
+
+  const textPosts = posts.filter(post =>
+    post.media_type !== "image" && post.media_type !== "video"
+  );
+  const imagePosts = posts.filter(post => post.media_type === "image");
+  const videoPosts = posts.filter(post => post.media_type === "video");
+
+  // Setiap kartu dibuat dengan isolasi error. Satu kartu yang bermasalah
+  // tidak menghentikan kartu lain atau tab media lainnya.
+  const renderGroup = async (items, container, type, emptyTitle, emptyText, emptyIcon) => {
+    let rendered = 0;
+
+    for (const post of items) {
+      try {
+        const card = await createProfilePost(post, type);
+        if (card) {
+          container.appendChild(card);
+          rendered++;
+        }
+      } catch (error) {
+        console.error(`Gagal membuat kartu ${type} ${post.id}:`, error);
+      }
+    }
+
+    if (rendered === 0) {
+      showProfileEmpty(
+        container,
+        items.length ? "↻" : emptyIcon,
+        items.length ? "Sebagian Konten Gagal Dimuat" : emptyTitle,
+        items.length
+          ? "Koneksi sedang terganggu. Coba muat ulang halaman."
+          : emptyText
+      );
+    }
+  };
+
+  await Promise.all([
+    renderGroup(
+      textPosts, postsContainer, "post",
+      "Postingan Teks", "Belum ada postingan teks.", "▤"
+    ),
+    renderGroup(
+      imagePosts, imagesContainer, "image",
+      "Foto Saya", "Belum ada foto yang dibagikan.", "▧"
+    ),
+    renderGroup(
+      videoPosts, videosContainer, "video",
+      "Video Saya", "Belum ada video yang dibagikan.", "▷"
+    )
+  ]);
+}
 
 // =================================
 // TUTUP FOTO / VIDEO YANG MEMBESAR
@@ -2278,8 +2934,12 @@ function closeExpandedVideo(card) {
     try {
       video.currentTime = 0;
     } catch (error) {
-      console.warn("Video belum siap direset:", error);
+      // Tidak perlu memaksa reset jika metadata belum selesai dimuat.
     }
+
+    // Lepaskan sumber agar video tertutup tidak terus meminta data.
+    video.removeAttribute("src");
+    video.load();
   }
 
   if (hint) hint.style.display = "";
@@ -2864,6 +3524,176 @@ async function saveProfile() {
 }
 
 // =================================
+// PESAN PRIBADI ANTAR PENGGUNA
+// =================================
+
+let privateMessageChannel = null;
+let privateMessageLoading = false;
+
+function escapePrivateMessageText(value) {
+  return String(value || "").replace(/[&<>"']/g, function(char) {
+    return {
+      "&": "&amp;", "<": "&lt;", ">": "&gt;",
+      '"': "&quot;", "'": "&#039;"
+    }[char];
+  });
+}
+
+function formatPrivateMessageTime(value) {
+  const date = new Date(value);
+  if (Number.isNaN(date.getTime())) return "";
+  return date.toLocaleString("id-ID", {
+    day: "2-digit", month: "short", hour: "2-digit", minute: "2-digit"
+  });
+}
+
+function setPrivateMessageStatus(message) {
+  const status = document.getElementById("privateMessageStatus");
+  if (status) status.textContent = message || "";
+}
+
+async function openPrivateMessage() {
+  if (!currentUserId) {
+    alert("Silakan login terlebih dahulu untuk mengirim pesan.");
+    return;
+  }
+  if (!viewedUserId || currentUserId === viewedUserId || !loadedProfile) return;
+
+  const modal = document.getElementById("privateMessageModal");
+  const title = document.getElementById("privateMessageTitle");
+  const input = document.getElementById("privateMessageInput");
+  title.textContent = "PESAN · " + (loadedProfile.full_name || loadedProfile.username || "Pengguna");
+  modal.style.display = "flex";
+  input.value = "";
+  setPrivateMessageStatus("");
+  await loadPrivateMessages();
+  input.focus();
+
+  if (privateMessageChannel) {
+    await db.removeChannel(privateMessageChannel);
+    privateMessageChannel = null;
+  }
+
+  const ids = [currentUserId, viewedUserId].sort();
+  privateMessageChannel = db
+    .channel("private-messages-" + ids.join("-"))
+    .on("postgres_changes", {
+      event: "*", schema: "public", table: "sae_private_messages"
+    }, payload => {
+      const row = payload.new || payload.old || {};
+      const belongsToThread =
+        (row.sender_id === currentUserId && row.recipient_id === viewedUserId) ||
+        (row.sender_id === viewedUserId && row.recipient_id === currentUserId);
+      if (belongsToThread) loadPrivateMessages();
+    })
+    .subscribe();
+}
+
+async function loadPrivateMessages() {
+  if (!currentUserId || !viewedUserId || privateMessageLoading) return;
+  privateMessageLoading = true;
+  const list = document.getElementById("privateMessageList");
+  list.innerHTML = '<p class="private-message-empty">Memuat pesan...</p>';
+
+  try {
+    const { data, error } = await db
+      .from("sae_private_messages")
+      .select("id, sender_id, recipient_id, message, created_at, read_at, sender_hidden, recipient_hidden")
+      .or("and(sender_id.eq." + currentUserId + ",recipient_id.eq." + viewedUserId + "),and(sender_id.eq." + viewedUserId + ",recipient_id.eq." + currentUserId + ")")
+      .order("created_at", { ascending: true })
+      .limit(100);
+
+    if (error) throw error;
+
+    const visibleMessages = (data || []).filter(item => {
+      if (item.sender_id === currentUserId) return item.sender_hidden !== true;
+      if (item.recipient_id === currentUserId) return item.recipient_hidden !== true;
+      return false;
+    });
+
+    if (visibleMessages.length === 0) {
+      list.innerHTML = '<p class="private-message-empty">Belum ada pesan. Mulai percakapan dengan mengirim pesan.</p>';
+    } else {
+      list.innerHTML = visibleMessages.map(item => {
+        const mine = item.sender_id === currentUserId;
+        return '<div class="private-message-bubble ' + (mine ? 'mine' : '') + '">' +
+          escapePrivateMessageText(item.message) +
+          '<span class="private-message-time">' + formatPrivateMessageTime(item.created_at) + '</span>' +
+          '</div>';
+      }).join("");
+      list.scrollTop = list.scrollHeight;
+    }
+
+    const unreadIds = visibleMessages
+      .filter(item => item.recipient_id === currentUserId && !item.read_at)
+      .map(item => item.id);
+
+    if (unreadIds.length) {
+      const { error: readError } = await db
+        .from("sae_private_messages")
+        .update({ read_at: new Date().toISOString() })
+        .in("id", unreadIds)
+        .eq("recipient_id", currentUserId)
+        .is("read_at", null);
+      if (readError) console.warn("Status pesan belum dapat diperbarui:", readError.message);
+    }
+  } catch (error) {
+    console.error("Gagal memuat pesan pribadi:", error);
+    list.innerHTML = '<p class="private-message-empty">Pesan gagal dimuat: ' + escapePrivateMessageText(error.message) + '</p>';
+  } finally {
+    privateMessageLoading = false;
+  }
+}
+
+async function sendPrivateMessage(event) {
+  if (event) event.preventDefault();
+  const input = document.getElementById("privateMessageInput");
+  const button = document.getElementById("privateMessageSendButton");
+  const message = input.value.trim();
+
+  if (!currentUserId || !viewedUserId || currentUserId === viewedUserId) return;
+  if (!message) return;
+  if (message.length > 2000) {
+    setPrivateMessageStatus("Pesan maksimal 2.000 karakter.");
+    return;
+  }
+
+  button.disabled = true;
+  setPrivateMessageStatus("Mengirim pesan...");
+  try {
+    const { error } = await db.from("sae_private_messages").insert({
+      sender_id: currentUserId,
+      recipient_id: viewedUserId,
+      message: message,
+      sender_hidden: false,
+      recipient_hidden: false
+    });
+    if (error) throw error;
+    input.value = "";
+    setPrivateMessageStatus("");
+    await loadPrivateMessages();
+    input.focus();
+  } catch (error) {
+    console.error("Gagal mengirim pesan:", error);
+    setPrivateMessageStatus("Pesan gagal dikirim: " + error.message);
+  } finally {
+    button.disabled = false;
+  }
+}
+
+async function closePrivateMessage() {
+  document.getElementById("privateMessageModal").style.display = "none";
+  if (privateMessageChannel) {
+    await db.removeChannel(privateMessageChannel);
+    privateMessageChannel = null;
+  }
+}
+
+function privateMessageOutsideClose(event) {
+  if (event.target.id === "privateMessageModal") closePrivateMessage();
+}
+
+// =================================
 // NOTIFIKASI SHARE POST
 // =================================
 
@@ -3007,5 +3837,6 @@ loadProfile().then(() => {
 });
 
 </script>
+
 </body>
 </html>
