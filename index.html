@@ -4,93 +4,14 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="theme-color" content="#050505">
-
-<script id="sae-post-early-scroll-lock">
-/* Cegah browser menampilkan posisi gulir lama sebelum halaman Post siap. */
-(function () {
-  try {
-    if ("scrollRestoration" in history) {
-      history.scrollRestoration = "manual";
-    }
-  } catch (e) {}
-
-  document.documentElement.classList.add("sae-opening-post");
-
-  function showPostShell() {
-    try {
-      window.scrollTo(0, 0);
-    } catch (e) {}
-
-    document.documentElement.scrollTop = 0;
-
-    if (document.body) {
-      document.body.scrollTop = 0;
-    }
-
-    requestAnimationFrame(function () {
-      try {
-        window.scrollTo(0, 0);
-      } catch (e) {}
-
-      document.documentElement.classList.remove("sae-opening-post");
-    });
-  }
-
-  if (document.readyState === "loading") {
-    document.addEventListener("DOMContentLoaded", showPostShell, {
-      once: true
-    });
-  } else {
-    showPostShell();
-  }
-
-  window.addEventListener("pageshow", function () {
-    showPostShell();
-  });
-
-  setTimeout(showPostShell, 1200);
-})();
-</script>
-
-<style id="sae-post-opening-visibility">
-html.sae-opening-post body {
-  visibility: hidden !important;
-}
-</style>
-
 <title>SAE</title>
-
 <link rel="stylesheet" href="index.css">
-
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-<script src="follow.js?v=20261219-2"></script>
+<script src="follow.js"></script>
 <script src="paid-ads.js"></script>
 <script src="hashtag.js"></script>
 
 <link rel="stylesheet" href="index-layout.css">
-
-<style id="sae-reels-after-posts-loading">
-/* Jangan tampilkan Reels sebelum feed selesai dimuat. */
-#reelsSection {
-  display: none !important;
-}
-
-#reelsSection.sae-ready {
-  display: block !important;
-}
-
-/* Hilangkan tulisan pemuatan Story; tombol tambah Story tetap terlihat. */
-#storyList .story-loading {
-  display: none !important;
-}
-</style>
-
-<style id="sae-disable-feed-scroll-anchoring">
-/* Mencegah browser mempertahankan posisi Reels saat postingan disisipkan sebelum Reels. */
-html, body, .app, #feed {
-  overflow-anchor: none !important;
-}
-</style>
 
 <style>
 /* KARTU PROMOSI AKUN - disamakan dengan foto.html */
@@ -140,13 +61,9 @@ html, body, .app, #feed {
 .comment-author{font-size:12px;font-weight:750;line-height:1.35;margin:0 0 3px;color:#fff}
 .comment-content{font-size:13px;line-height:1.45;white-space:pre-wrap;overflow-wrap:anywhere;color:#eee}
 .comment-meta{display:flex;align-items:center;gap:13px;margin:5px 0 0 10px;color:#888;font-size:10px;line-height:1.3}
-.comment-reply-button,.comment-delete,.comment-like-button{padding:0;border:0;background:none;color:#aaa;font-size:10px;font-weight:700;cursor:pointer}
+.comment-reply-button,.comment-delete{padding:0;border:0;background:none;color:#aaa;font-size:10px;font-weight:700;cursor:pointer}
 .comment-reply-button:active,.comment-delete:active{color:#ffc400}
-.comment-like-button{display:inline-flex;align-items:center;gap:4px}
-.comment-like-button .thumb{font-size:13px;line-height:1}
-.comment-like-button.liked{color:#ffc400}
-.comment-like-button:disabled{opacity:.55;cursor:wait}
-.comment-replies{margin:10px 0 0 13px;padding-left:0;border-left:0}
+.comment-replies{margin:10px 0 0 13px;padding-left:11px;border-left:1px solid #383838}
 .comment-reply-item{display:flex;align-items:flex-start;gap:8px;margin:0 0 11px;min-width:0}
 .comment-reply-item:last-child{margin-bottom:2px}
 .comment-reply-avatar{width:25px;height:25px;min-width:25px;flex:0 0 25px;border-radius:50%;object-fit:cover}
@@ -163,9 +80,10 @@ html, body, .app, #feed {
 .comment-form.reply-mode{border-top:1px solid rgba(255,196,0,.22)}
 .comment-status{padding:0 14px;font-size:11px}
 .comment-empty{padding:30px 12px;text-align:center;font-size:13px;color:#888}
-@media(max-width:420px){.comment-list{padding:12px 12px 16px}.comment-item{gap:8px;margin-bottom:15px}.comment-avatar{width:30px!important;height:30px!important;min-width:30px;flex-basis:30px}.comment-bubble{padding:8px 10px}.comment-replies{margin-left:9px;padding-left:0;border-left:0}}
+@media(max-width:420px){.comment-list{padding:12px 12px 16px}.comment-item{gap:8px;margin-bottom:15px}.comment-avatar{width:30px!important;height:30px!important;min-width:30px;flex-basis:30px}.comment-bubble{padding:8px 10px}.comment-replies{margin-left:9px;padding-left:9px}}
 
 </style>
+
 
 <style id="sae-capsule-navigation-v3">
 /* Navigasi bawah SAE - mengikuti referensi Premium Capsule */
@@ -217,83 +135,48 @@ html, body, .app, #feed {
 }
 </style>
 
-<style id="sae-welcome-overlay-style">
-#saeWelcomeOverlay{
-  position:fixed;inset:0;z-index:2000;display:flex;align-items:center;justify-content:center;
-  box-sizing:border-box;padding:28px 22px calc(28px + env(safe-area-inset-bottom));
-  background:transparent;backdrop-filter:none;-webkit-backdrop-filter:none;
-  opacity:1;visibility:visible;transition:opacity .35s ease,visibility .35s ease;
-}
-#saeWelcomeOverlay.sae-welcome-hidden{opacity:0;visibility:hidden;pointer-events:none}
-.sae-welcome-content{width:min(100%,390px);display:flex;flex-direction:column;align-items:center;text-align:center;gap:0;}
-.sae-welcome-logo-wrap{position:relative;width:min(64vw,245px);aspect-ratio:1;display:grid;place-items:center;margin:0 auto 22px;animation:saeLogoFloat 4.2s ease-in-out infinite;}
-.sae-welcome-logo-wrap:before{content:"";position:absolute;inset:9%;border-radius:50%;background:rgba(255,196,0,.18);filter:blur(25px);z-index:-1;}
-.sae-welcome-logo{display:block;width:100%;height:100%;object-fit:contain;filter:drop-shadow(0 10px 18px rgba(0,0,0,.85)) drop-shadow(0 0 13px rgba(255,196,0,.48));}
-.sae-welcome-title{margin:0;color:#fff;font-size:clamp(25px,7vw,34px);line-height:1.15;font-weight:850;letter-spacing:.1px;text-shadow:0 3px 12px #000,0 0 12px rgba(255,196,0,.28)}
-.sae-welcome-subtitle{margin:8px 0 25px;color:#ffc400;font-size:15px;font-weight:800;letter-spacing:1.4px;text-shadow:0 2px 8px #000}
-.sae-welcome-button{min-width:190px;min-height:48px;padding:10px 25px;border:1.5px solid #ffd43b;border-radius:999px;background:linear-gradient(145deg,#252015,#050505 65%);color:#fff;font-size:16px;font-weight:800;letter-spacing:.2px;box-shadow:0 0 0 3px rgba(255,196,0,.12),0 7px 22px rgba(0,0,0,.6),inset 0 1px 8px rgba(255,196,0,.18);cursor:pointer;-webkit-tap-highlight-color:transparent}
-.sae-welcome-button:active{transform:scale(.97)}
-.sae-welcome-button span{color:#ffc400;margin-left:8px;font-size:19px}
-@keyframes saeLogoFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-9px)}}
-@media(max-height:650px){.sae-welcome-logo-wrap{width:min(48vw,180px);margin-bottom:13px}.sae-welcome-subtitle{margin-bottom:17px}}
-@media(prefers-reduced-motion:reduce){.sae-welcome-logo-wrap{animation:none}#saeWelcomeOverlay{transition:none}}
-</style>
-
-<style id="sae-header-message-style">
-.header-icons .header-message{
-  position:relative!important;display:flex!important;align-items:center!important;justify-content:center!important;
-  flex:0 0 36px!important;width:36px!important;height:36px!important;min-width:36px!important;
-  padding:0!important;margin:0!important;border:1px solid rgba(255,196,0,.42)!important;
-  border-radius:50%!important;background:#111!important;color:#ffc400!important;
-  box-shadow:0 0 0 2px rgba(255,196,0,.06)!important;cursor:pointer!important;
-  -webkit-tap-highlight-color:transparent;
-}
-.header-icons .header-message svg{width:19px!important;height:19px!important;fill:none!important;
-  stroke:currentColor!important;stroke-width:1.8!important;stroke-linecap:round!important;stroke-linejoin:round!important}
-#messageBadge{position:absolute!important;top:-5px!important;right:-5px!important;min-width:17px!important;height:17px!important;
-  box-sizing:border-box!important;padding:0 4px!important;display:flex;align-items:center;justify-content:center;
-  border:2px solid #050505!important;border-radius:999px!important;background:#777!important;color:#fff!important;
-  font:800 9px/1 Arial,sans-serif!important;white-space:nowrap!important}
-#messageBadge[hidden]{display:none!important}
-</style>
-
-<style id="sae-uniform-header-circles">
-/* Keempat tombol header memakai ukuran, warna, garis, dan ikon yang sama. */
-.header-icons{display:flex!important;align-items:center!important;gap:8px!important}
-.header-icons > button{
-  position:relative!important;box-sizing:border-box!important;
-  display:inline-flex!important;align-items:center!important;justify-content:center!important;
-  flex:0 0 36px!important;width:36px!important;height:36px!important;
-  min-width:36px!important;min-height:36px!important;max-width:36px!important;max-height:36px!important;
-  padding:0!important;margin:0!important;border:1px solid rgba(255,196,0,.42)!important;
-  border-radius:50%!important;background:#111!important;color:#ffc400!important;
-  box-shadow:0 0 0 2px rgba(255,196,0,.06)!important;
-  font-size:0!important;line-height:1!important;font-weight:400!important;
-  -webkit-tap-highlight-color:transparent!important;
-}
-.header-icons > button svg{
-  display:block!important;width:19px!important;height:19px!important;flex:0 0 19px!important;
-  fill:none!important;stroke:#ffc400!important;stroke-width:1.8!important;
-  stroke-linecap:round!important;stroke-linejoin:round!important;
-}
-.header-icons > button:active{background:#111!important;transform:scale(.97)}
-#messageBadge,#notificationBadge{z-index:2!important}
+<style id="sae-premium-login-screen-style">
+  /* Layar login SAE: proporsional, tidak dipaksa memenuhi layar, aman untuk berbagai ukuran HP */
+  .sae-welcome-screen{
+    position:fixed;inset:0.5dvh 0;z-index:20000;width:100%;height:99dvh;
+    box-sizing:border-box;background:#050505;overflow:hidden;
+    display:flex;align-items:center;justify-content:center;
+    padding:0;margin:0;
+  }
+  @supports not (height:99dvh){.sae-welcome-screen{inset:0.5vh 0;height:99vh}}
+  .sae-welcome-screen[hidden]{display:none!important}
+  .sae-welcome-art{
+    position:relative;display:block;flex:0 1 auto;
+    width:min(100vw,47.4dvh);max-height:99dvh;aspect-ratio:1024/2160;
+    margin:auto;
+  }
+  .sae-welcome-art img{
+    display:block;width:100%;height:100%;object-fit:contain;object-position:center;
+    background:#050505;
+  }
+  .sae-welcome-login-hit{
+    position:absolute;left:5.2%;top:51.8%;width:89.6%;height:7.5%;
+    border:0;border-radius:999px;background:transparent;cursor:pointer;
+    -webkit-tap-highlight-color:transparent;
+  }
+  .sae-welcome-login-hit:focus-visible{outline:3px solid #ffc400;outline-offset:4px}
+  @media(max-height:620px) and (orientation:landscape){
+    .sae-welcome-art{width:auto;height:99dvh;max-width:100vw}
+  }
 </style>
 
 </head>
 
 <body>
 
-<div id="saeWelcomeOverlay" class="sae-welcome-hidden" role="dialog" aria-modal="true" aria-label="Selamat datang di SAE">
-  <div class="sae-welcome-content">
-    <div class="sae-welcome-logo-wrap">
-      <img class="sae-welcome-logo" src="sae-logo-bulat1.png" alt="Logo SAE Share Post">
-    </div>
-    <h1 class="sae-welcome-title">Selamat Datang</h1>
-    <p class="sae-welcome-subtitle">Platform Media Sosial</p>
-    <button class="sae-welcome-button" type="button" onclick="saeOpenAuthFromWelcome()">Daftar/Login <span>›</span></button>
+<!-- LAYAR LOGIN SAE MEDIA -->
+<div class="sae-welcome-screen" id="saeWelcomeScreen" role="dialog" aria-label="Masuk atau mendaftar di SAE MEDIA">
+  <div class="sae-welcome-art">
+    <img src="sae-login-premium.png" alt="SAE MEDIA — Berbagi, Terhubung, Bersama" fetchpriority="high">
+    <button class="sae-welcome-login-hit" type="button" aria-label="Login atau daftar" onclick="openAuth()"></button>
   </div>
 </div>
+<!-- AKHIR LAYAR LOGIN SAE MEDIA -->
 
 <div class="app">
 
@@ -305,27 +188,11 @@ html, body, .app, #feed {
 
   <div class="header-icons">
 
-    <!-- PESAN PRIBADI -->
-    <button class="header-message"
-      id="headerMessageButton"
-      type="button"
-      onclick="window.location.href='pesan.html'"
-      aria-label="Pesan pribadi"
-      title="Pesan">
-      <svg viewBox="0 0 24 24" aria-hidden="true">
-        <path d="M4 5.5h16a1.5 1.5 0 0 1 1.5 1.5v10a1.5 1.5 0 0 1-1.5 1.5h-16A1.5 1.5 0 0 1 2.5 17V7A1.5 1.5 0 0 1 4 5.5Z"/>
-        <path d="m3.5 7 8.5 6 8.5-6"/>
-      </svg>
-      <span id="messageBadge" hidden>0</span>
-    </button>
-
     <!-- PENCARIAN -->
     <button class="search"
       type="button"
       onclick="openUserSearch()"
-      aria-label="Cari">
-      <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.6"/><path d="m16 16 4.2 4.2"/></svg>
-    </button>
+      aria-label="Cari">⌕</button>
 
 <button class="header-notification"
   id="headerNotificationButton"
@@ -344,9 +211,7 @@ html, body, .app, #feed {
     <button class="profile-icon"
       type="button"
       onclick="openAuth()"
-      aria-label="Akun">
-      <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="3.5"/><path d="M4.8 20c.7-3.5 3.3-5.4 7.2-5.4s6.5 1.9 7.2 5.4"/></svg>
-    </button>
+      aria-label="Akun">♙</button>
 
   </div>
 </header>
@@ -425,19 +290,9 @@ html, body, .app, #feed {
   <a href="profil.html" class="nav-item" aria-label="Profil">
     <svg class="sae-nav-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="7.5" r="4"/><path d="M4.5 21c.4-4.2 3.2-6.5 7.5-6.5s7.1 2.3 7.5 6.5"/></svg><small>Profil</small>
   </a>
-
-<button class="nav-create" type="button"
-  onclick="openCreateMenu()" aria-label="Upload">
-  <span class="nav-create-btn" aria-hidden="true">
-    <svg viewBox="0 0 24 24">
-      <path d="M12 16V4"/>
-      <path d="m7 9 5-5 5 5"/>
-      <path d="M5 14v5h14v-5"/>
-    </svg>
-  </span>
-  <small>Upload</small>
-</button>
-
+  <button class="nav-create" type="button" onclick="openCreateMenu()" aria-label="Upload">
+    <span class="nav-create-btn" aria-hidden="true">＋</span><small>Upload</small>
+  </button>
 </nav>
 </div>
 
@@ -607,56 +462,6 @@ html, body, .app, #feed {
 </div>
 
 <script>
-/* FUNGSI HASHTAG CADANGAN SAE.
-   Dipakai bila hashtag.js gagal dimuat atau belum menyediakan renderHashtags.
-   Tautan tetap menuju halaman hashtag.html seperti sistem hashtag SHARE POST. */
-if (typeof window.renderHashtags !== "function") {
-  window.renderHashtags = function (value) {
-    const fragment = document.createDocumentFragment();
-    const source = String(value == null ? "" : value);
-    const pattern = /(^|\s)(#[\p{L}\p{N}_]+)/gu;
-    let lastIndex = 0;
-    let match;
-
-    while ((match = pattern.exec(source)) !== null) {
-      const full = match[0];
-      const prefix = match[1] || "";
-      const tag = match[2];
-      const start = match.index;
-      const tagStart = start + prefix.length;
-
-      if (tagStart > lastIndex) {
-        fragment.appendChild(document.createTextNode(source.slice(lastIndex, tagStart)));
-      } else if (prefix) {
-        fragment.appendChild(document.createTextNode(prefix));
-      }
-
-      const link = document.createElement("a");
-      link.href = "hashtag.html?tag=" + encodeURIComponent(tag.slice(1));
-      link.className = "hashtag-link";
-      link.textContent = tag;
-      fragment.appendChild(link);
-      lastIndex = tagStart + tag.length;
-    }
-
-    if (lastIndex < source.length) {
-      fragment.appendChild(document.createTextNode(source.slice(lastIndex)));
-    }
-    return fragment;
-  };
-}
-
-/* BADGE PESAN PRIBADI SAE. Dipanggil oleh halaman pesan setelah jumlah pesan belum dibaca diketahui. */
-window.setMessageUnreadCount = function (value) {
-  const badge = document.getElementById("messageBadge");
-  if (!badge) return;
-  const total = Math.max(0, Number(value) || 0);
-  badge.textContent = total > 99 ? "99+" : String(total);
-  badge.hidden = total === 0;
-};
-</script>
-
-<script>
 /* KONFIGURASI SUPABASE */
 const SUPABASE_URL = "https://pjkekzxdmybjasevwwpn.supabase.co";
 const SUPABASE_ANON_KEY = "sb_publishable_VWeC_bKfkvnETZ78kH2lYA_ueajOmzg";
@@ -676,7 +481,6 @@ let previewObjectURL = null;
 let realtimeChannel = null;
 let activeCommentPostId = null;
 let activeReplyCommentId = null;
-let expandedReplyCommentId = null;
 let activeReplyAuthorName = "";
 
   /* SISTEM NOTIFIKASI SAE */
@@ -719,94 +523,6 @@ async function refreshNotificationBadge() {
     console.error("Gagal memuat jumlah notifikasi:", error);
   }
 }
-
-/* BADGE PESAN PRIBADI: hitung pesan masuk yang belum dibaca. */
-let privateMessageChannel = null;
-let privateMessageBadgeTimer = null;
-
-async function refreshMessageBadge() {
-  const badge = document.getElementById("messageBadge");
-
-  if (!badge || !supabaseClient || !currentUser) {
-    if (badge) {
-      badge.textContent = "0";
-      badge.hidden = true;
-    }
-    return;
-  }
-
-  try {
-    const { count, error } = await supabaseClient
-      .from("sae_private_messages")
-      .select("id", { count: "exact", head: true })
-      .eq("recipient_id", currentUser.id)
-      .is("read_at", null)
-      // Pesan lama yang recipient_hidden-nya NULL juga tetap dihitung.
-      .or("recipient_hidden.is.null,recipient_hidden.eq.false");
-
-    if (error) throw error;
-    window.setMessageUnreadCount(count || 0);
-  } catch (error) {
-    console.error("Gagal memuat jumlah pesan belum dibaca:", error);
-  }
-}
-
-/* Realtime pesan masuk: badge akun penerima berubah tanpa perlu refresh. */
-async function subscribeToPrivateMessages() {
-  if (!supabaseClient) return;
-
-  if (privateMessageChannel) {
-    await supabaseClient.removeChannel(privateMessageChannel);
-    privateMessageChannel = null;
-  }
-
-  if (!currentUser) {
-    if (privateMessageBadgeTimer) {
-      clearInterval(privateMessageBadgeTimer);
-      privateMessageBadgeTimer = null;
-    }
-    await refreshMessageBadge();
-    return;
-  }
-
-  const userId = currentUser.id;
-  await refreshMessageBadge();
-
-  // Cadangan jika Realtime Supabase terlambat atau belum tersambung.
-  // Hanya menghitung pesan belum dibaca saat halaman Post terbuka.
-  if (privateMessageBadgeTimer) {
-    clearInterval(privateMessageBadgeTimer);
-  }
-  privateMessageBadgeTimer = setInterval(() => {
-    if (!document.hidden && currentUser && currentUser.id === userId) {
-      void refreshMessageBadge();
-    }
-  }, 15000);
-
-  privateMessageChannel = supabaseClient
-    .channel("sae-private-message-badge-" + userId)
-    .on(
-      "postgres_changes",
-      {
-        event: "*",
-        schema: "public",
-        table: "sae_private_messages",
-        filter: "recipient_id=eq." + userId
-      },
-      () => {
-        void refreshMessageBadge();
-      }
-    )
-    .subscribe();
-}
-
-/* Perbarui angka setelah kembali dari halaman pesan atau aplikasi latar belakang. */
-window.addEventListener("focus", () => {
-  void refreshMessageBadge();
-});
-document.addEventListener("visibilitychange", () => {
-  if (!document.hidden) void refreshMessageBadge();
-});
 
 /* REALTIME NOTIFIKASI */
 
@@ -1357,7 +1073,6 @@ followManager.bind(followButton, profile.id, referralCode);
 /* INISIALISASI SUPABASE */
 async function initSupabase() {
   if (!window.supabase) {
-    saeShowWelcome();
     alert("Library Supabase gagal dimuat. Periksa koneksi internet.");
     return;
   }
@@ -1395,43 +1110,24 @@ const { data, error } = await supabaseClient.auth.getSession();
 if (error) throw error;
 
 currentUser = data.session?.user || null;
-
-// Tampilkan sambutan hanya jika sesi login memang tidak ada.
-if (currentUser) {
-  saeHideWelcome();
-} else {
-  saeShowWelcome();
-}
+syncSaeWelcomeScreen();
 
 updateAccountButton();
 
-// Jangan menahan tampilan feed karena badge/notifikasi sedang dimuat.
-// Keduanya berjalan di latar belakang setelah sesi akun tersedia.
-void refreshNotificationBadge();
-void subscribeToNotifications();
-void refreshMessageBadge();
-void subscribeToPrivateMessages();
+await refreshNotificationBadge();
+await subscribeToNotifications();
 
 supabaseClient.auth.onAuthStateChange((event, session) => {
   currentUser = session?.user || null;
-
-  // Sinkronkan sambutan setiap login, logout, atau pemulihan sesi.
-  if (currentUser) {
-    saeHideWelcome();
-  } else {
-    saeShowWelcome();
-  }
+  syncSaeWelcomeScreen();
 
   updateAccountButton();
 
   setTimeout(async () => {
-    // Refresh pesan dilakukan lebih awal agar badge akun penerima segera sinkron.
-    void refreshMessageBadge();
     await refreshAllLikeStates();
     await refreshAllSavedStates();
     await refreshAllFollowStates();
     await subscribeToNotifications();
-    await subscribeToPrivateMessages();
     await loadStories();
     await loadReels();
     await loadAdaptivePromotion("post");
@@ -1441,37 +1137,15 @@ supabaseClient.auth.onAuthStateChange((event, session) => {
   }, 0);
 });
 
-    // Story tidak perlu menunggu feed. Muat bersamaan agar konten awal
-    // lebih cepat terlihat, tetapi Reels tetap muncul setelah feed siap.
-    const storiesTask = loadStories().catch(error => {
-      console.error("Gagal memuat Story:", error);
-    });
-
     await loadPosts();
-    document.getElementById("reelsSection")?.classList.add("sae-ready");
-
-    // Reels, iklan, promosi, dan status follow tidak saling menunggu.
-    const backgroundTasks = [
-      loadReels(),
-      refreshAllFollowStates(),
-      loadAdaptivePromotion("post")
-    ];
+    await loadReels();
     if (window.initSharePostPaidAds) {
-      backgroundTasks.push(
-        window.initSharePostPaidAds(supabaseClient, document.getElementById("feed"))
-      );
+      await window.initSharePostPaidAds(supabaseClient, document.getElementById("feed"));
     }
-    backgroundTasks.push(storiesTask);
-    void Promise.allSettled(backgroundTasks).then(results => {
-      results.forEach((result, index) => {
-        if (result.status === "rejected") {
-          console.error("Tugas pemuatan latar belakang ke-" + (index + 1) + " gagal:", result.reason);
-        }
-      });
-    });
-
-    // Subscribe setelah konten utama mulai ditampilkan.
-    subscribeToPosts();
+await loadStories();
+await loadAdaptivePromotion("post");
+await refreshAllFollowStates();
+subscribeToPosts();
     console.log("SAE berhasil terhubung ke Supabase.");
   } catch (error) {
     console.error("Supabase initialization:", error);
@@ -1677,46 +1351,19 @@ async function signIn() {
   }
 
   // =====================================
-  // LOGIN PENGGUNA BIASA — MASUK CEPAT
+  // LOGIN PENGGUNA BIASA
   // =====================================
 
   updateAccountButton();
-  saeHideWelcome();
 
-  // Jangan menunggu feed, Reels, Story, Like, dan Follow selesai
-  // sebelum menutup panel login. Pemeriksaan keamanan akun di atas
-  // tetap wajib selesai terlebih dahulu.
+  await loadPosts();
+  await loadReels();
+  await loadStories();
+  await refreshAllLikeStates();
+  await refreshAllFollowStates();
+
   setAuthStatus("Berhasil masuk.");
-  closeAuth();
-
-  // Muat konten setelah pengguna berhasil masuk.
-  // Semua tugas yang tidak saling bergantung berjalan bersamaan.
-  const loginFeedTask = loadPosts()
-    .then(() => {
-      document.getElementById("reelsSection")?.classList.add("sae-ready");
-    })
-    .catch(error => {
-      console.error("Gagal memuat postingan setelah login:", error);
-    });
-
-  const loginBackgroundTasks = [
-    loginFeedTask,
-    loadReels(),
-    loadStories(),
-    refreshAllLikeStates(),
-    refreshAllFollowStates()
-  ];
-
-  void Promise.allSettled(loginBackgroundTasks).then(results => {
-    results.forEach((result, index) => {
-      if (result.status === "rejected") {
-        console.error(
-          "Pemuatan latar belakang setelah login ke-" + (index + 1) + " gagal:",
-          result.reason
-        );
-      }
-    });
-  });
+  setTimeout(closeAuth, 700);
 }
 
   
@@ -1734,10 +1381,8 @@ async function signUp() {
   if (error) return setAuthStatus(error.message);
   if (data.session) {
     currentUser = data.user;
-    saeHideWelcome();
     updateAccountButton();
     await loadPosts();
-    document.getElementById("reelsSection")?.classList.add("sae-ready");
     await loadReels();
     await refreshAllLikeStates();
     await refreshAllFollowStates();
@@ -1752,8 +1397,8 @@ async function signOut() {
   const { error } = await supabaseClient.auth.signOut();
   if (error) { alert("Gagal keluar: " + error.message); return; }
   currentUser = null;
-  saeShowWelcome();
   updateAccountButton();
+  syncSaeWelcomeScreen();
   await refreshAllLikeStates();
   await refreshAllFollowStates();
   alert("Berhasil keluar dari akun.");
@@ -1769,26 +1414,21 @@ function selectAuthMode(mode) {
 
   
 function setAuthStatus(message) { document.getElementById("authStatus").textContent = message; }
-function saeHideWelcome() {
-  const welcome = document.getElementById("saeWelcomeOverlay");
-  if (welcome) welcome.classList.add("sae-welcome-hidden");
-}
-function saeShowWelcome() {
-  const welcome = document.getElementById("saeWelcomeOverlay");
-  if (welcome) welcome.classList.remove("sae-welcome-hidden");
-}
-function saeOpenAuthFromWelcome() {
-  saeHideWelcome();
-  openAuth();
+function syncSaeWelcomeScreen() {
+  const screen = document.getElementById("saeWelcomeScreen");
+  if (!screen) return;
+  screen.hidden = !!currentUser || document.getElementById("authOverlay")?.classList.contains("show");
 }
 function openAuth() {
+  const welcome = document.getElementById("saeWelcomeScreen");
+  if (welcome) welcome.hidden = true;
   document.getElementById("authOverlay").classList.add("show");
   selectAuthMode("");
   setAuthStatus(currentUser ? "Sedang masuk sebagai " + currentUser.email : "");
 }
 function closeAuth() {
   document.getElementById("authOverlay").classList.remove("show");
-  saeHideWelcome();
+  syncSaeWelcomeScreen();
 }
 function authOutsideClose(event) { if (event.target.id === "authOverlay") closeAuth(); }
 
@@ -1962,7 +1602,7 @@ async function likePost(button) {
 async function refreshLikeCount(postId) {
   if (!supabaseClient || !postId) return;
   const { count, error } = await supabaseClient.from("post_likes")
-    .select("user_id", { count: "exact", head: true  }).eq("post_id", postId);
+    .select("user_id", { count: "exact", head: true }).eq("post_id", postId);
   if (error) { console.error("Gagal menghitung Like:", error); return; }
   const card = document.querySelector('.post-card[data-post-id="' + postId + '"]');
   if (!card) return;
@@ -1971,8 +1611,7 @@ async function refreshLikeCount(postId) {
   const label = button.querySelector("span");
   if (label) label.textContent = (count || 0) + " Like";
   if (currentUser) {
-    const { data,
-             error: likeError } = await supabaseClient.from("post_likes")
+    const { data, error: likeError } = await supabaseClient.from("post_likes")
       .select("post_id").eq("post_id", postId).eq("user_id", currentUser.id).maybeSingle();
     if (likeError) { console.error("Gagal memeriksa status Like:", likeError); return; }
     button.classList.toggle("liked", !!data);
@@ -2001,58 +1640,35 @@ function openCreateMenu() {
 }
 function closeCreateMenu() {
   document.getElementById("createOverlay").classList.remove("show");
-  document.querySelector
-  (".nav-create").classList.remove("is-active");
+  document.querySelector(".nav-create").classList.remove("is-active");
   resetMedia();
 }
 function outsideClose(event) { if (event.target.id === "createOverlay") closeCreateMenu(); }
 function selectType(type, button) {
   selectedType = type;
   document.querySelectorAll(".create-option").forEach(item => item.classList.remove("selected"));
-  if (button) button.classList.add("selected");
-
-  // Jangan gunakan setTimeout di sini. Pada HP, pemilih file harus
-  // dibuka langsung dari sentuhan pengguna agar tidak diblokir browser.
-  continueCreate(type === "foto" || type === "video");
+  button.classList.add("selected");
+  setTimeout(continueCreate, 100);
 }
-function continueCreate(openFilePicker = false) {
-  const choiceScreen = document.getElementById("choiceScreen");
-  const postEditor = document.getElementById("postEditor");
+function continueCreate() {
+  document.getElementById("choiceScreen").style.display = "none";
+  document.getElementById("postEditor").classList.add("show");
   const title = document.getElementById("editorTitle");
   const picker = document.getElementById("mediaPicker");
   const input = document.getElementById("mediaInput");
   const caption = document.getElementById("captionInput");
-
-  choiceScreen.style.display = "none";
-  postEditor.classList.add("show");
   caption.value = "";
-
   if (selectedType === "post") {
-    title.textContent = "Buat Post";
-    caption.placeholder = "Apa yang ingin kamu bagikan?";
-    picker.classList.remove("show");
-    input.accept = "";
+    title.textContent = "Buat Post"; caption.placeholder = "Apa yang ingin kamu bagikan?";
+    picker.classList.remove("show"); input.accept = "";
   } else if (selectedType === "foto") {
-    title.textContent = "Upload Foto";
-    caption.placeholder = "Tambahkan keterangan foto...";
-    picker.classList.add("show");
-    input.accept = "image/*";
-  } else if (selectedType === "video") {
-    title.textContent = "Upload Video";
-    caption.placeholder = "Tambahkan keterangan video...";
-    picker.classList.add("show");
-    input.accept = "video/*";
+    title.textContent = "Upload Foto"; caption.placeholder = "Tambahkan keterangan foto...";
+    picker.classList.add("show"); input.accept = "image/*";
+  } else {
+    title.textContent = "Upload Video"; caption.placeholder = "Tambahkan keterangan video...";
+    picker.classList.add("show"); input.accept = "video/*";
   }
-
-  input.value = "";
-  selectedFile = null;
-  resetPreview();
-
-  // Buka galeri pada ketukan pertama. Panggilan ini harus tetap
-  // sinkron dengan klik tombol Video/Foto pada perangkat mobile.
-  if (openFilePicker && (selectedType === "foto" || selectedType === "video")) {
-    input.click();
-  }
+  input.value = ""; selectedFile = null; resetPreview();
 }
 function backToChoices() {
   document.getElementById("postEditor").classList.remove("show");
@@ -2093,49 +1709,6 @@ function resetMedia() {
   selectedFile = null; document.getElementById("mediaInput").value = ""; resetPreview();
 }
 
-/* BUAT THUMBNAIL DARI FRAME VIDEO - DIPROSES DI PERANGKAT */
-async function createVideoThumbnail(file) {
-  const objectUrl = URL.createObjectURL(file);
-  const video = document.createElement("video");
-  video.preload = "metadata";
-  video.muted = true;
-  video.playsInline = true;
-
-  try {
-    await new Promise((resolve, reject) => {
-      video.onloadedmetadata = resolve;
-      video.onerror = () => reject(new Error("Video tidak dapat dibaca untuk membuat sampul."));
-      video.src = objectUrl;
-    });
-
-    const seekTo = Math.min(1, Math.max(0, (video.duration || 0) * 0.1));
-    await new Promise((resolve, reject) => {
-      video.onseeked = resolve;
-      video.onerror = () => reject(new Error("Frame video tidak dapat dibaca."));
-      try { video.currentTime = seekTo; } catch (error) { reject(error); }
-    });
-
-    const sourceWidth = video.videoWidth || 640;
-    const sourceHeight = video.videoHeight || 360;
-    const scale = Math.min(1, 640 / Math.max(sourceWidth, sourceHeight));
-    const canvas = document.createElement("canvas");
-    canvas.width = Math.max(1, Math.round(sourceWidth * scale));
-    canvas.height = Math.max(1, Math.round(sourceHeight * scale));
-    const context = canvas.getContext("2d");
-    if (!context) throw new Error("Browser tidak mendukung pembuatan gambar sampul.");
-    context.drawImage(video, 0, 0, canvas.width, canvas.height);
-
-    const blob = await new Promise(resolve => canvas.toBlob(resolve, "image/jpeg", 0.72));
-    if (!blob) throw new Error("Gambar sampul video gagal dibuat.");
-    return blob;
-  } finally {
-    video.pause();
-    video.removeAttribute("src");
-    video.load();
-    URL.revokeObjectURL(objectUrl);
-  }
-}
-
 /* PUBLIKASIKAN POSTINGAN */
 async function publishPost() {
   if (!supabaseClient) { alert("Supabase belum terhubung."); return; }
@@ -2149,39 +1722,17 @@ async function publishPost() {
   const publishButton = document.getElementById("publishButton");
   publishButton.disabled = true; publishButton.textContent = "Mengunggah...";
   let mediaUrl = null;
-  let thumbnailUrl = null;
-  let uploadStage = "Menyiapkan postingan";
   const mediaType = selectedType === "foto" ? "image" : selectedType === "video" ? "video" : null;
   try {
     if (selectedFile) {
-      uploadStage = "Mengunggah file ke Storage (post-media)";
       const extension = (selectedFile.name.split(".").pop() || "bin").toLowerCase().replace(/[^a-z0-9]/g, "");
       const filePath = currentUser.id + "/" + Date.now() + "-" + crypto.randomUUID() + "." + extension;
       const { error: uploadError } = await supabaseClient.storage.from(STORAGE_BUCKET)
         .upload(filePath, selectedFile, { cacheControl: "3600", upsert: false, contentType: selectedFile.type });
       if (uploadError) throw uploadError;
       const { data: publicData } = supabaseClient.storage.from(STORAGE_BUCKET).getPublicUrl(filePath);
-      if (!publicData?.publicUrl) throw new Error("URL media publik gagal dibuat.");
       mediaUrl = publicData.publicUrl;
-
-      // Sampul dibuat dari file lokal, bukan dengan mengunduh ulang video dari Storage.
-      if (mediaType === "video") {
-        uploadStage = "Membuat gambar sampul video";
-        const thumbnailBlob = await createVideoThumbnail(selectedFile);
-        const thumbnailPath = currentUser.id + "/thumbnails/" + Date.now() + "-" + crypto.randomUUID() + ".jpg";
-        uploadStage = "Mengunggah gambar sampul video";
-        const { error: thumbnailError } = await supabaseClient.storage.from(STORAGE_BUCKET)
-          .upload(thumbnailPath, thumbnailBlob, {
-            cacheControl: "31536000",
-            upsert: false,
-            contentType: "image/jpeg"
-          });
-        if (thumbnailError) throw thumbnailError;
-        const { data: thumbnailPublicData } = supabaseClient.storage.from(STORAGE_BUCKET).getPublicUrl(thumbnailPath);
-        thumbnailUrl = thumbnailPublicData.publicUrl;
-      }
     }
-    uploadStage = "Mengambil profil akun";
     const { data: userProfile, error: profileError } = await supabaseClient.from("profiles")
       .select("username, full_name, avatar_url").eq("id", currentUser.id).maybeSingle();
     if (profileError) throw profileError;
@@ -2191,10 +1742,8 @@ async function publishPost() {
   user_id: currentUser.id, author_name: displayName,
   avatar_url: userProfile?.avatar_url || null, content: caption || null,
   media_url: mediaUrl, media_type: mediaType,
-  thumbnail_url: thumbnailUrl,
   category: category
 };
-    uploadStage = "Menyimpan data postingan ke tabel posts";
     const { data, error } = await supabaseClient.from("posts").insert(payload).select().single();
     if (error) throw error;
     if (data.media_type === null) addPostToFeed(data, true);
@@ -2214,8 +1763,8 @@ if (data.media_type === "video") {
 alert("Postingan berhasil dipublikasikan.");
     
   } catch (error) {
-    console.error("Gagal mempublikasikan pada tahap: " + uploadStage, error);
-    alert("Postingan gagal disimpan.\nTahap: " + uploadStage + "\nPesan: " + (error.message || "Kesalahan tidak diketahui") + "\nPeriksa koneksi internet dan coba lagi setelah tahap kegagalan diketahui.");
+    console.error("Gagal mempublikasikan:", error);
+    alert("Postingan gagal disimpan: " + (error.message || "Kesalahan tidak diketahui"));
   } finally { publishButton.disabled = false; publishButton.textContent = "Publikasikan"; }
 }
 
@@ -2242,99 +1791,6 @@ function filterCategory(category, button) {
     card.hidden = activePostCategory !== "all" && postCategory !== activePostCategory.toLowerCase();
     card.style.display = card.hidden ? "none" : "";
   });
-}
-
-  
-/* =================================
-   LAPORKAN POSTINGAN SAE MEDIA
-================================= */
-async function reportPost(postId) {
-  if (!supabaseClient) {
-    alert("Supabase belum terhubung.");
-    return;
-  }
-
-  if (!currentUser) {
-    alert("Silakan login terlebih dahulu.");
-    openAuth();
-    return;
-  }
-
-  const reasons = [
-    "1. SARA atau diskriminasi",
-    "2. Kekerasan atau ancaman",
-    "3. Konten seksual",
-    "4. Pelecehan atau perundungan",
-    "5. Penipuan atau aktivitas ilegal",
-    "6. Pelanggaran privasi",
-    "7. Spam atau manipulasi",
-    "8. Pelanggaran hak cipta",
-    "9. Lainnya"
-  ];
-
-  const choice = prompt(
-    "Pilih alasan laporan:\n\n" +
-    reasons.join("\n") +
-    "\n\nMasukkan angka 1–9:"
-  );
-
-  if (choice === null) return;
-
-  const reasonMap = {
-    "1": "sara",
-    "2": "violence",
-    "3": "sexual",
-    "4": "harassment",
-    "5": "fraud",
-    "6": "privacy",
-    "7": "spam",
-    "8": "copyright",
-    "9": "other"
-  };
-
-  const reason = reasonMap[choice.trim()];
-
-  if (!reason) {
-    alert("Pilihan alasan laporan tidak valid.");
-    return;
-  }
-
-  const description = prompt(
-    "Tambahkan keterangan laporan (opsional):"
-  );
-
-  if (description === null) return;
-
-  if (description.trim().length > 1000) {
-    alert("Keterangan maksimal 1000 karakter.");
-    return;
-  }
-
-  try {
-    const { data, error } = await supabaseClient.rpc(
-      "sae_submit_content_report",
-      {
-        p_target_type: "post",
-        p_target_id: postId,
-        p_reason: reason,
-        p_description: description.trim() || null,
-        p_media_type: "text"
-      }
-    );
-
-    if (error) throw error;
-
-    alert("Laporan berhasil dikirim. Terima kasih telah membantu menjaga komunitas SAE MEDIA.");
-
-  } catch (error) {
-    console.error("Gagal mengirim laporan:", error);
-
-    alert(
-      error.message?.includes("pernah melaporkan")
-        ? "Kamu sudah pernah melaporkan postingan ini."
-        : "Laporan gagal dikirim: " + error.message
-    );
-  }
 }
 
 /* TAMPILKAN POSTINGAN DATABASE */
@@ -2365,10 +1821,8 @@ const userActions = document.createElement("div");
 userActions.className = "user-actions";
 
 // Kategori di samping tombol Ikuti
-let categoryElement = null;
 if (post.category) {
   const category = document.createElement("span");
-  categoryElement = category;
   category.className = "post-category";
   category.textContent = post.category;
   category.style.cursor = "pointer";
@@ -2387,6 +1841,7 @@ if (post.category) {
       openPostCategory(event);
     }
   });
+  userActions.append(category);
 }
 
   const follow = document.createElement("button"); follow.type = "button"; follow.className = "follow-btn";
@@ -2396,14 +1851,8 @@ if (post.category) {
 });
   if (post.user_id && followManager) { followManager.bind(follow, post.user_id); follow.textContent = "+ Ikuti"; }
   else { follow.textContent = "Tidak tersedia"; follow.disabled = true; }
-  
-
-  
-const more = document.createElement("button");
-more.type = "button";
-more.className = "more";
-more.textContent = "⋮";
-more.title = "Menu postingan";
+  const more = document.createElement("button"); more.type = "button"; more.className = "more";
+  more.textContent = "⋮"; more.title = "Hapus postingan";
 
 more.onclick = (event) => {
   event.stopPropagation();
@@ -2414,63 +1863,70 @@ more.onclick = (event) => {
     return;
   }
 
-  document.querySelectorAll(".post-menu-popup")
-    .forEach(el => el.remove());
+  if (currentUser.id !== post.user_id) {
+    alert("Kamu hanya bisa menghapus postingan milik sendiri.");
+    return;
+  }
 
-  const isOwner = currentUser.id === post.user_id;
+  // Tutup menu sebelumnya
+  document.querySelectorAll(".post-menu-popup").forEach(el => el.remove());
 
   const menu = document.createElement("div");
   menu.className = "post-menu-popup";
 
-  const actionButton = document.createElement("button");
-  actionButton.className = "delete-option";
-
-  actionButton.textContent = isOwner
-    ? "Hapus Postingan"
-    : "Laporkan Postingan";
+  const deleteButton = document.createElement("button");
+  deleteButton.className = "delete-option";
+  deleteButton.textContent =
+    post.media_type === "video" ? "Hapus Video" : "Hapus Postingan";
 
   const cancelButton = document.createElement("button");
   cancelButton.textContent = "Batal";
 
-  menu.append(actionButton, cancelButton);
+  menu.appendChild(deleteButton);
+  menu.appendChild(cancelButton);
   document.body.appendChild(menu);
 
+  // Posisi popup tepat di samping tombol titik tiga
   const rect = more.getBoundingClientRect();
-  const menuWidth = 150;
+  const menuWidth = 115;
   const menuHeight = menu.offsetHeight;
   const gap = 8;
 
   let left = rect.left - menuWidth - gap;
 
+  // Jika sisi kiri tidak cukup, tampilkan di sisi kanan
   if (left < 8) {
     left = rect.right + gap;
   }
 
+  // Pastikan popup tidak keluar layar
   left = Math.max(
     8,
     Math.min(left, window.innerWidth - menuWidth - 8)
   );
 
-  let top = Math.max(
+  let top = rect.top;
+
+  top = Math.max(
     8,
-    Math.min(rect.top, window.innerHeight - menuHeight - 8)
+    Math.min(top, window.innerHeight - menuHeight - 8)
   );
 
   menu.style.left = left + "px";
   menu.style.top = top + "px";
 
-  actionButton.onclick = async () => {
+  // Hapus postingan
+  deleteButton.onclick = async () => {
     menu.remove();
-
-    if (isOwner) {
-      await deletePost(post.id);
-    } else {
-      await reportPost(post.id);
-    }
+    await deletePost(post.id);
   };
 
-  cancelButton.onclick = () => menu.remove();
+  // Batalkan
+  cancelButton.onclick = () => {
+    menu.remove();
+  };
 
+  // Tutup jika menekan area luar
   setTimeout(() => {
     const closeMenu = (e) => {
       if (!menu.contains(e.target) && e.target !== more) {
@@ -2484,12 +1940,11 @@ more.onclick = (event) => {
 };
 
   
-// Urutan: tombol Ikuti di kiri, kategori di kanan.
+// Tombol Ikuti selalu ditampilkan.
 userActions.append(follow);
-if (categoryElement) userActions.append(categoryElement);
 
-// Menu tersedia untuk semua postingan bagi pengguna yang login.
-if (currentUser) {
+// Tombol titik tiga hanya untuk postingan milik sendiri.
+if (currentUser && currentUser.id === post.user_id) {
   userActions.append(more);
 }
 
@@ -2508,11 +1963,7 @@ if (post.content) {
     image.src = post.media_url; image.alt = "Foto postingan"; image.style.cursor = "pointer"; article.append(image);
   } else if (post.media_url && post.media_type === "video") {
     const video = document.createElement("video"); video.className = "post-media";
-    video.src = post.media_url;
-    video.controls = true;
-    video.playsInline = true;
-    video.preload = "none";
-    article.append(video);
+    video.src = post.media_url; video.controls = true; video.playsInline = true; article.append(video);
   }
   const icons = actionIconsHTML(); const actions = document.createElement("div"); actions.className = "actions";
   const like = document.createElement("button"); like.type = "button"; like.innerHTML = icons.heart + "<span>0 Like</span>"; like.onclick = () => likePost(like);
@@ -2597,7 +2048,7 @@ async function deletePost(postId) {
   const card = document.querySelector('.post-card[data-post-id="' + postId + '"]');
   try {
     const { data: post, error: fetchError } = await supabaseClient.from("posts")
-      .select("id,user_id,media_url,thumbnail_url").eq("id", postId).eq("user_id", currentUser.id).single();
+      .select("id,user_id,media_url").eq("id", postId).eq("user_id", currentUser.id).single();
     if (fetchError) throw fetchError;
     if (!post) throw new Error("Postingan tidak ditemukan.");
     const { data: deleted, error: deleteError } = await supabaseClient.from("posts")
@@ -2605,28 +2056,20 @@ async function deletePost(postId) {
     if (deleteError) throw deleteError;
     if (!deleted || deleted.length === 0) throw new Error("Postingan tidak berhasil dihapus.");
     let storageWarning = "";
-    const storagePaths = [];
-    const marker = "/storage/v1/object/public/" + STORAGE_BUCKET + "/";
-    for (const mediaValue of [post.media_url, post.thumbnail_url]) {
-      if (!mediaValue) continue;
+    if (post.media_url) {
       try {
-        const url = new URL(mediaValue);
-        const markerIndex = url.pathname.indexOf(marker);
+        const marker = "/storage/v1/object/public/" + STORAGE_BUCKET + "/";
+        const url = new URL(post.media_url); const markerIndex = url.pathname.indexOf(marker);
         if (markerIndex !== -1) {
           const filePath = decodeURIComponent(url.pathname.substring(markerIndex + marker.length));
-          if (filePath.startsWith(currentUser.id + "/")) storagePaths.push(filePath);
+          if (filePath.startsWith(currentUser.id + "/")) {
+            const { error: storageError } = await supabaseClient.storage.from(STORAGE_BUCKET).remove([filePath]);
+            if (storageError) throw storageError;
+          }
         }
-      } catch (urlError) {
-        console.warn("URL media tidak valid saat menghapus:", urlError);
-      }
-    }
-    if (storagePaths.length) {
-      try {
-        const { error: storageError } = await supabaseClient.storage.from(STORAGE_BUCKET).remove([...new Set(storagePaths)]);
-        if (storageError) throw storageError;
       } catch (storageError) {
-        console.error("Gagal menghapus file media/sampul:", storageError);
-        storageWarning = "\nNamun file media atau sampul di penyimpanan belum berhasil dihapus.";
+        console.error("Gagal menghapus file media:", storageError);
+        storageWarning = "\nNamun file foto/video di penyimpanan belum berhasil dihapus.";
       }
     }
     if (card) card.remove();
@@ -2669,7 +2112,7 @@ async function loadReels() {
   if (uploadCard) list.append(uploadCard);
 
   const { data, error } = await supabaseClient.from("posts")
-    .select("id,user_id,author_name,avatar_url,media_url,thumbnail_url,media_type,created_at")
+    .select("id,user_id,author_name,avatar_url,media_url,media_type,created_at")
     .eq("media_type", "video")
     .order("created_at", { ascending: false })
     .limit(12);
@@ -2707,36 +2150,28 @@ async function loadReels() {
     card.type = "button";
     card.className = "reel-card";
     card.setAttribute("aria-label", "Putar Reels dari " + (profile?.full_name || profile?.username || reel.author_name || "Pengguna"));
-    card.addEventListener("click", () => {
-      window.location.href = "video.html?post=" + encodeURIComponent(reel.id);
-    });
+    card.addEventListener("click", () => { window.location.href = "video.html"; });
 
     const mediaBox = document.createElement("span");
     mediaBox.className = "reel-media";
-
-    // Sampul berasal dari frame video, bukan foto profil.
-    // Elemen video tidak dibuat di kartu Reels agar video tidak terunduh sebelum tombol Play ditekan.
-    const cover = document.createElement("img");
-    cover.className = "reel-cover";
-    if (reel.thumbnail_url) cover.src = reel.thumbnail_url;
-    cover.alt = "Cuplikan video Reels";
-    cover.loading = "lazy";
-    cover.decoding = "async";
-    cover.style.cssText = "position:absolute;inset:0;width:100%;height:100%;object-fit:cover;filter:brightness(.72);background:#171717;";
-    mediaBox.append(cover);
+    const video = document.createElement("video");
+    video.src = reel.media_url;
+    video.muted = true;
+    video.loop = true;
+    video.playsInline = true;
+    video.preload = "metadata";
+    video.setAttribute("aria-hidden", "true");
+    mediaBox.append(video);
 
     const play = document.createElement("span");
     play.className = "reel-play";
     play.textContent = "▶";
-    play.setAttribute("aria-hidden", "true");
     mediaBox.append(play);
 
     const avatar = document.createElement("img");
     avatar.className = "reel-avatar";
     avatar.src = profile?.avatar_url || reel.avatar_url || "https://www.gravatar.com/avatar/?d=mp";
     avatar.alt = "";
-    avatar.loading = "lazy";
-    avatar.decoding = "async";
 
     const name = document.createElement("strong");
     name.className = "reel-name";
@@ -2745,6 +2180,16 @@ async function loadReels() {
     card.append(mediaBox, avatar, name);
     list.append(card);
 
+    // Preview video berjalan tanpa suara saat kartu terlihat di layar.
+    if ("IntersectionObserver" in window) {
+      const observer = new IntersectionObserver(entries => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) video.play().catch(() => {});
+          else video.pause();
+        });
+      }, { threshold: 0.55 });
+      observer.observe(card);
+    }
   });
 }
 
@@ -2877,7 +2322,6 @@ function openComments(postId) {
     alert("Ini postingan contoh. Komentar database tersedia pada postingan yang tersimpan di Supabase."); return;
   }
   activeCommentPostId = postId;
-  expandedReplyCommentId = null;
   cancelCommentReply();
   document.getElementById("commentOverlay").classList.add("show");
   document.getElementById("commentList").innerHTML = '<div class="comment-empty">Memuat komentar...</div>';
@@ -2888,7 +2332,6 @@ function openComments(postId) {
 function closeComments() {
   document.getElementById("commentOverlay").classList.remove("show");
   activeCommentPostId = null;
-  expandedReplyCommentId = null;
   cancelCommentReply();
 }
 function commentOutsideClose(event) { if (event.target.id === "commentOverlay") closeComments(); }
@@ -2904,43 +2347,6 @@ async function refreshCommentCount(postId) {
     const label = card.querySelector(".comment-count");
     if (label) label.textContent = (count || 0) + " Komentar";
   });
-}
-
-/* LIKE KOMENTAR UTAMA - ikon jempol tangan */
-async function toggleCommentLike(commentId, button) {
-  if (!currentUser) {
-    alert("Silakan masuk terlebih dahulu untuk menyukai komentar.");
-    if (typeof openAuth === "function") openAuth();
-    return;
-  }
-  if (!supabaseClient || !commentId || !button) return;
-  button.disabled = true;
-  try {
-    const { data: existing, error: findError } = await supabaseClient
-      .from("post_comment_likes")
-      .select("id")
-      .eq("comment_id", commentId)
-      .eq("user_id", currentUser.id)
-      .is("reply_id", null)
-      .maybeSingle();
-    if (findError) throw findError;
-    if (existing) {
-      const { error } = await supabaseClient.from("post_comment_likes")
-        .delete().eq("id", existing.id).eq("user_id", currentUser.id);
-      if (error) throw error;
-    } else {
-      const { error } = await supabaseClient.from("post_comment_likes").insert({
-        user_id: currentUser.id, comment_id: commentId, reply_id: null
-      });
-      if (error) throw error;
-    }
-    await loadComments();
-  } catch (error) {
-    console.error("Gagal memberi like komentar:", error);
-    const status = document.getElementById("commentStatus");
-    if (status) status.textContent = "Like gagal: " + (error.message || error);
-    button.disabled = false;
-  }
 }
 
 /* MUAT KOMENTAR + BALASAN */
@@ -2970,16 +2376,6 @@ async function loadComments() {
     .in("comment_id", commentIds).order("created_at", { ascending: true });
   if (replyError) console.error("Gagal memuat balasan komentar:", replyError);
   else replies = replyData || [];
-
-  // Ambil jumlah like komentar utama dan status like pengguna saat ini.
-  let commentLikes = [];
-  const { data: likeData, error: likeError } = await supabaseClient
-    .from("post_comment_likes")
-    .select("id,user_id,comment_id,reply_id")
-    .in("comment_id", commentIds)
-    .is("reply_id", null);
-  if (likeError) console.error("Gagal memuat like komentar:", likeError);
-  else commentLikes = likeData || [];
 
   const userIds = [...new Set([
     ...data.map(c => c.user_id),
@@ -3014,58 +2410,15 @@ async function loadComments() {
     const content = document.createElement("div"); content.className = "comment-content"; content.textContent = comment.content;
     bubble.append(author, content);
 
-    const commentReplies = replies.filter(r => String(r.comment_id) === String(comment.id));
-
     const meta = document.createElement("div"); meta.className = "comment-meta";
-    // Waktu/tanggal komentar sengaja tidak ditampilkan.
-    const replyButton = document.createElement("button");
-    replyButton.type = "button";
-    replyButton.className = "comment-reply-button";
-    const updateReplyButton = () => {
-      const isExpanded = String(expandedReplyCommentId) === String(comment.id);
-      replyButton.textContent = commentReplies.length
-        ? (isExpanded ? "Sembunyikan balasan (" + commentReplies.length + ")" : "Balas (" + commentReplies.length + ")")
-        : "Balas";
-      replyButton.setAttribute("aria-expanded", String(isExpanded));
-    };
-    updateReplyButton();
+    const time = document.createElement("span"); time.textContent = formatPostTime(comment.created_at); meta.append(time);
+    const replyButton = document.createElement("button"); replyButton.type = "button";
+    replyButton.className = "comment-reply-button"; replyButton.textContent = "Balas";
     replyButton.onclick = () => {
-      const wasExpanded = String(expandedReplyCommentId) === String(comment.id);
-      if (wasExpanded) {
-        expandedReplyCommentId = null;
-        replyList.hidden = true;
-        if (String(activeReplyCommentId) === String(comment.id)) cancelCommentReply();
-      } else {
-        // Accordion tunggal: buka komentar yang dipilih dan tutup balasan lain.
-        expandedReplyCommentId = comment.id;
-        list.querySelectorAll(".comment-replies").forEach(thread => { thread.hidden = true; });
-        list.querySelectorAll(".comment-reply-button").forEach(button => {
-          const owner = button.closest(".comment-item");
-          const ownerId = owner?.dataset.commentId;
-          const ownerCount = owner?.querySelector(".comment-replies")?.children.length || 0;
-          button.textContent = ownerCount ? "Balas (" + ownerCount + ")" : "Balas";
-          button.setAttribute("aria-expanded", "false");
-        });
-        replyList.hidden = false;
-        setCommentReplyMode(comment.id, authorName);
-      }
-      updateReplyButton();
+      if (activeReplyCommentId === comment.id) cancelCommentReply();
+      else setCommentReplyMode(comment.id, authorName);
     };
     meta.append(replyButton);
-
-    const ownLikes = commentLikes.filter(like =>
-      String(like.comment_id) === String(comment.id)
-    );
-    const likedByMe = !!currentUser && ownLikes.some(like => like.user_id === currentUser.id);
-    const likeButton = document.createElement("button");
-    likeButton.type = "button";
-    likeButton.className = "comment-like-button" + (likedByMe ? " liked" : "");
-    likeButton.innerHTML = '<span class="thumb" aria-hidden="true">👍</span><span>' + ownLikes.length + '</span>';
-    likeButton.setAttribute("aria-label", "Sukai komentar");
-    likeButton.setAttribute("aria-pressed", String(likedByMe));
-    likeButton.onclick = () => toggleCommentLike(comment.id, likeButton);
-    meta.append(likeButton);
-
     if (currentUser && currentUser.id === comment.user_id) {
       const remove = document.createElement("button"); remove.type = "button";
       remove.className = "comment-delete"; remove.textContent = "Hapus";
@@ -3073,10 +2426,8 @@ async function loadComments() {
     }
     body.append(bubble, meta);
 
-    const replyList = document.createElement("div");
-    replyList.className = "comment-replies";
-    replyList.hidden = true;
-    commentReplies.forEach(reply => {
+    const replyList = document.createElement("div"); replyList.className = "comment-replies";
+    replies.filter(r => r.comment_id === comment.id).forEach(reply => {
       const rp = profileMap.get(reply.user_id);
       const replyItem = document.createElement("div"); replyItem.className = "comment-reply-item";
       const replyAvatar = document.createElement("img"); replyAvatar.className = "comment-reply-avatar";
@@ -3090,7 +2441,8 @@ async function loadComments() {
       replyContent.textContent = reply.content;
       replyBubble.append(replyAuthor, replyContent);
       const replyMeta = document.createElement("div"); replyMeta.className = "comment-meta";
-      // Waktu/tanggal balasan sengaja tidak ditampilkan.
+      const replyTime = document.createElement("span"); replyTime.textContent = formatPostTime(reply.created_at);
+      replyMeta.append(replyTime);
       if (currentUser && currentUser.id === reply.user_id) {
         const delReply = document.createElement("button"); delReply.type = "button";
         delReply.className = "comment-delete"; delReply.textContent = "Hapus";
@@ -3101,7 +2453,6 @@ async function loadComments() {
       replyList.append(replyItem);
     });
     body.append(replyList);
-    item.dataset.commentId = String(comment.id);
     item.append(avatar, body); list.append(item);
   });
   list.scrollTop = list.scrollHeight;
@@ -3132,8 +2483,7 @@ async function sendComment(event) {
       cancelCommentReply();
       status.textContent = "Balasan berhasil dikirim.";
     } else {
-      uploadStage = "Mengambil profil akun";
-    const { data: userProfile, error: profileError } = await supabaseClient.from("profiles")
+      const { data: userProfile, error: profileError } = await supabaseClient.from("profiles")
         .select("username, full_name, avatar_url").eq("id", currentUser.id).maybeSingle();
       if (profileError) console.error("Gagal mengambil profil:", profileError);
       const authorName = userProfile?.full_name || userProfile?.username || currentUser.email?.split("@")[0] || "Pengguna";
@@ -3728,77 +3078,17 @@ async function resetPassword() {
   }, true);
 })();
 
-/* NAVIGASI POST: pastikan kembali ke bagian paling atas setelah data awal selesai dimuat. */
-function saeResetPostScrollTop() {
-  const scrolling = document.scrollingElement || document.documentElement;
-  if (scrolling) scrolling.scrollTop = 0;
-  document.documentElement.scrollTop = 0;
-  document.body.scrollTop = 0;
-  window.scrollTo(0, 0);
-}
-
 /* MULAI APLIKASI */
 async function startSharePost() {
   await initSupabase();
 
-  // Reset lagi setelah data selesai dimuat agar perubahan susunan feed tidak
-  // mengembalikan posisi gulir ke area Reels.
-  saeResetPostScrollTop();
-  requestAnimationFrame(function () {
-    saeResetPostScrollTop();
-    requestAnimationFrame(function () {
-      document.documentElement.classList.remove("sae-opening-post");
-    });
-  });
-  setTimeout(saeResetPostScrollTop, 120);
-  setTimeout(saeResetPostScrollTop, 450);
-  setTimeout(saeResetPostScrollTop, 900);
-
   const params = new URLSearchParams(window.location.search);
-
-  // Buka editor upload yang diminta dari halaman Foto/Video pada kunjungan
-  // pertama. initSupabase() sudah menunggu pemulihan sesi sebelum bagian ini.
-  const uploadType = params.get("upload");
-  if (["post", "foto", "video"].includes(uploadType)) {
-    if (currentUser) {
-      openCreateMenu();
-
-      const uploadButton = Array.from(
-        document.querySelectorAll(".create-option")
-      ).find(button =>
-        button.getAttribute("onclick")?.includes(`selectType('${uploadType}'`)
-      );
-
-      if (uploadButton) {
-        // Pilih jenis konten langsung; jangan menunggu klik kedua pengguna.
-        selectType(uploadType, uploadButton);
-      }
-    } else {
-      openAuth();
-      setAuthStatus("Silakan login terlebih dahulu untuk membuat postingan.");
-    }
-
-    // Hapus hanya parameter upload dan pertahankan parameter lain/hash.
-    const cleanUrl = new URL(window.location.href);
-    cleanUrl.searchParams.delete("upload");
-    window.history.replaceState(
-      {},
-      document.title,
-      cleanUrl.pathname + cleanUrl.search + cleanUrl.hash
-    );
-  }
 
   if (params.get("openAuth") === "1") {
     openAuth();
 
-    // Bersihkan parameter login tanpa menghapus parameter lain.
-    const cleanUrl = new URL(window.location.href);
-    cleanUrl.searchParams.delete("openAuth");
-    window.history.replaceState(
-      {},
-      document.title,
-      cleanUrl.pathname + cleanUrl.search + cleanUrl.hash
-    );
+    // Bersihkan parameter agar tidak membuka login lagi saat halaman di-refresh.
+    window.history.replaceState({}, document.title, window.location.pathname);
   }
 }
 
@@ -3807,7 +3097,7 @@ if (document.readyState === "loading") {
 } else {
   startSharePost();
 }
-
+  
 </script>
 
 <script>
@@ -3816,17 +3106,35 @@ if (document.readyState === "loading") {
   function syncIndexCommentViewport() {
     const overlay = document.getElementById("commentOverlay");
     if (!overlay || !overlay.classList.contains("show") || !window.visualViewport) return;
-
     const viewport = window.visualViewport;
+    overlay.style.top = Math.max(0, viewport.offsetTop) + "px";
+    overlay.style.height = viewport.height + "px";
   }
-
   if (window.visualViewport) {
     window.visualViewport.addEventListener("resize", syncIndexCommentViewport);
     window.visualViewport.addEventListener("scroll", syncIndexCommentViewport);
   }
-
-  document.addEventListener("DOMContentLoaded", syncIndexCommentViewport);
-  syncIndexCommentViewport();
+  window.addEventListener("orientationchange", () => setTimeout(syncIndexCommentViewport, 120));
+  const originalOpenComments = window.openComments;
+  if (typeof originalOpenComments === "function") {
+    window.openComments = function () {
+      const result = originalOpenComments.apply(this, arguments);
+      requestAnimationFrame(syncIndexCommentViewport);
+      return result;
+    };
+  }
+  const originalCloseComments = window.closeComments;
+  if (typeof originalCloseComments === "function") {
+    window.closeComments = function () {
+      const result = originalCloseComments.apply(this, arguments);
+      const overlay = document.getElementById("commentOverlay");
+      if (overlay) {
+        overlay.style.removeProperty("top");
+        overlay.style.removeProperty("height");
+      }
+      return result;
+    };
+  }
 })();
 </script>
 
