@@ -235,6 +235,36 @@ body.comment-sheet-open{padding-bottom:0!important}
   display: none !important;
 }
 </style>
+
+<style id="sae-video-report-menu-style">
+.video-post .user-actions{position:relative;display:flex;align-items:center;gap:8px}
+.video-post .video-post-menu-wrap{
+  position:absolute!important;
+  top:calc(10px + env(safe-area-inset-top))!important;
+  right:14px!important;
+  z-index:20!important;
+  display:flex;align-items:center;
+}
+.video-post .video-post-menu-trigger{
+  display:block;
+  width:auto;height:auto;
+  padding:4px 2px;
+  border:0;border-radius:0;
+  background:transparent;
+  color:#fff;font-size:24px;font-weight:800;letter-spacing:2px;
+  line-height:1;cursor:pointer;
+  text-shadow:0 1px 3px rgba(0,0,0,.65);
+  box-shadow:none;backdrop-filter:none;
+  -webkit-tap-highlight-color:transparent;
+}
+.video-post .video-post-menu-trigger:active{background:transparent;color:#ffc400}
+.video-post .video-post-menu{position:absolute;top:42px;right:0;z-index:1000;min-width:155px;padding:6px;background:#171717;border:1px solid #393939;border-radius:12px;box-shadow:0 8px 24px rgba(0,0,0,.5)}
+.video-post .video-post-menu[hidden]{display:none!important}
+.video-post .video-post-menu button{display:block;width:100%;padding:10px 11px;border:0;border-radius:8px;background:transparent;text-align:left;color:#ffc400;font-size:12px;font-weight:700;cursor:pointer}
+.video-post .video-post-menu button.delete-video-action{color:#ff6666}
+.video-post .video-post-menu button:hover{background:#292929}
+</style>
+
 </head>
 
 <body>
@@ -1043,6 +1073,58 @@ function createVideoCard(post) {
     userActions.append(followButton);
   }
 
+  // Menu tindakan: pemilik dapat menghapus video sendiri,
+  // pengguna lain dapat melaporkan video.
+  if (currentUser) {
+    const menuWrap = document.createElement("div");
+    menuWrap.className = "video-post-menu-wrap";
+
+    const menuTrigger = document.createElement("button");
+    menuTrigger.type = "button";
+    menuTrigger.className = "video-post-menu-trigger";
+    menuTrigger.textContent = "...";
+    menuTrigger.setAttribute("aria-label", "Menu video");
+    menuTrigger.setAttribute("aria-expanded", "false");
+
+    const menuPanel = document.createElement("div");
+    menuPanel.className = "video-post-menu";
+    menuPanel.hidden = true;
+
+    const menuAction = document.createElement("button");
+    menuAction.type = "button";
+    menuAction.className = isOwnPost ? "delete-video-action" : "report-video-action";
+    menuAction.textContent = isOwnPost ? "Hapus Video" : "Laporkan Video";
+    menuAction.addEventListener("click", async (event) => {
+      event.stopPropagation();
+      menuPanel.hidden = true;
+      menuTrigger.setAttribute("aria-expanded", "false");
+      if (isOwnPost) {
+        await deleteVideoPost(post);
+      } else {
+        await reportVideoPost(post.id);
+      }
+    });
+
+    menuPanel.append(menuAction);
+    menuTrigger.addEventListener("click", (event) => {
+      event.stopPropagation();
+      const willOpen = menuPanel.hidden;
+      document.querySelectorAll(".video-post-menu").forEach(panel => {
+        panel.hidden = true;
+      });
+      document.querySelectorAll(".video-post-menu-trigger").forEach(button => {
+        button.setAttribute("aria-expanded", "false");
+      });
+      menuPanel.hidden = !willOpen;
+      menuTrigger.setAttribute("aria-expanded", String(willOpen));
+    });
+
+    menuWrap.append(menuTrigger, menuPanel);
+    // Menu berada di pojok kanan atas setiap kartu video,
+    // bukan lagi di samping nama pengguna.
+    card.append(menuWrap);
+  }
+
   user.append(avatar, info, userActions);
   card.append(user);
 
@@ -1677,6 +1759,75 @@ async function loadAdaptivePromotion(pageKey) {
     console.error("Gagal memuat promosi video:", error);
   } finally {
     videoPromotionLoading = false;
+  }
+}
+
+/* =================================
+   LAPORKAN VIDEO
+================================= */
+async function reportVideoPost(postId) {
+  if (!currentUser && !(await getCurrentUser())) {
+    requireLogin();
+    return;
+  }
+
+  const reasons = {
+    "1": "sara",
+    "2": "violence",
+    "3": "sexual",
+    "4": "harassment",
+    "5": "fraud",
+    "6": "privacy",
+    "7": "spam",
+    "8": "copyright",
+    "9": "other"
+  };
+
+  const choice = prompt(
+    "Pilih alasan laporan video:\n" +
+    "1. SARA atau diskriminasi\n" +
+    "2. Kekerasan atau ancaman\n" +
+    "3. Konten seksual\n" +
+    "4. Perundungan atau pelecehan\n" +
+    "5. Penipuan atau aktivitas ilegal\n" +
+    "6. Pelanggaran privasi\n" +
+    "7. Spam atau manipulasi\n" +
+    "8. Pelanggaran hak cipta\n" +
+    "9. Lainnya\n\n" +
+    "Masukkan angka 1-9:"
+  );
+
+  if (choice === null) return;
+  const reason = reasons[choice.trim()];
+  if (!reason) {
+    alert("Pilihan alasan laporan tidak valid.");
+    return;
+  }
+
+  const description = prompt("Tambahkan keterangan (opsional, maksimal 1000 karakter):") || "";
+  if (description.length > 1000) {
+    alert("Keterangan maksimal 1000 karakter.");
+    return;
+  }
+
+  try {
+    const { data, error } = await db.rpc("sae_submit_content_report", {
+      p_target_type: "post",
+      p_target_id: postId,
+      p_reason: reason,
+      p_description: description.trim() || null,
+      p_media_type: "video"
+    });
+
+    if (error) throw error;
+    if (!data || !data.length) {
+      throw new Error("Laporan belum berhasil dikirim.");
+    }
+
+    alert("Terima kasih. Laporan video berhasil dikirim dan akan ditinjau.");
+  } catch (error) {
+    console.error("Gagal melaporkan video:", error);
+    alert("Gagal mengirim laporan: " + (error.message || "Kesalahan tidak diketahui"));
   }
 }
 
