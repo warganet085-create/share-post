@@ -875,6 +875,7 @@
       from { opacity: 0; transform: translateY(-7px); }
       to { opacity: 1; transform: translateY(0); }
     }
+    
 
 </style>
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
@@ -2609,8 +2610,9 @@ async function createProfilePost(post, type) {
 
     const deleteButton = document.createElement("button");
     deleteButton.type = "button";
-    deleteButton.className = "profile-post-delete";
-    deleteButton.textContent = "Hapus postingan";
+deleteButton.className = "profile-post-delete";
+deleteButton.style.fontSize = "12px";
+deleteButton.textContent = "Hapus postingan";
     deleteButton.addEventListener("click", async () => {
       menu.hidden = true;
       moreButton.setAttribute("aria-expanded", "false");
