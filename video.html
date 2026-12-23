@@ -15,7 +15,7 @@
 .promotion-card{box-sizing:border-box;width:100%;margin:0 0 16px;padding:15px;background:linear-gradient(145deg,#15130d 0%,#0d0d0d 72%);border:1px solid rgba(255,196,0,.48);border-radius:16px;color:#f5f5f5;overflow:hidden}
 .promotion-heading{display:flex;align-items:center;gap:7px;margin:0 0 14px;color:#ffc400;font-size:11px;font-weight:800;letter-spacing:1.15px}
 .promotion-main{display:flex;align-items:center;gap:12px;min-width:0}
-.promotion-avatar{width:55px;height:55px;min-width:55px;border:2px solid #ffc400;border-radius:55%;object-fit:cover;cursor:pointer}
+.promotion-avatar{display:block;width:55px;height:55px;min-width:55px;min-height:55px;max-width:55px;max-height:55px;aspect-ratio:1/1;flex:0 0 55px;border:2px solid #ffc400;border-radius:50%;object-fit:cover;object-position:center;overflow:hidden;cursor:pointer}
 .promotion-info{display:flex;flex:1;flex-direction:column;gap:3px;min-width:0;cursor:pointer}
 .promotion-name{color:#fff;font-size:15px;font-weight:800;overflow-wrap:anywhere}
 .promotion-username{color:#ffc400;font-size:12px}
@@ -582,6 +582,121 @@ let currentUser = null;
 let videoPromotionTimer = null;
 let videoPromotionLoading = false;
 let videoPromotionVisitKey = null;
+
+// Promosi video dihitung berdasarkan waktu pemutaran aktif, bukan waktu halaman terbuka.
+let videoPromotionCard = null;
+let videoPromotionOverlay = null;
+let videoPromotionPlaybackInterval = null;
+let videoPromotionPlaybackMs = 0;
+let videoPromotionVisibleMs = 0;
+let videoPromotionIsVisible = false;
+let videoPromotionActiveVideo = null;
+let videoPromotionLastMediaTime = null;
+
+function ensureVideoPromotionOverlay() {
+  if (videoPromotionOverlay && videoPromotionOverlay.isConnected) {
+    return videoPromotionOverlay;
+  }
+
+  videoPromotionOverlay = document.getElementById("videoPromotionOverlay");
+  if (!videoPromotionOverlay) {
+    videoPromotionOverlay = document.createElement("div");
+    videoPromotionOverlay.id = "videoPromotionOverlay";
+    document.body.appendChild(videoPromotionOverlay);
+  }
+
+  videoPromotionOverlay.hidden = true;
+  return videoPromotionOverlay;
+}
+
+function hideVideoPromotionOverlay(clearCard = false) {
+  const overlay = videoPromotionOverlay ||
+    document.getElementById("videoPromotionOverlay");
+
+  if (overlay) {
+    overlay.hidden = true;
+    overlay.replaceChildren();
+  }
+
+  videoPromotionIsVisible = false;
+  videoPromotionVisibleMs = 0;
+
+  if (clearCard) {
+    videoPromotionCard = null;
+    videoPromotionPlaybackMs = 0;
+  }
+}
+
+function updateVideoPromotionPlaybackClock() {
+  const activeVideo = Array.from(
+    document.querySelectorAll("#videoFeed video.video-main")
+  ).find(video => !video.paused && !video.ended);
+
+  if (!activeVideo) {
+    videoPromotionActiveVideo = null;
+    videoPromotionLastMediaTime = null;
+    if (videoPromotionPlaybackInterval) {
+      clearInterval(videoPromotionPlaybackInterval);
+      videoPromotionPlaybackInterval = null;
+    }
+    return;
+  }
+
+  // Hitung hanya ketika waktu media benar-benar bergerak; buffering dan pause tidak dihitung.
+  if (activeVideo !== videoPromotionActiveVideo) {
+    videoPromotionActiveVideo = activeVideo;
+    videoPromotionLastMediaTime = activeVideo.currentTime;
+    return;
+  }
+
+  const currentMediaTime = activeVideo.currentTime;
+  const elapsedMs = Math.max(
+    0,
+    (currentMediaTime - (videoPromotionLastMediaTime ?? currentMediaTime)) * 1000
+  );
+  videoPromotionLastMediaTime = currentMediaTime;
+
+  if (!videoPromotionCard || elapsedMs <= 0) return;
+
+  if (!videoPromotionIsVisible) {
+    videoPromotionPlaybackMs += elapsedMs;
+
+    if (videoPromotionPlaybackMs >= 15000) {
+      const overlay = ensureVideoPromotionOverlay();
+      overlay.replaceChildren(videoPromotionCard);
+      overlay.hidden = false;
+      videoPromotionIsVisible = true;
+      videoPromotionVisibleMs = 0;
+    }
+    return;
+  }
+
+  videoPromotionVisibleMs += elapsedMs;
+
+  if (videoPromotionVisibleMs >= 15000) {
+    hideVideoPromotionOverlay(true);
+  }
+}
+
+function startVideoPromotionPlaybackClock() {
+  if (videoPromotionPlaybackInterval) return;
+
+  videoPromotionPlaybackInterval = setInterval(
+    updateVideoPromotionPlaybackClock,
+    250
+  );
+}
+
+function stopVideoPromotionPlaybackClockIfIdle() {
+  const anotherVideoPlaying = Array.from(
+    document.querySelectorAll("#videoFeed video.video-main")
+  ).some(video => !video.paused && !video.ended);
+
+  if (!anotherVideoPlaying && videoPromotionPlaybackInterval) {
+    clearInterval(videoPromotionPlaybackInterval);
+    videoPromotionPlaybackInterval = null;
+  }
+}
 
 const ACTION_ICONS = {
   like: `<svg class="action-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.8 8.7c0 5.1-8.8 11-8.8 11s-8.8-5.9-8.8-11A4.7 4.7 0 0 1 12 6.5a4.7 4.7 0 0 1 8.8 2.2Z"/></svg>`,
@@ -1182,7 +1297,12 @@ video.addEventListener("ended", async () => {
         otherVideo.pause();
       }
     });
+
+    startVideoPromotionPlaybackClock();
   });
+
+  video.addEventListener("pause", stopVideoPromotionPlaybackClockIfIdle);
+  video.addEventListener("ended", stopVideoPromotionPlaybackClockIfIdle);
 
   async function openVideoFullscreen() {
     try {
@@ -1602,13 +1722,20 @@ async function loadAdaptivePromotion(pageKey) {
 
   if (!videoPromotionTimer) {
     videoPromotionTimer = setInterval(() => {
-      if (!videoPromotionLoading) loadAdaptivePromotion("video");
+      if (
+        !videoPromotionLoading &&
+        !videoPromotionCard &&
+        !videoPromotionIsVisible
+      ) {
+        loadAdaptivePromotion("video");
+      }
     }, 20000);
   }
 
   videoPromotionLoading = true;
   try {
     const visitKey = currentUser.id + ":video";
+  
     if (videoPromotionVisitKey !== visitKey) {
       const { error: visitError } = await db.rpc(
         "sp_track_promotion_page_visit", { p_page_key: "video" }
@@ -1624,7 +1751,7 @@ async function loadAdaptivePromotion(pageKey) {
     const promotion = Array.isArray(data) ? data[0] : data;
 
     if (!promotion) {
-      feed.querySelector(".promotion-card")?.remove();
+      hideVideoPromotionOverlay(true);
       scheduleVideoPromotions(feed);
       return;
     }
@@ -1635,8 +1762,7 @@ async function loadAdaptivePromotion(pageKey) {
       .maybeSingle();
     if (profileError) throw profileError;
     if (!profile) {
-      feed.querySelector(".promotion-card")?.remove();
-      scheduleVideoPromotions(feed);
+      hideVideoPromotionOverlay(true);
       return;
     }
 
@@ -1647,6 +1773,7 @@ async function loadAdaptivePromotion(pageKey) {
       .maybeSingle();
     if (followError) throw followError;
     if (existingFollow) {
+      hideVideoPromotionOverlay(true);
       feed.querySelector(".promotion-card")?.remove();
       scheduleVideoPromotions(feed);
       return;
@@ -1660,7 +1787,16 @@ async function loadAdaptivePromotion(pageKey) {
     const followerCount = followersCountResult.error ? 0 : (followersCountResult.count || 0);
 
     const card = document.createElement("article");
-    card.className = "promotion-card";
+    card.className = "promotion-card promotion-card-compact";
+    const closeButton = document.createElement("button");
+    closeButton.type = "button";
+    closeButton.className = "promotion-compact-close";
+    closeButton.textContent = "×";
+    closeButton.setAttribute("aria-label", "Tutup promosi");
+    closeButton.addEventListener("click", (event) => {
+      event.stopPropagation();
+      hideVideoPromotionOverlay(true);
+    });
     const heading = document.createElement("div");
     heading.className = "promotion-heading";
     heading.textContent = "✦ PROMOSI AKUN";
@@ -1721,6 +1857,7 @@ async function loadAdaptivePromotion(pageKey) {
       followButton.dataset.referralCode = referralCode;
       followButton.addEventListener("click", async () => {
         await toggleFollow(profile.id, followButton, referralCode);
+        hideVideoPromotionOverlay(true);
         setTimeout(() => {
           if (!videoPromotionLoading) loadAdaptivePromotion("video");
         }, 800);
@@ -1730,7 +1867,10 @@ async function loadAdaptivePromotion(pageKey) {
       followButton.textContent = "Promosi tidak tersedia";
       followButton.disabled = true;
     }
-    stats.append(postStat, followerStat, followButton);
+    // Tombol Ikuti berada di samping informasi akun pada kartu ringkas.
+    // Handler Follow dan kode referral tetap sama.
+    main.append(followButton);
+    stats.append(postStat, followerStat);
     card.append(heading, main, divider, stats);
 
     const cta = document.createElement("div");
@@ -1751,10 +1891,14 @@ async function loadAdaptivePromotion(pageKey) {
     });
     cta.append(ctaText, startButton);
     card.append(cta);
+    card.append(closeButton);
 
-    feed.querySelector(".promotion-card")?.remove();
-    feed.prepend(card);
-    scheduleVideoPromotions(feed);
+    // Simpan kartu di luar feed. Overlay akan menampilkannya setelah
+    // 15 detik pemutaran video yang benar-benar aktif.
+    hideVideoPromotionOverlay(false);
+    videoPromotionCard = card;
+    ensureVideoPromotionOverlay();
+    
   } catch (error) {
     console.error("Gagal memuat promosi video:", error);
   } finally {
