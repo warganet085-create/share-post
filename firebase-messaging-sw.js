@@ -14,9 +14,17 @@ firebase.initializeApp({
 const messaging = firebase.messaging();
 
 messaging.onBackgroundMessage((payload) => {
-  const title = payload.notification?.title || "SAE MEDIA";
+  // Firebase sudah menampilkan notification payload secara otomatis.
+  // Jangan tampilkan notifikasi kedua.
+  if (payload.notification) {
+    return;
+  }
+
+  // Untuk pesan data-only, tampilkan secara manual.
+  const title = payload.data?.title || "SAE MEDIA";
+
   const options = {
-    body: payload.notification?.body || "Ada notifikasi baru.",
+    body: payload.data?.body || "Ada notifikasi baru.",
     icon: "/sae-logo-bulat1.png",
     badge: "/sae-logo-bulat1.png",
     data: {
@@ -36,14 +44,20 @@ self.addEventListener("notificationclick", (event) => {
   ).href;
 
   event.waitUntil(
-    clients.matchAll({ type: "window", includeUncontrolled: true })
-      .then((windowClients) => {
-        for (const client of windowClients) {
-          if (client.url.startsWith(self.location.origin) && "focus" in client) {
-            return client.navigate(targetUrl).then(() => client.focus());
-          }
+    clients.matchAll({
+      type: "window",
+      includeUncontrolled: true
+    }).then((windowClients) => {
+      for (const client of windowClients) {
+        if (
+          client.url.startsWith(self.location.origin) &&
+          "focus" in client
+        ) {
+          return client.navigate(targetUrl).then(() => client.focus());
         }
-        return clients.openWindow(targetUrl);
-      })
+      }
+
+      return clients.openWindow(targetUrl);
+    })
   );
 });
