@@ -330,7 +330,24 @@ html, body, .app, #feed {
 </style>
 
 <style id="sae-enable-push-style">
-.sae-enable-push{display:block;width:calc(100% - 24px);margin:10px 12px;padding:11px 14px;border:1px solid #ffc400;border-radius:10px;background:#111;color:#ffc400;font-size:12px;font-weight:700;cursor:pointer}
+.sae-push-setting{
+  display:flex;align-items:center;justify-content:space-between;gap:14px;
+  width:100%;box-sizing:border-box;margin:10px 0 14px;padding:4px 2px;
+  color:#f2f2f2;font-size:13px;font-weight:600;
+}
+.sae-push-toggle{
+  position:relative;flex:0 0 48px;width:48px;height:28px;padding:0;
+  border:0;border-radius:999px;background:#777;cursor:pointer;
+  transition:background .2s ease;-webkit-tap-highlight-color:transparent;
+}
+.sae-push-toggle::after{
+  content:"";position:absolute;top:4px;left:4px;width:20px;height:20px;
+  border-radius:50%;background:#fff;transition:transform .2s ease;
+  box-shadow:0 1px 3px rgba(0,0,0,.25);
+}
+.sae-push-toggle[aria-checked="true"]{background:#ffc400}
+.sae-push-toggle[aria-checked="true"]::after{transform:translateX(20px)}
+.sae-push-toggle:disabled{opacity:.6;cursor:wait}
 </style>
 
 </head>
@@ -647,7 +664,13 @@ html, body, .app, #feed {
      <button onclick="window.closeNotifications()" type="button">✕</button>
     </div>
 
-    <button type="button" class="sae-enable-push" onclick="window.enableSaePushNotifications()">Aktifkan notifikasi perangkat</button>
+    <div class="sae-push-setting">
+      <span>Aktifkan notifikasi perangkat</span>
+      <button type="button" id="saePushToggle" class="sae-push-toggle"
+        role="switch" aria-checked="false"
+        aria-label="Aktifkan notifikasi perangkat"
+        onclick="window.toggleSaePushNotifications()"></button>
+    </div>
 
     <div id="notificationsList" class="notifications-list">
       <p class="notifications-empty">Memuat notifikasi...</p>
@@ -4050,95 +4073,95 @@ if (document.readyState === "loading") {
     return messaging;
   }
 
-  // Daftarkan fungsi di window tanpa menunggu Firebase.
-  // Ini memastikan tombol HTML selalu memiliki fungsi tujuan.
-  window.enableSaePushNotifications = async function () {
+  const SAE_PUSH_STORAGE_KEY = "sae_push_notifications_enabled";
+
+  function updateSaePushToggle(enabled, busy) {
+    const toggle = document.getElementById("saePushToggle");
+    if (!toggle) return;
+    toggle.setAttribute("aria-checked", enabled ? "true" : "false");
+    toggle.disabled = !!busy;
+  }
+
+  updateSaePushToggle(localStorage.getItem(SAE_PUSH_STORAGE_KEY) === "true", false);
+
+  window.toggleSaePushNotifications = async function () {
+    const toggle = document.getElementById("saePushToggle");
+    if (!toggle || toggle.disabled) return;
+
+    const wasEnabled = toggle.getAttribute("aria-checked") === "true";
+    const shouldEnable = !wasEnabled;
+    updateSaePushToggle(wasEnabled, true);
+
     try {
-      console.log("SAE FCM: Memulai aktivasi notifikasi.");
-
       if (!("serviceWorker" in navigator) || !("Notification" in window)) {
-        alert("Browser ini belum mendukung notifikasi push.");
-        return;
+        throw new Error("Browser ini belum mendukung notifikasi push.");
       }
-
       if (!window.isSecureContext) {
-        alert("Notifikasi push memerlukan HTTPS atau localhost.");
-        return;
+        throw new Error("Notifikasi push memerlukan HTTPS atau localhost.");
       }
-
-      const fcm = getMessaging();
-
-      const permission = await Notification.requestPermission();
-      if (permission !== "granted") {
-        alert("Izin notifikasi belum diberikan.");
-        return;
-      }
-
-      // Gunakan path relatif agar cocok dengan GitHub Pages /share-post/.
-      const serviceWorkerUrl = new URL(
-        "firebase-messaging-sw.js",
-        document.baseURI
-      );
-
-      const registration = await navigator.serviceWorker.register(
-        serviceWorkerUrl.pathname
-      );
-      await navigator.serviceWorker.ready;
-
-      console.log("SAE FCM: Service Worker siap.", registration.scope);
-
-      const token = await fcm.getToken({
-        vapidKey: "BB10JoRVJcYhO_x0A7DC833sYNl4k5ZtGv0nqI5qgS52QBcsb6wtQ1UXvjEXHcoyBqauEpkGUFx4Hm_S-5cwpCU",
-        serviceWorkerRegistration: registration
-      });
-
-      if (!token) {
-        throw new Error("Token perangkat belum berhasil dibuat.");
-      }
-
       if (typeof supabaseClient === "undefined" || !supabaseClient) {
         throw new Error("Koneksi Supabase belum tersedia.");
       }
 
-      // Gunakan UID dari session yang telah diverifikasi Supabase.
-      const { data: authData, error: authError } =
-        await supabaseClient.auth.getUser();
-
+      const { data: authData, error: authError } = await supabaseClient.auth.getUser();
       if (authError) throw authError;
-
       const authenticatedUser = authData && authData.user;
       if (!authenticatedUser || !authenticatedUser.id) {
         throw new Error("Silakan login ke akun SAE MEDIA terlebih dahulu.");
       }
 
-      console.log("SAE FCM DEBUG:", {
-        currentUserId: (typeof currentUser !== "undefined" && currentUser)
-          ? currentUser.id
-          : null,
-        authenticatedUserId: authenticatedUser.id,
-        sameUser: (typeof currentUser !== "undefined" && currentUser)
-          ? currentUser.id === authenticatedUser.id
-          : false
-      });
+      const fcm = getMessaging();
+      const serviceWorkerUrl = new URL("firebase-messaging-sw.js", document.baseURI);
+      const registration = await navigator.serviceWorker.register(serviceWorkerUrl.pathname);
+      await navigator.serviceWorker.ready;
 
-      // Satu upsert saja. UID berasal langsung dari session terverifikasi.
-      const { error: saveTokenError } = await supabaseClient
-        .from("sae_fcm_tokens")
-        .upsert({
-          user_id: authenticatedUser.id,
-          fcm_token: token,
-          device_label: (navigator.userAgent || "Perangkat").slice(0, 250),
-          updated_at: new Date().toISOString()
-        }, { onConflict: "fcm_token" });
+      if (shouldEnable) {
+        const permission = await Notification.requestPermission();
+        if (permission !== "granted") {
+          throw new Error("Izin notifikasi belum diberikan.");
+        }
 
-      if (saveTokenError) throw saveTokenError;
+        const token = await fcm.getToken({
+          vapidKey: "BB10JoRVJcYhO_x0A7DC833sYNl4k5ZtGv0nqI5qgS52QBcsb6wtQ1UXvjEXHcoyBqauEpkGUFx4Hm_S-5cwpCU",
+          serviceWorkerRegistration: registration
+        });
+        if (!token) throw new Error("Token perangkat belum berhasil dibuat.");
 
-      console.log("SAE MEDIA: token perangkat berhasil disimpan.");
-      alert("Notifikasi perangkat berhasil diaktifkan dan token tersimpan.");
+        const { error: saveTokenError } = await supabaseClient
+          .from("sae_fcm_tokens")
+          .upsert({
+            user_id: authenticatedUser.id,
+            fcm_token: token,
+            device_label: (navigator.userAgent || "Perangkat").slice(0, 250),
+            updated_at: new Date().toISOString()
+          }, { onConflict: "fcm_token" });
+        if (saveTokenError) throw saveTokenError;
 
+        localStorage.setItem(SAE_PUSH_STORAGE_KEY, "true");
+        updateSaePushToggle(true, false);
+      } else {
+        const token = await fcm.getToken({
+          vapidKey: "BB10JoRVJcYhO_x0A7DC833sYNl4k5ZtGv0nqI5qgS52QBcsb6wtQ1UXvjEXHcoyBqauEpkGUFx4Hm_S-5cwpCU",
+          serviceWorkerRegistration: registration
+        });
+
+        if (token) {
+          const { error: deleteRowError } = await supabaseClient
+            .from("sae_fcm_tokens")
+            .delete()
+            .eq("user_id", authenticatedUser.id)
+            .eq("fcm_token", token);
+          if (deleteRowError) throw deleteRowError;
+        }
+
+        await fcm.deleteToken();
+        localStorage.setItem(SAE_PUSH_STORAGE_KEY, "false");
+        updateSaePushToggle(false, false);
+      }
     } catch (error) {
       console.error("SAE MEDIA FCM ERROR:", error);
-      alert("Gagal mengaktifkan notifikasi: " + (error.message || error));
+      updateSaePushToggle(wasEnabled, false);
+      alert("Gagal mengubah pengaturan notifikasi: " + (error.message || error));
     }
   };
 
