@@ -4075,6 +4075,28 @@ if (document.readyState === "loading") {
         return;
       }
 
+      // Periksa session Supabase
+const { data: authData, error: authError } =
+  await supabaseClient.auth.getUser();
+
+if (authError) throw authError;
+
+console.log("SAE FCM DEBUG:", {
+  currentUserId: currentUser?.id,
+  authenticatedUserId: authData.user?.id,
+  sameUser: currentUser?.id === authData.user?.id
+});
+
+// Simpan token
+const { error: saveTokenError } = await supabaseClient
+  .from("sae_fcm_tokens")
+  .upsert({
+    user_id: currentUser.id,
+    fcm_token: token,
+    device_label: (navigator.userAgent || "Perangkat").slice(0, 250),
+    updated_at: new Date().toISOString()
+  }, { onConflict: "fcm_token" });
+
       const { error: saveTokenError } = await supabaseClient
         .from("sae_fcm_tokens")
         .upsert({
