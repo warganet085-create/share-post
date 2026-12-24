@@ -63,6 +63,8 @@ html.sae-opening-post body {
 <link rel="stylesheet" href="index.css">
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-messaging-compat.js"></script>
 <script src="follow.js?v=20261219-2"></script>
 <script src="paid-ads.js"></script>
 <script src="hashtag.js"></script>
@@ -325,6 +327,11 @@ html, body, .app, #feed {
 }
 .header-icons > button:active{background:#111!important;transform:scale(.97)}
 #messageBadge,#notificationBadge{z-index:2!important}
+</style>
+
+
+<style id="sae-enable-push-style">
+.sae-enable-push{display:block;width:calc(100% - 24px);margin:10px 12px;padding:11px 14px;border:1px solid #ffc400;border-radius:10px;background:#111;color:#ffc400;font-size:12px;font-weight:700;cursor:pointer}
 </style>
 
 </head>
@@ -640,6 +647,8 @@ html, body, .app, #feed {
       <h3>Notifikasi</h3>
      <button onclick="window.closeNotifications()" type="button">✕</button>
     </div>
+
+    <button type="button" class="sae-enable-push" onclick="window.enableSaePushNotifications()">Aktifkan notifikasi perangkat</button>
 
     <div id="notificationsList" class="notifications-list">
       <p class="notifications-empty">Memuat notifikasi...</p>
@@ -4007,6 +4016,87 @@ if (document.readyState === "loading") {
 
   document.addEventListener("DOMContentLoaded", syncIndexCommentViewport);
   syncIndexCommentViewport();
+})();
+</script>
+
+
+<script id="sae-firebase-cloud-messaging">
+/* FIREBASE CLOUD MESSAGING SAE MEDIA. Sistem notifikasi Supabase tetap berjalan terpisah. */
+(function () {
+  const firebaseConfig = {
+    apiKey: "AIzaSyDlA_U2DYxxaMPMD-NdBcMUGIF8IWV1lpE",
+    authDomain: "sae-media-518618-8a513.firebaseapp.com",
+    projectId: "sae-media-518618-8a513",
+    storageBucket: "sae-media-518618-8a513.firebasestorage.app",
+    messagingSenderId: "150076839223",
+    appId: "1:150076839223:web:e6c24fe0aefdc133f6b6b2"
+  };
+
+  if (!window.firebase || !firebase.messaging) {
+    console.error("Firebase Messaging SDK belum berhasil dimuat.");
+    return;
+  }
+
+  if (!firebase.apps.length) firebase.initializeApp(firebaseConfig);
+  const messaging = firebase.messaging();
+
+  window.enableSaePushNotifications = async function () {
+    try {
+      if (!("serviceWorker" in navigator) || !("Notification" in window)) {
+        alert("Browser ini belum mendukung notifikasi push.");
+        return;
+      }
+
+      if (!window.isSecureContext) {
+        alert("Notifikasi push memerlukan HTTPS atau localhost.");
+        return;
+      }
+
+      const permission = await Notification.requestPermission();
+      if (permission !== "granted") {
+        alert("Izin notifikasi belum diberikan.");
+        return;
+      }
+
+      const registration = await navigator.serviceWorker.register("/firebase-messaging-sw.js");
+      const token = await messaging.getToken({
+        vapidKey: "BB10JoRVJcYhO_x0A7DC833sYNl4k5ZtGv0nqI5qgS52QBcsb6wtQ1UXvjEXHcoyBqauEpkGUFx4Hm_S-5cwpCU",
+        serviceWorkerRegistration: registration
+      });
+
+      if (!token) {
+        alert("Token perangkat belum berhasil dibuat.");
+        return;
+      }
+
+      // Simpan token perangkat ke Supabase untuk akun yang sedang login.
+      if (!supabaseClient || !currentUser?.id) {
+        alert("Token berhasil dibuat, tetapi kamu harus login ke akun SAE terlebih dahulu agar token dapat disimpan.");
+        return;
+      }
+
+      const { error: saveTokenError } = await supabaseClient
+        .from("sae_fcm_tokens")
+        .upsert({
+          user_id: currentUser.id,
+          fcm_token: token,
+          device_label: (navigator.userAgent || "Perangkat").slice(0, 250),
+          updated_at: new Date().toISOString()
+        }, { onConflict: "fcm_token" });
+
+      if (saveTokenError) throw saveTokenError;
+
+      console.log("SAE MEDIA: token perangkat berhasil disimpan.");
+      alert("Notifikasi perangkat berhasil diaktifkan dan token tersimpan.");
+    } catch (error) {
+      console.error("SAE MEDIA FCM ERROR:", error);
+      alert("Gagal mengaktifkan notifikasi: " + (error.message || error));
+    }
+  };
+
+  messaging.onMessage(function (payload) {
+    console.log("SAE MEDIA foreground push:", payload);
+  });
 })();
 </script>
 
