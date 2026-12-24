@@ -329,7 +329,6 @@ html, body, .app, #feed {
 #messageBadge,#notificationBadge{z-index:2!important}
 </style>
 
-
 <style id="sae-enable-push-style">
 .sae-enable-push{display:block;width:calc(100% - 24px);margin:10px 12px;padding:11px 14px;border:1px solid #ffc400;border-radius:10px;background:#111;color:#ffc400;font-size:12px;font-weight:700;cursor:pointer}
 </style>
@@ -4019,10 +4018,11 @@ if (document.readyState === "loading") {
 })();
 </script>
 
-
 <script id="sae-firebase-cloud-messaging">
-/* FIREBASE CLOUD MESSAGING SAE MEDIA. Sistem notifikasi Supabase tetap berjalan terpisah. */
+/* FIREBASE CLOUD MESSAGING SAE MEDIA. */
 (function () {
+  "use strict";
+
   const firebaseConfig = {
     apiKey: "AIzaSyDlA_U2DYxxaMPMD-NdBcMUGIF8IWV1lpE",
     authDomain: "sae-media-518618-8a513.firebaseapp.com",
@@ -4032,16 +4032,30 @@ if (document.readyState === "loading") {
     appId: "1:150076839223:web:e6c24fe0aefdc133f6b6b2"
   };
 
-  if (!window.firebase || !firebase.messaging) {
-    console.error("Firebase Messaging SDK belum berhasil dimuat.");
-    return;
+  let messaging = null;
+
+  function getMessaging() {
+    if (!window.firebase || typeof firebase.messaging !== "function") {
+      throw new Error("Firebase Messaging SDK belum berhasil dimuat.");
+    }
+
+    if (!firebase.apps.length) {
+      firebase.initializeApp(firebaseConfig);
+    }
+
+    if (!messaging) {
+      messaging = firebase.messaging();
+    }
+
+    return messaging;
   }
 
-  if (!firebase.apps.length) firebase.initializeApp(firebaseConfig);
-  const messaging = firebase.messaging();
-
+  // Daftarkan fungsi di window tanpa menunggu Firebase.
+  // Ini memastikan tombol HTML selalu memiliki fungsi tujuan.
   window.enableSaePushNotifications = async function () {
     try {
+      console.log("SAE FCM: Memulai aktivasi notifikasi.");
+
       if (!("serviceWorker" in navigator) || !("Notification" in window)) {
         alert("Browser ini belum mendukung notifikasi push.");
         return;
@@ -4052,55 +4066,66 @@ if (document.readyState === "loading") {
         return;
       }
 
+      const fcm = getMessaging();
+
       const permission = await Notification.requestPermission();
       if (permission !== "granted") {
         alert("Izin notifikasi belum diberikan.");
         return;
       }
 
-      const registration = await navigator.serviceWorker.register("/firebase-messaging-sw.js");
-      const token = await messaging.getToken({
+      // Gunakan path relatif agar cocok dengan GitHub Pages /share-post/.
+      const serviceWorkerUrl = new URL(
+        "firebase-messaging-sw.js",
+        document.baseURI
+      );
+
+      const registration = await navigator.serviceWorker.register(
+        serviceWorkerUrl.pathname
+      );
+      await navigator.serviceWorker.ready;
+
+      console.log("SAE FCM: Service Worker siap.", registration.scope);
+
+      const token = await fcm.getToken({
         vapidKey: "BB10JoRVJcYhO_x0A7DC833sYNl4k5ZtGv0nqI5qgS52QBcsb6wtQ1UXvjEXHcoyBqauEpkGUFx4Hm_S-5cwpCU",
         serviceWorkerRegistration: registration
       });
 
       if (!token) {
-        alert("Token perangkat belum berhasil dibuat.");
-        return;
+        throw new Error("Token perangkat belum berhasil dibuat.");
       }
 
-      // Simpan token perangkat ke Supabase untuk akun yang sedang login.
-      if (!supabaseClient || !currentUser?.id) {
-        alert("Token berhasil dibuat, tetapi kamu harus login ke akun SAE terlebih dahulu agar token dapat disimpan.");
-        return;
+      if (typeof supabaseClient === "undefined" || !supabaseClient) {
+        throw new Error("Koneksi Supabase belum tersedia.");
       }
 
-      // Periksa session Supabase
-const { data: authData, error: authError } =
-  await supabaseClient.auth.getUser();
+      // Gunakan UID dari session yang telah diverifikasi Supabase.
+      const { data: authData, error: authError } =
+        await supabaseClient.auth.getUser();
 
-if (authError) throw authError;
+      if (authError) throw authError;
 
-console.log("SAE FCM DEBUG:", {
-  currentUserId: currentUser?.id,
-  authenticatedUserId: authData.user?.id,
-  sameUser: currentUser?.id === authData.user?.id
-});
+      const authenticatedUser = authData && authData.user;
+      if (!authenticatedUser || !authenticatedUser.id) {
+        throw new Error("Silakan login ke akun SAE MEDIA terlebih dahulu.");
+      }
 
-// Simpan token
-const { error: saveTokenError } = await supabaseClient
-  .from("sae_fcm_tokens")
-  .upsert({
-    user_id: currentUser.id,
-    fcm_token: token,
-    device_label: (navigator.userAgent || "Perangkat").slice(0, 250),
-    updated_at: new Date().toISOString()
-  }, { onConflict: "fcm_token" });
+      console.log("SAE FCM DEBUG:", {
+        currentUserId: (typeof currentUser !== "undefined" && currentUser)
+          ? currentUser.id
+          : null,
+        authenticatedUserId: authenticatedUser.id,
+        sameUser: (typeof currentUser !== "undefined" && currentUser)
+          ? currentUser.id === authenticatedUser.id
+          : false
+      });
 
+      // Satu upsert saja. UID berasal langsung dari session terverifikasi.
       const { error: saveTokenError } = await supabaseClient
         .from("sae_fcm_tokens")
         .upsert({
-          user_id: currentUser.id,
+          user_id: authenticatedUser.id,
           fcm_token: token,
           device_label: (navigator.userAgent || "Perangkat").slice(0, 250),
           updated_at: new Date().toISOString()
@@ -4110,15 +4135,29 @@ const { error: saveTokenError } = await supabaseClient
 
       console.log("SAE MEDIA: token perangkat berhasil disimpan.");
       alert("Notifikasi perangkat berhasil diaktifkan dan token tersimpan.");
+
     } catch (error) {
       console.error("SAE MEDIA FCM ERROR:", error);
       alert("Gagal mengaktifkan notifikasi: " + (error.message || error));
     }
   };
 
-  messaging.onMessage(function (payload) {
-    console.log("SAE MEDIA foreground push:", payload);
-  });
+  // Pesan saat halaman sedang terbuka.
+  // Kegagalan listener ini tidak menghapus fungsi tombol aktivasi.
+  function setupForegroundMessage() {
+    try {
+      const fcm = getMessaging();
+      fcm.onMessage(function (payload) {
+        console.log("SAE MEDIA foreground push:", payload);
+      });
+    } catch (error) {
+      console.warn("SAE FCM foreground belum siap:", error.message || error);
+    }
+  }
+
+  setupForegroundMessage();
+
+  console.log("SAE MEDIA: Fungsi aktivasi push berhasil didaftarkan.");
 })();
 </script>
 
