@@ -1589,30 +1589,70 @@ async function initSupabase() {
   console.warn("follow.js belum dimuat. Fitur Follow sementara dinonaktifkan.");
 }
 
-const { data, error } = await supabaseClient.auth.getSession();
+// Pastikan proses OAuth dari URL callback selesai sebelum membaca sesi.
+// Supabase v2 memproses parameter code melalui initialize() saat kembali dari Google.
+if (supabaseClient.auth && typeof supabaseClient.auth.initialize === "function") {
+  await supabaseClient.auth.initialize();
+}
 
-if (error) throw error;
+let sessionResult = await supabaseClient.auth.getSession();
+if (sessionResult.error) throw sessionResult.error;
 
-currentUser = data.session?.user || null;
-
+let session = sessionResult.data?.session || null;
 const callbackUrl = new URL(window.location.href);
 const isGoogleCallback = callbackUrl.searchParams.get("sae_google") === "1";
 
-if (isGoogleCallback && currentUser) {
-  const googleCheck = await saeValidateGoogleSession(currentUser);
+// Pemulihan tambahan untuk callback Google: tunggu sesi tersimpan, lalu
+// coba pertukaran PKCE hanya jika masih ada code dan sesi belum terbentuk.
+if (isGoogleCallback && !session) {
+  const authorizationCode = callbackUrl.searchParams.get("code");
 
-  if (!googleCheck.ok) {
-    await supabaseClient.auth.signOut();
-    currentUser = null;
-    saeShowWelcome();
-    openAuth();
-    setAuthStatus(googleCheck.message);
-  } else if (googleCheck.redirectToAdmin) {
-    window.location.replace("admin.html");
-    return;
+  if (authorizationCode) {
+    const exchangeResult = await supabaseClient.auth.exchangeCodeForSession(authorizationCode);
+    if (exchangeResult.data?.session) {
+      session = exchangeResult.data.session;
+    }
   }
 
+  for (let attempt = 0; !session && attempt < 4; attempt++) {
+    await new Promise(resolve => setTimeout(resolve, 400));
+    const retryResult = await supabaseClient.auth.getSession();
+    if (retryResult.error) {
+      console.error("Pemulihan sesi Google:", retryResult.error);
+    }
+    session = retryResult.data?.session || null;
+  }
+}
+
+currentUser = session?.user || null;
+
+if (isGoogleCallback) {
+  if (currentUser) {
+    const googleCheck = await saeValidateGoogleSession(currentUser);
+
+    if (!googleCheck.ok) {
+      await supabaseClient.auth.signOut();
+      currentUser = null;
+      saeShowWelcome();
+      openAuth();
+      setAuthStatus(googleCheck.message);
+    } else if (googleCheck.redirectToAdmin) {
+      window.location.replace("admin.html");
+      return;
+    }
+  } else {
+    // Jangan diam-diam mengembalikan pengguna ke formulir tanpa penjelasan.
+    saeShowWelcome();
+    openAuth();
+    setAuthStatus("Login Google belum berhasil membentuk sesi. Silakan coba lagi. Jika terus berulang, periksa URL pengalihan di Supabase.");
+  }
+
+  // Bersihkan parameter callback setelah proses pemulihan selesai.
   callbackUrl.searchParams.delete("sae_google");
+  callbackUrl.searchParams.delete("code");
+  callbackUrl.searchParams.delete("error");
+  callbackUrl.searchParams.delete("error_code");
+  callbackUrl.searchParams.delete("error_description");
   window.history.replaceState(
     {},
     document.title,
