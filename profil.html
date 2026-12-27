@@ -3567,22 +3567,19 @@ async function saveProfile() {
       newAvatarUrl = publicData.publicUrl;
     }
 
-    // UPSERT: buat profil jika belum ada, perbarui jika sudah ada.
+    // UPDATE: profil sudah dibuat otomatis saat pengguna mendaftar.
     const { data, error } = await db
       .from("profiles")
-      .upsert({
-        id: currentUserId,
+      .update({
         full_name: fullName,
         username: username,
         bio: bio,
         website: website || null,
         city: city || null,
         gender: gender || null,
-        registered_at: loadedProfile?.registered_at || null,
         avatar_url: newAvatarUrl
-      }, {
-        onConflict: "id"
       })
+      .eq("id", currentUserId)
       .select("id, username, full_name, avatar_url, bio, website, city, gender, registered_at")
       .single();
 
@@ -3768,12 +3765,9 @@ async function loadPrivateMessages() {
       .map(item => item.id);
 
     if (unreadIds.length) {
-      const { error: readError } = await db
-        .from("sae_private_messages")
-        .update({ read_at: new Date().toISOString() })
-        .in("id", unreadIds)
-        .eq("recipient_id", currentUserId)
-        .is("read_at", null);
+      const { error: readError } = await db.rpc("sp_mark_private_messages_read", {
+        p_message_ids: unreadIds
+      });
       if (readError) console.warn("Status pesan belum dapat diperbarui:", readError.message);
     }
   } catch (error) {
@@ -3790,19 +3784,13 @@ async function withdrawPrivateMessage(messageId) {
   if (!currentUserId || !messageId) return;
   if (!confirm("Tarik pesan ini? Pesan akan berubah menjadi keterangan di akun penerima.")) return;
 
-  const cutoff = new Date(Date.now() - 60000).toISOString();
   try {
-    const { data, error } = await db
-      .from("sae_private_messages")
-      .update({ message: "Pesan ini telah ditarik." })
-      .eq("id", messageId)
-      .eq("sender_id", currentUserId)
-      .gt("created_at", cutoff)
-      .neq("message", "Pesan ini telah ditarik.")
-      .select("id");
+    const { data, error } = await db.rpc("sp_withdraw_private_message", {
+      p_message_id: messageId
+    });
 
     if (error) throw error;
-    if (!data || data.length === 0) {
+    if (data !== true) {
       alert("Waktu untuk menarik pesan sudah lewat atau pesan tidak dapat ditarik.");
       await loadPrivateMessages();
       return;
@@ -3820,13 +3808,12 @@ async function hideOwnPrivateMessage(messageId) {
   if (!confirm("Hapus pesan ini dari akun kamu saja? Pesan di akun penerima tetap ada.")) return;
 
   try {
-    const { error } = await db
-      .from("sae_private_messages")
-      .update({ sender_hidden: true })
-      .eq("id", messageId)
-      .eq("sender_id", currentUserId);
+    const { data, error } = await db.rpc("sp_hide_private_message", {
+      p_message_id: messageId
+    });
 
     if (error) throw error;
+    if (data !== true) throw new Error("Pesan tidak dapat dihapus dari akun ini.");
     await loadPrivateMessages();
   } catch (error) {
     console.error("Gagal menghapus pesan dari akun sendiri:", error);
@@ -3850,12 +3837,9 @@ async function sendPrivateMessage(event) {
   button.disabled = true;
   setPrivateMessageStatus("Mengirim pesan...");
   try {
-    const { error } = await db.from("sae_private_messages").insert({
-      sender_id: currentUserId,
-      recipient_id: viewedUserId,
-      message: message,
-      sender_hidden: false,
-      recipient_hidden: false
+    const { error } = await db.rpc("sp_send_private_message", {
+      p_recipient_id: viewedUserId,
+      p_message: message
     });
     if (error) throw error;
     input.value = "";
