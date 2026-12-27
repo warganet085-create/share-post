@@ -336,10 +336,14 @@ async function loadThread(){
     });
     const unread=visible.filter(item=>item.recipient_id===currentUser.id&&!item.read_at).map(item=>item.id);
     if(unread.length){
-      const {error:readError}=await db.from("sae_private_messages").update({read_at:new Date().toISOString()})
-        .in("id",unread).eq("recipient_id",currentUser.id).is("read_at",null);
-      if(readError)console.warn("Status baca pesan belum diperbarui:",readError.message);
-    }
+      
+const {error:readError}=await db.rpc("sp_mark_private_messages_read",{
+  p_message_ids:unread
+});
+
+if(readError)console.warn("Status baca pesan belum diperbarui:",readError.message);
+}
+      
     box.scrollTop=box.scrollHeight;
   }catch(error){
     console.error("Gagal memuat percakapan:",error);
@@ -347,34 +351,71 @@ async function loadThread(){
   }finally{loadingThread=false;}
 }
 document.getElementById("composer").addEventListener("submit",async event=>{
-  event.preventDefault();const input=document.getElementById("messageInput"),button=document.getElementById("sendButton");
-  const message=input.value.trim();if(!message||!activeUserId||!currentUser)return;
+  event.preventDefault();
+  const input=document.getElementById("messageInput");
+  const button=document.getElementById("sendButton");
+  const message=input.value.trim();
+  if(!message||!activeUserId||!currentUser)return;
+
   button.disabled=true;
   try{
-    const {error}=await db.from("sae_private_messages").insert({
-      sender_id:currentUser.id,recipient_id:activeUserId,message,sender_hidden:false,recipient_hidden:false
+    const {data,error}=await db.rpc("sp_send_private_message",{
+      p_recipient_id:activeUserId,
+      p_message:message
     });
-    if(error)throw error;input.value="";await loadThread();
-  }catch(error){alert("Pesan gagal dikirim: "+error.message);}
-  finally{button.disabled=false;input.focus();}
+
+    if(error){
+      console.error("RPC GAGAL:",error);
+      alert("RPC gagal: "+JSON.stringify(error));
+      return;
+    }
+
+    console.log("PESAN BERHASIL DISIMPAN, ID:",data);
+    input.value="";
+
+    try{
+      await loadThread();
+      await loadInbox();
+    }catch(reloadError){
+      console.error("PESAN TERSIMPAN, TAPI GAGAL MEMUAT ULANG:",reloadError);
+      alert("Pesan sudah dikirim, tetapi tampilan gagal diperbarui: "+reloadError.message);
+    }
+  }catch(error){
+    console.error("KESALAHAN PENGIRIMAN:",error);
+    alert("Kesalahan: "+error.message);
+  }finally{
+    button.disabled=false;
+    input.focus();
+  }
 });
 
 async function withdrawOneMessage(item,button){
   if(!currentUser||item.sender_id!==currentUser.id)return;
+
   if(Date.now()-new Date(item.created_at).getTime()>=60000){
     alert("Waktu untuk menarik pesan sudah habis.");
     await loadThread();
     return;
   }
+
   if(!confirm("Tarik pesan ini? Pesan akan diganti dengan pemberitahuan bahwa pesan telah ditarik."))return;
+
   button.disabled=true;
+
   try{
-    const {error}=await db.from("sae_private_messages")
-      .update({message:"Pesan ini telah ditarik."})
-      .eq("id",item.id).eq("sender_id",currentUser.id);
+    const {data,error}=await db.rpc("sp_withdraw_private_message",{
+      p_message_id:item.id
+    });
+
     if(error)throw error;
+
+    if(data!==true){
+      alert("Pesan tidak dapat ditarik. Batas waktu mungkin sudah habis.");
+    }
+
     await loadThread();
     await loadInbox();
+
   }catch(error){
     console.error("Gagal menarik pesan:",error);
     alert("Pesan gagal ditarik: "+error.message);
@@ -384,40 +425,58 @@ async function withdrawOneMessage(item,button){
 
 async function hideOneMessage(item,button){
   if(!currentUser)return;
+
   if(!confirm("Hapus pesan ini dari akun Anda? Pesan tidak akan dihapus dari akun lawan bicara."))return;
+
   button.disabled=true;
-  const ownColumn=item.sender_id===currentUser.id?"sender_hidden":"recipient_hidden";
+
   try{
-    const {error}=await db.from("sae_private_messages").update({[ownColumn]:true})
-      .eq("id",item.id).eq(item.sender_id===currentUser.id?"sender_id":"recipient_id",currentUser.id);
+    const {data,error}=await db.rpc("sp_hide_private_message",{
+      p_message_id:item.id
+    });
+
     if(error)throw error;
+
+    if(data!==true){
+      throw new Error("Pesan tidak ditemukan atau Anda tidak memiliki akses.");
+    }
+
     await loadThread();
     await loadInbox();
+
   }catch(error){
     console.error("Gagal menghapus pesan:",error);
     alert("Pesan gagal dihapus: "+error.message);
     button.disabled=false;
   }
 }
-async function hideWholeConversation(){
+
+  async function hideWholeConversation(){
   if(!currentUser||!activeUserId)return;
+
   if(!confirm("Hapus seluruh percakapan ini dari akun Anda? Pesan di akun lawan bicara tetap ada."))return;
+
   const otherId=activeUserId;
-  const button=document.getElementById("deleteConversationButton");button.disabled=true;
+  const button=document.getElementById("deleteConversationButton");
+  button.disabled=true;
+
   try{
-    const sent=await db.from("sae_private_messages").update({sender_hidden:true})
-      .eq("sender_id",currentUser.id).eq("recipient_id",otherId);
-    if(sent.error)throw sent.error;
-    const received=await db.from("sae_private_messages").update({recipient_hidden:true})
-      .eq("sender_id",otherId).eq("recipient_id",currentUser.id);
-    if(received.error)throw received.error;
+    const {data,error}=await db.rpc("sp_hide_private_conversation",{
+      p_other_user_id:otherId
+    });
+
+    if(error)throw error;
+
     await closeThread();
+
   }catch(error){
     console.error("Gagal menghapus percakapan:",error);
     alert("Percakapan gagal dihapus: "+error.message);
     button.disabled=false;
   }
 }
+
+  
 async function closeThread(){
   document.getElementById("thread").style.display="none";activeUserId=null;activeProfile=null;
   if(threadChannel){await db.removeChannel(threadChannel);threadChannel=null;}
