@@ -58,7 +58,8 @@ html.sae-opening-post body {
 }
 </style>
 
-<title>SAE</title>
+<title>SAE MEDIA</title>
+<meta name="description" content="SAE MEDIA - Platform media sosial untuk berbagi dan menemukan konten.">
 
 <link rel="stylesheet" href="index.css">
 
@@ -218,13 +219,6 @@ html, body, .app, #feed {
  .bottom-nav.sae-capsule-nav .nav-create .nav-create-btn{width:32px!important;height:32px!important;min-width:32px!important;min-height:32px!important}
 }
 </style>
-
-<style id="sae-auth-google-button-style">
-.auth-google-divider{display:flex;align-items:center;gap:12px;width:100%;margin:15px 0;color:#888;font-size:10px;letter-spacing:1.5px}
-.auth-google-divider:before,.auth-google-divider:after{content:"";height:1px;flex:1;background:rgba(255,255,255,.14)}
-.auth-google-button{box-sizing:border-box;margin:0 0 10px;min-height:46px}
-</style>
-
 <style id="sae-welcome-overlay-style">
 #saeWelcomeOverlay{
   position:fixed;inset:0;z-index:2000;display:flex;align-items:center;justify-content:center;
@@ -264,20 +258,7 @@ html, body, .app, #feed {
   box-shadow:0 7px 22px rgba(255,196,0,.16);cursor:pointer;
   -webkit-tap-highlight-color:transparent
 }
-.sae-welcome-button:active,.sae-welcome-google:active{transform:scale(.98)}
 .sae-welcome-button span{font-size:18px;line-height:1}
-.sae-welcome-divider{display:flex;align-items:center;gap:12px;width:100%;
-  margin:17px 0;color:#777;font-size:10px;letter-spacing:1.5px}
-.sae-welcome-divider:before,.sae-welcome-divider:after{
-  content:"";height:1px;flex:1;background:rgba(255,255,255,.13)
-}
-.sae-welcome-google{
-  display:flex;align-items:center;justify-content:center;gap:11px;width:100%;
-  min-height:48px;padding:10px 16px;border:1px solid rgba(255,255,255,.2);
-  border-radius:13px;background:#f8f8f8;color:#171717;font-size:13px;
-  font-weight:750;cursor:pointer;-webkit-tap-highlight-color:transparent
-}
-.sae-welcome-google svg{width:19px;height:19px;flex:0 0 19px}
 .sae-welcome-footnote{margin:18px 0 0;color:#777;font-size:10px;line-height:1.5}
 @keyframes saeLogoFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}
 @media(max-height:650px){
@@ -285,7 +266,6 @@ html, body, .app, #feed {
   .sae-welcome-content{padding:17px 22px}
   .sae-welcome-logo-wrap{width:min(34vw,120px);margin-bottom:10px}
   .sae-welcome-subtitle{margin:6px 0 15px}
-  .sae-welcome-divider{margin:10px 0}
   .sae-welcome-footnote{margin-top:10px}
 }
 @media(prefers-reduced-motion:reduce){
@@ -371,20 +351,7 @@ html, body, .app, #feed {
     <button class="sae-welcome-button" type="button" onclick="saeOpenAuthFromWelcome()">
       LOGIN / DAFTAR <span>›</span>
     </button>
-
-    <div class="sae-welcome-divider">ATAU</div>
-
-    <button class="sae-welcome-google" type="button" onclick="saeGoogleLogin()">
-      <svg viewBox="0 0 48 48" aria-hidden="true">
-        <path fill="#EA4335" d="M24 9.5c3.54 0 6.71 1.22 9.21 3.6l6.85-6.85C35.9 2.38 30.47 0 24 0 14.62 0 6.51 5.38 2.56 13.22l7.98 6.19C12.43 13.72 17.74 9.5 24 9.5Z"/>
-        <path fill="#4285F4" d="M46.98 24.55c0-1.57-.15-3.09-.38-4.55H24v9.02h12.94c-.58 2.96-2.25 5.48-4.72 7.18l7.62 5.91c4.45-4.11 7.14-10.16 7.14-17.56Z"/>
-        <path fill="#FBBC05" d="M10.53 28.59A14.4 14.4 0 0 1 9.75 24c0-1.59.27-3.13.76-4.59l-7.98-6.19A23.9 23.9 0 0 0 0 24c0 3.87.93 7.54 2.56 10.78l7.97-6.19Z"/>
-        <path fill="#34A853" d="M24 48c6.48 0 11.93-2.13 15.9-5.89l-7.62-5.91c-2.12 1.42-4.84 2.27-8.28 2.27-6.26 0-11.57-4.22-13.47-9.91l-7.97 6.19C6.51 42.62 14.62 48 24 48Z"/>
-      </svg>
-      Lanjutkan dengan Google
-    </button>
-
-    <p class="sae-welcome-footnote">Selamat datang di komunitas SAE MEDIA</p>
+<p class="sae-welcome-footnote">Selamat datang di komunitas SAE MEDIA</p>
   </div>
 </div>
 
@@ -445,7 +412,7 @@ html, body, .app, #feed {
 </header>
 
 <div id="user-search" class="user-search" style="display:none;">
-  <input type="text" id="user-search-input" placeholder="Cari nama atau username..." oninput="searchUsers()">
+  <input type="text" id="user-search-input" aria-label="Cari pengguna" placeholder="Cari nama atau username..." oninput="searchUsers()">
   <div id="user-search-results"></div>
 </div>
 <main class="feed" id="feed">
@@ -618,33 +585,21 @@ html, body, .app, #feed {
   <div class="create-handle"></div>
   <h2>Akun <span class="gold">SAE</span></h2>
   <p class="auth-note">Masuk atau buat akun menggunakan email dan kata sandi.</p>
-  <input id="authEmail" type="email" autocomplete="email" placeholder="Alamat email">
+  <input id="authEmail" aria-label="Alamat email" type="email" autocomplete="email" placeholder="Alamat email">
   <div class="password-wrapper">
-  <input id="authPassword" type="password" autocomplete="current-password" placeholder="Kata sandi (minimal 6 karakter)">
+  <input id="authPassword" aria-label="Kata sandi" type="password" autocomplete="current-password" placeholder="Kata sandi (minimal 6 karakter)">
   <button type="button" class="password-toggle" onclick="togglePassword()" aria-label="Lihat kata sandi">
     <span id="passwordEye">👁</span>
   </button>
 </div>
 <div id="authNameGroup" style="display: none !important;">
-  <input id="authName" type="text" autocomplete="name" placeholder="Nama tampilan (untuk pendaftaran)">
+  <input id="authName" aria-label="Nama tampilan" type="text" autocomplete="name" placeholder="Nama tampilan (untuk pendaftaran)">
 </div>
 
 <div class="auth-actions">
   <button type="button" id="signInTab" onclick="selectAuthMode('login'); signIn()">Masuk</button>
   <button type="button" id="signUpTab" class="secondary" onclick="selectAuthMode('register'); signUp()">Daftar</button>
 </div>
-
-<div class="auth-google-divider">ATAU</div>
-<button class="sae-welcome-google auth-google-button" type="button" onclick="saeGoogleLogin()">
-  <svg viewBox="0 0 48 48" aria-hidden="true">
-    <path fill="#EA4335" d="M24 9.5c3.54 0 6.71 1.22 9.21 3.6l6.85-6.85C35.9 2.38 30.47 0 24 0 14.62 0 6.51 5.38 2.56 13.22l7.98 6.19C12.43 13.72 17.74 9.5 24 9.5Z"/>
-    <path fill="#4285F4" d="M46.98 24.55c0-1.57-.15-3.09-.38-4.55H24v9.02h12.94c-.58 2.96-2.25 5.48-4.72 7.18l7.62 5.91c4.45-4.11 7.14-10.16 7.14-17.56Z"/>
-    <path fill="#FBBC05" d="M10.53 28.59A14.4 14.4 0 0 1 9.75 24c0-1.59.27-3.13.76-4.59l-7.98-6.19A23.9 23.9 0 0 0 0 24c0 3.87.93 7.54 2.56 10.78l7.97-6.19Z"/>
-    <path fill="#34A853" d="M24 48c6.48 0 11.93-2.13 15.9-5.89l-7.62-5.91c-2.12 1.42-4.84 2.27-8.28 2.27-6.26 0-11.57-4.22-13.47-9.91l-7.97 6.19C6.51 42.62 14.62 48 24 48Z"/>
-  </svg>
-  Lanjutkan dengan Google
-</button>
-
 <button type="button" class="forgot-password"
   onclick="window.location.href='./forgot-password.html'">
   Lupa kata sandi?
@@ -776,6 +731,50 @@ const STORAGE_BUCKET = "post-media";
 
 let supabaseClient = null;
 let currentUser = null;
+// Tahap 1: serialisasi aksi autentikasi dan pemeriksaan status akun.
+let saeAuthBusy = false;
+let saeAccountCheck = null;
+let saeAuthEpoch = 0;
+
+function saeSetAuthBusy(busy) {
+  saeAuthBusy = busy;
+  for (const id of ["signInTab", "signUpTab", "signOutButton"]) {
+    const button = document.getElementById(id);
+    if (button) {
+      button.disabled = busy;
+      button.setAttribute("aria-busy", String(busy));
+    }
+  }
+}
+
+async function saeCheckAccount(user) {
+  if (!user) return { ok: false };
+  if (saeAccountCheck?.id === user.id) return saeAccountCheck.promise;
+  const promise = (async () => {
+    const { data, error } = await supabaseClient.rpc("sp_check_my_account_status");
+    if (error) throw error;
+    const row = Array.isArray(data) ? data[0] : data;
+    if (!row || typeof row.account_status !== "string") {
+      throw new Error("Status akun tidak tersedia");
+    }
+    return { ok: row.account_status !== "suspended", row };
+  })();
+  saeAccountCheck = { id: user.id, promise };
+  try { return await promise; }
+  finally {
+    if (saeAccountCheck?.promise === promise) saeAccountCheck = null;
+  }
+}
+
+async function saeValidateSessionUser(user) {
+  const result = await saeCheckAccount(user);
+  if (!result.ok) {
+    await supabaseClient.auth.signOut();
+    throw new Error("Akun kamu sedang ditangguhkan.");
+  }
+  return user;
+}
+
 let followManager = null;
 let promotionTimer = null;
 let promotionLoading = false;
@@ -1466,93 +1465,6 @@ followManager.bind(followButton, profile.id, referralCode);
 }
 
   
-/* LOGIN GOOGLE: validasi akun tetap mengikuti aturan akun SAE yang sudah ada. */
-async function saeValidateGoogleSession(user) {
-  if (!user || !supabaseClient) {
-    return { ok: false, message: "Sesi Google tidak ditemukan." };
-  }
-
-  const email = String(user.email || "").trim().toLowerCase();
-
-  // Akun email Owner tetap wajib terdaftar sebagai Owner aktif.
-  if (email === "admin.sharepost@gmail.com") {
-    const { data: admin, error: adminError } = await supabaseClient
-      .from("sp_admins")
-      .select("user_id, role, is_active")
-      .eq("user_id", user.id)
-      .eq("is_active", true)
-      .maybeSingle();
-
-    if (adminError) {
-      console.error("Gagal memeriksa akses Owner Google:", adminError);
-      return { ok: false, message: "Gagal memeriksa akses Owner: " + adminError.message };
-    }
-
-    if (!admin || admin.role !== "owner") {
-      return { ok: false, message: "Akun ini belum memiliki akses Owner Dashboard." };
-    }
-
-    const forceUserMode =
-      new URLSearchParams(window.location.search).get("mode") === "user";
-
-    if (!forceUserMode) {
-      return { ok: true, redirectToAdmin: true };
-    }
-  }
-
-  // Semua akun Google, termasuk akun baru, tetap diperiksa statusnya.
-  const { data: statusData, error: statusError } =
-    await supabaseClient.rpc("sp_check_my_account_status");
-
-  if (statusError || !statusData || !statusData.length) {
-    console.error("Gagal memeriksa status akun Google:", statusError);
-    return {
-      ok: false,
-      message: "Tidak dapat memeriksa status akun. Silakan coba lagi."
-    };
-  }
-
-  const accountStatus = statusData[0];
-
-  if (accountStatus.account_status === "suspended") {
-    const reason = accountStatus.suspension_reason || "Tidak disebutkan.";
-    return {
-      ok: false,
-      message: "Akun kamu sedang ditangguhkan. Alasan: " + reason
-    };
-  }
-
-  return { ok: true, redirectToAdmin: false };
-}
-
-async function saeGoogleLogin() {
-  if (!supabaseClient) {
-    setAuthStatus("Supabase belum terhubung. Silakan tunggu sebentar lalu coba lagi.");
-    return;
-  }
-
-  try {
-    const redirectUrl = new URL(window.location.href);
-    redirectUrl.searchParams.set("sae_google", "1");
-    redirectUrl.hash = "";
-
-    const { error } = await supabaseClient.auth.signInWithOAuth({
-      provider: "google",
-      options: {
-        redirectTo: redirectUrl.toString()
-      }
-    });
-
-    if (error) {
-      console.error("Google Login:", error);
-      alert("Google Login gagal: " + error.message);
-    }
-  } catch (error) {
-    console.error("Google Login:", error);
-    alert("Tidak dapat menghubungkan akun Google. Silakan coba lagi.");
-  }
-}
-
 /* INISIALISASI SUPABASE */
 async function initSupabase() {
   if (!window.supabase) {
@@ -1589,75 +1501,20 @@ async function initSupabase() {
   console.warn("follow.js belum dimuat. Fitur Follow sementara dinonaktifkan.");
 }
 
-// Pastikan proses OAuth dari URL callback selesai sebelum membaca sesi.
-// Supabase v2 memproses parameter code melalui initialize() saat kembali dari Google.
-if (supabaseClient.auth && typeof supabaseClient.auth.initialize === "function") {
-  await supabaseClient.auth.initialize();
-}
-
 let sessionResult = await supabaseClient.auth.getSession();
 if (sessionResult.error) throw sessionResult.error;
 
 let session = sessionResult.data?.session || null;
-const callbackUrl = new URL(window.location.href);
-const isGoogleCallback = callbackUrl.searchParams.get("sae_google") === "1";
 
-// Pemulihan tambahan untuk callback Google: tunggu sesi tersimpan, lalu
-// coba pertukaran PKCE hanya jika masih ada code dan sesi belum terbentuk.
-if (isGoogleCallback && !session) {
-  const authorizationCode = callbackUrl.searchParams.get("code");
-
-  if (authorizationCode) {
-    const exchangeResult = await supabaseClient.auth.exchangeCodeForSession(authorizationCode);
-    if (exchangeResult.data?.session) {
-      session = exchangeResult.data.session;
-    }
+currentUser = null;
+if (session?.user) {
+  try {
+    currentUser = await saeValidateSessionUser(session.user);
+  } catch (error) {
+    console.warn("Sesi belum dapat diverifikasi:", error);
+    currentUser = null;
+    setAuthStatus(error.message || "Tidak dapat memeriksa status akun. Silakan coba lagi.");
   }
-
-  for (let attempt = 0; !session && attempt < 4; attempt++) {
-    await new Promise(resolve => setTimeout(resolve, 400));
-    const retryResult = await supabaseClient.auth.getSession();
-    if (retryResult.error) {
-      console.error("Pemulihan sesi Google:", retryResult.error);
-    }
-    session = retryResult.data?.session || null;
-  }
-}
-
-currentUser = session?.user || null;
-
-if (isGoogleCallback) {
-  if (currentUser) {
-    const googleCheck = await saeValidateGoogleSession(currentUser);
-
-    if (!googleCheck.ok) {
-      await supabaseClient.auth.signOut();
-      currentUser = null;
-      saeShowWelcome();
-      openAuth();
-      setAuthStatus(googleCheck.message);
-    } else if (googleCheck.redirectToAdmin) {
-      window.location.replace("admin.html");
-      return;
-    }
-  } else {
-    // Jangan diam-diam mengembalikan pengguna ke formulir tanpa penjelasan.
-    saeShowWelcome();
-    openAuth();
-    setAuthStatus("Login Google belum berhasil membentuk sesi. Silakan coba lagi. Jika terus berulang, periksa URL pengalihan di Supabase.");
-  }
-
-  // Bersihkan parameter callback setelah proses pemulihan selesai.
-  callbackUrl.searchParams.delete("sae_google");
-  callbackUrl.searchParams.delete("code");
-  callbackUrl.searchParams.delete("error");
-  callbackUrl.searchParams.delete("error_code");
-  callbackUrl.searchParams.delete("error_description");
-  window.history.replaceState(
-    {},
-    document.title,
-    callbackUrl.pathname + callbackUrl.search + callbackUrl.hash
-  );
 }
 
 // Tampilkan sambutan hanya jika sesi login memang tidak ada.
@@ -1677,7 +1534,26 @@ void refreshMessageBadge();
 void subscribeToPrivateMessages();
 
 supabaseClient.auth.onAuthStateChange((event, session) => {
-  currentUser = session?.user || null;
+  if (event === "INITIAL_SESSION") return;
+  if (saeAuthBusy && (event === "SIGNED_IN" || event === "USER_UPDATED")) return;
+  const epoch = ++saeAuthEpoch;
+  setTimeout(async () => {
+    if (session?.user) {
+      try {
+        const verified = await saeValidateSessionUser(session.user);
+        if (epoch !== saeAuthEpoch) return;
+        currentUser = verified;
+      } catch (error) {
+        if (epoch !== saeAuthEpoch) return;
+        currentUser = null;
+        saeShowWelcome();
+        updateAccountButton();
+        setAuthStatus(error.message || "Tidak dapat memeriksa status akun.");
+        return;
+      }
+    } else {
+      currentUser = null;
+    }
 
   // Sinkronkan sambutan setiap login, logout, atau pemulihan sesi.
   if (currentUser) {
@@ -1702,6 +1578,7 @@ supabaseClient.auth.onAuthStateChange((event, session) => {
     if (window.initSharePostPaidAds && supabaseClient) {
       await window.initSharePostPaidAds(supabaseClient, document.getElementById("feed"));
     }
+  }, 0);
   }, 0);
 });
 
@@ -1826,7 +1703,20 @@ async function updateAccountButton() {
   if (signOutButton) signOutButton.style.display = currentUser ? "block" : "none";
 }
   
-async function signIn() {
+async function saeRunAuthAction(action) {
+  if (saeAuthBusy) return;
+  saeSetAuthBusy(true);
+  try { return await action(); }
+  catch (error) {
+    console.error("SAE MEDIA auth:", error);
+    setAuthStatus("Tidak dapat menyelesaikan proses akun. Silakan coba lagi.");
+  } finally { saeSetAuthBusy(false); }
+}
+function signIn() { return saeRunAuthAction(signInImpl); }
+function signUp() { return saeRunAuthAction(signUpImpl); }
+function signOut() { return saeRunAuthAction(signOutImpl); }
+
+async function signInImpl() {
   if (!supabaseClient) {
     return setAuthStatus("Supabase belum terhubung.");
   }
@@ -1846,7 +1736,7 @@ async function signIn() {
   });
 
   if (error) {
-    return setAuthStatus(error.message);
+    return setAuthStatus("Email atau kata sandi tidak sesuai, atau akun belum dapat digunakan.");
   }
 
   currentUser = data.user;
@@ -1879,7 +1769,7 @@ async function signIn() {
       updateAccountButton();
 
       return setAuthStatus(
-        "Gagal memeriksa akses admin: " + adminError.message
+        "Gagal memeriksa akses admin. Silakan coba lagi."
       );
     }
 
@@ -1912,7 +1802,7 @@ async function signIn() {
   const { data: statusData, error: statusError } =
     await supabaseClient.rpc("sp_check_my_account_status");
 
-  if (statusError || !statusData || !statusData.length) {
+  if (statusError || !statusData || (Array.isArray(statusData) && !statusData.length)) {
     console.error("Gagal memeriksa status akun:", statusError);
 
     await supabaseClient.auth.signOut();
@@ -1925,7 +1815,7 @@ async function signIn() {
     );
   }
 
-  const accountStatus = statusData[0];
+  const accountStatus = Array.isArray(statusData) ? statusData[0] : statusData;
 
   if (accountStatus.account_status === "suspended") {
     const reason = accountStatus.suspension_reason || "Tidak disebutkan.";
@@ -1984,7 +1874,7 @@ async function signIn() {
 }
 
   
-async function signUp() {
+async function signUpImpl() {
   if (!supabaseClient) return setAuthStatus("Supabase belum terhubung.");
   const email = document.getElementById("authEmail").value.trim();
   const password = document.getElementById("authPassword").value;
@@ -1997,7 +1887,13 @@ async function signUp() {
   });
   if (error) return setAuthStatus(error.message);
   if (data.session) {
-    currentUser = data.user;
+    try {
+      currentUser = await saeValidateSessionUser(data.user);
+    } catch (error) {
+      currentUser = null;
+      updateAccountButton();
+      return setAuthStatus(error.message || "Tidak dapat memeriksa status akun.");
+    }
     saeHideWelcome();
     updateAccountButton();
     await loadPosts();
@@ -2011,7 +1907,7 @@ async function signUp() {
     setAuthStatus("Pendaftaran berhasil. Periksa email untuk konfirmasi, lalu masuk.");
   }
 }
-async function signOut() {
+async function signOutImpl() {
   if (!supabaseClient || !currentUser) return;
   const { error } = await supabaseClient.auth.signOut();
   if (error) { alert("Gagal keluar: " + error.message); return; }
@@ -2404,6 +2300,24 @@ async function createVideoThumbnail(file) {
   }
 }
 
+/* SAE TAHAP 2: validasi dan pembersihan unggahan yang pasti gagal */
+function saeValidateUpload(file, kind) {
+  if (!file || !file.size) throw new Error("File kosong atau tidak tersedia.");
+  if (!file.type.startsWith(kind + "/")) throw new Error("Jenis file tidak sesuai.");
+  const limit = kind === "video" ? 100 * 1024 * 1024 : 10 * 1024 * 1024;
+  if (file.size > limit) throw new Error(kind === "video" ? "Ukuran video maksimal 100 MB." : "Ukuran foto maksimal 10 MB.");
+}
+function saeUploadExtension(file) {
+  return (file.name.split(".").pop() || "bin").toLowerCase().replace(/[^a-z0-9]/g, "").slice(0, 12) || "bin";
+}
+async function saeRemoveFailedUpload(paths) {
+  if (!paths.length) return;
+  try {
+    const {error} = await supabaseClient.storage.from(STORAGE_BUCKET).remove(paths);
+    if (error) console.warn("Pembersihan Storage gagal:", error);
+  } catch (error) { console.warn("Pembersihan Storage gagal:", error); }
+}
+
 /* PUBLIKASIKAN POSTINGAN */
 async function publishPost() {
   if (!supabaseClient) { alert("Supabase belum terhubung."); return; }
@@ -2415,19 +2329,31 @@ async function publishPost() {
   if ((selectedType === "foto" || selectedType === "video") && !selectedFile)
     return alert("Silakan pilih " + selectedType + " dari galeri terlebih dahulu.");
   const publishButton = document.getElementById("publishButton");
+  if (publishButton.disabled) return;
+  const uploadUser = currentUser;
+  const uploadFile = selectedFile;
+  const uploadType = selectedType;
+  try {
+    if (uploadType === "foto" || uploadType === "video") {
+      saeValidateUpload(uploadFile, uploadType === "foto" ? "image" : "video");
+    }
+  } catch (error) { alert(error.message); return; }
   publishButton.disabled = true; publishButton.textContent = "Mengunggah...";
+  const uploadedPaths = [];
+  let postSaved = false;
   let mediaUrl = null;
   let thumbnailUrl = null;
   let uploadStage = "Menyiapkan postingan";
   const mediaType = selectedType === "foto" ? "image" : selectedType === "video" ? "video" : null;
   try {
-    if (selectedFile) {
+    if (uploadFile) {
       uploadStage = "Mengunggah file ke Storage (post-media)";
-      const extension = (selectedFile.name.split(".").pop() || "bin").toLowerCase().replace(/[^a-z0-9]/g, "");
-      const filePath = currentUser.id + "/" + Date.now() + "-" + crypto.randomUUID() + "." + extension;
+      const extension = saeUploadExtension(uploadFile);
+      const filePath = uploadUser.id + "/" + Date.now() + "-" + crypto.randomUUID() + "." + extension;
       const { error: uploadError } = await supabaseClient.storage.from(STORAGE_BUCKET)
-        .upload(filePath, selectedFile, { cacheControl: "3600", upsert: false, contentType: selectedFile.type });
+        .upload(filePath, uploadFile, { cacheControl: "3600", upsert: false, contentType: uploadFile.type });
       if (uploadError) throw uploadError;
+      uploadedPaths.push(filePath);
       const { data: publicData } = supabaseClient.storage.from(STORAGE_BUCKET).getPublicUrl(filePath);
       if (!publicData?.publicUrl) throw new Error("URL media publik gagal dibuat.");
       mediaUrl = publicData.publicUrl;
@@ -2435,8 +2361,8 @@ async function publishPost() {
       // Sampul dibuat dari file lokal, bukan dengan mengunduh ulang video dari Storage.
       if (mediaType === "video") {
         uploadStage = "Membuat gambar sampul video";
-        const thumbnailBlob = await createVideoThumbnail(selectedFile);
-        const thumbnailPath = currentUser.id + "/thumbnails/" + Date.now() + "-" + crypto.randomUUID() + ".jpg";
+        const thumbnailBlob = await createVideoThumbnail(uploadFile);
+        const thumbnailPath = uploadUser.id + "/thumbnails/" + Date.now() + "-" + crypto.randomUUID() + ".jpg";
         uploadStage = "Mengunggah gambar sampul video";
         const { error: thumbnailError } = await supabaseClient.storage.from(STORAGE_BUCKET)
           .upload(thumbnailPath, thumbnailBlob, {
@@ -2445,18 +2371,19 @@ async function publishPost() {
             contentType: "image/jpeg"
           });
         if (thumbnailError) throw thumbnailError;
+        uploadedPaths.push(thumbnailPath);
         const { data: thumbnailPublicData } = supabaseClient.storage.from(STORAGE_BUCKET).getPublicUrl(thumbnailPath);
         thumbnailUrl = thumbnailPublicData.publicUrl;
       }
     }
     uploadStage = "Mengambil profil akun";
     const { data: userProfile, error: profileError } = await supabaseClient.from("profiles")
-      .select("username, full_name, avatar_url").eq("id", currentUser.id).maybeSingle();
+      .select("username, full_name, avatar_url").eq("id", uploadUser.id).maybeSingle();
     if (profileError) throw profileError;
     const displayName = userProfile?.full_name || userProfile?.username ||
-      currentUser.email?.split("@")[0] || "Pengguna";
+      uploadUser.email?.split("@")[0] || "Pengguna";
     const payload = {
-  user_id: currentUser.id, author_name: displayName,
+  user_id: uploadUser.id, author_name: displayName,
   avatar_url: userProfile?.avatar_url || null, content: caption || null,
   media_url: mediaUrl, media_type: mediaType,
   thumbnail_url: thumbnailUrl,
@@ -2464,7 +2391,14 @@ async function publishPost() {
 };
     uploadStage = "Menyimpan data postingan ke tabel posts";
     const { data, error } = await supabaseClient.from("posts").insert(payload).select().single();
-    if (error) throw error;
+    if (error) {
+      // Hanya hapus jika server mengembalikan penolakan yang jelas.
+      if (typeof error.code === "string" && /^[0-9A-Z]{5}$/.test(error.code)) {
+        await saeRemoveFailedUpload(uploadedPaths);
+      }
+      throw error;
+    }
+    postSaved = true;
     if (data.media_type === null) addPostToFeed(data, true);
     closeCreateMenu();
 if (data.media_type === "image") {
@@ -2482,6 +2416,9 @@ if (data.media_type === "video") {
 alert("Postingan berhasil dipublikasikan.");
     
   } catch (error) {
+    if (!postSaved && uploadStage !== "Menyimpan data postingan ke tabel posts") {
+      await saeRemoveFailedUpload(uploadedPaths);
+    }
     console.error("Gagal mempublikasikan pada tahap: " + uploadStage, error);
     alert("Postingan gagal disimpan.\nTahap: " + uploadStage + "\nPesan: " + (error.message || "Kesalahan tidak diketahui") + "\nPeriksa koneksi internet dan coba lagi setelah tahap kegagalan diketahui.");
   } finally { publishButton.disabled = false; publishButton.textContent = "Publikasikan"; }
@@ -2516,94 +2453,40 @@ function filterCategory(category, button) {
 /* =================================
    LAPORKAN POSTINGAN SAE MEDIA
 ================================= */
-async function reportPost(postId) {
-  if (!supabaseClient) {
-    alert("Supabase belum terhubung.");
-    return;
-  }
-
-  if (!currentUser) {
-    alert("Silakan login terlebih dahulu.");
-    openAuth();
-    return;
-  }
-
-  const reasons = [
-    "1. SARA atau diskriminasi",
-    "2. Kekerasan atau ancaman",
-    "3. Konten seksual",
-    "4. Pelecehan atau perundungan",
-    "5. Penipuan atau aktivitas ilegal",
-    "6. Pelanggaran privasi",
-    "7. Spam atau manipulasi",
-    "8. Pelanggaran hak cipta",
-    "9. Lainnya"
-  ];
-
-  const choice = prompt(
-    "Pilih alasan laporan:\n\n" +
-    reasons.join("\n") +
-    "\n\nMasukkan angka 1–9:"
-  );
-
+/* SAE MEDIA TAHAP 3 — laporan postingan */
+const saeReportPending = new Set();
+async function saeReportTarget(targetType, targetId, mediaType) {
+  if (!supabaseClient || !currentUser) { alert('Silakan login terlebih dahulu.'); openAuth(); return; }
+  if (!targetId || !['post','story','profile'].includes(targetType)) return;
+  const key = currentUser.id + ':' + targetType + ':' + targetId;
+  if (saeReportPending.has(key)) return;
+  const labels = ['SARA atau diskriminasi','Kekerasan atau ancaman','Konten seksual','Pelecehan atau perundungan','Penipuan atau aktivitas ilegal','Pelanggaran privasi','Spam atau manipulasi','Pelanggaran hak cipta','Lainnya'];
+  const reasons = ['sara','violence','sexual','harassment','fraud','privacy','spam','copyright','other'];
+  const choice = prompt('Pilih alasan laporan:\n\n' + labels.map((v,i)=>(i+1)+'. '+v).join('\n') + '\n\nMasukkan angka 1–9:');
   if (choice === null) return;
-
-  const reasonMap = {
-    "1": "sara",
-    "2": "violence",
-    "3": "sexual",
-    "4": "harassment",
-    "5": "fraud",
-    "6": "privacy",
-    "7": "spam",
-    "8": "copyright",
-    "9": "other"
-  };
-
-  const reason = reasonMap[choice.trim()];
-
-  if (!reason) {
-    alert("Pilihan alasan laporan tidak valid.");
-    return;
-  }
-
-  const description = prompt(
-    "Tambahkan keterangan laporan (opsional):"
-  );
-
+  const reason = reasons[choice.trim()];
+  if (!reason) { alert('Pilihan tidak valid.'); return; }
+  const description = prompt('Tambahkan keterangan laporan (opsional):');
   if (description === null) return;
-
-  if (description.trim().length > 1000) {
-    alert("Keterangan maksimal 1000 karakter.");
-    return;
-  }
-
+  if (description.trim().length > 1000) { alert('Keterangan maksimal 1000 karakter.'); return; }
+  saeReportPending.add(key);
   try {
-    const { data, error } = await supabaseClient.rpc(
-      "sae_submit_content_report",
-      {
-        p_target_type: "post",
-        p_target_id: postId,
-        p_reason: reason,
-        p_description: description.trim() || null,
-        p_media_type: "text"
-      }
-    );
-
+    const {error} = await supabaseClient.rpc('sae_submit_content_report', {
+      p_target_type:targetType, p_target_id:targetId, p_reason:reason,
+      p_description:description.trim() || null, p_media_type:mediaType
+    });
     if (error) throw error;
-
-    alert("Laporan berhasil dikirim. Terima kasih telah membantu menjaga komunitas SAE MEDIA.");
-
+    alert('Laporan dikirim untuk ditinjau. Terima kasih telah membantu menjaga komunitas SAE MEDIA.');
   } catch (error) {
-    console.error("Gagal mengirim laporan:", error);
-
-    alert(
-      error.message?.includes("pernah melaporkan")
-        ? "Kamu sudah pernah melaporkan postingan ini."
-        : "Laporan gagal dikirim: " + error.message
-    );
-  }
+    console.error('Gagal mengirim laporan:',error);
+    const message = String(error?.message || '');
+    alert(error?.code === '23505' || /pernah melaporkan|already reported|duplicate/i.test(message)
+      ? 'Kamu sudah pernah melaporkan konten ini.'
+      : 'Laporan belum dapat dikirim. Silakan coba lagi.');
+  } finally { saeReportPending.delete(key); }
 }
+
+function reportPost(postId, mediaType) { return saeReportTarget("post", postId, mediaType || null); }
 
 /* TAMPILKAN POSTINGAN DATABASE */
 function addPostToFeed(post, prepend = false) {
@@ -2733,7 +2616,7 @@ more.onclick = (event) => {
     if (isOwner) {
       await deletePost(post.id);
     } else {
-      await reportPost(post.id);
+      await reportPost(post.id, post.media_type || "text");
     }
   };
 
@@ -3469,7 +3352,14 @@ function openUserSearch() {
   panel.style.display = panel.style.display === "none" ? "block" : "none";
   if (panel.style.display === "block") input.focus();
 }
-async function searchUsers() {
+let saeSearchTimer = null;
+let saeSearchVersion = 0;
+function searchUsers() {
+  clearTimeout(saeSearchTimer);
+  const version = ++saeSearchVersion;
+  saeSearchTimer = setTimeout(() => runSaeUserSearch(version), 300);
+}
+async function runSaeUserSearch(version) {
   const input = document.getElementById("user-search-input");
   const results = document.getElementById("user-search-results");
   if (!input || !results) return;
@@ -3483,6 +3373,7 @@ async function searchUsers() {
     const { data, error } = await supabaseClient.from("profiles")
       .select("id,username,full_name,avatar_url,bio")
       .or(`username.ilike.%${safeKeyword}%,full_name.ilike.%${safeKeyword}%`).limit(50);
+    if (version !== saeSearchVersion) return;
     if (error) throw error;
     results.replaceChildren();
     if (!data || data.length === 0) { results.textContent = "Pengguna tidak ditemukan."; return; }
@@ -3499,7 +3390,8 @@ async function searchUsers() {
       results.append(item);
     }
   } catch (error) {
-    console.error("Pencarian pengguna gagal:", error); results.textContent = "Pencarian gagal: " + error.message;
+    if (version !== saeSearchVersion) return;
+    console.error("Pencarian pengguna gagal:", error); results.textContent = "Pencarian gagal. Silakan coba lagi.";
   }
 }
 
@@ -3674,31 +3566,49 @@ async function publishStory() {
   if (!supabaseClient || !currentUser) { alert("Silakan masuk terlebih dahulu."); openAuth(); return; }
   if (!selectedStoryFile) { alert("Pilih foto atau video terlebih dahulu."); return; }
   const button = document.getElementById("storyPublishButton");
+  if (button.disabled) return;
+  const uploadUser = currentUser;
+  const uploadFile = selectedStoryFile;
   const caption = document.getElementById("storyCaption").value.trim();
+  try {
+    saeValidateUpload(uploadFile, uploadFile.type.startsWith("image/") ? "image" : "video");
+  } catch (error) { alert(error.message); return; }
   button.disabled = true; button.textContent = "Mengunggah...";
+  const uploadedPaths = [];
+  let storySaved = false;
 
   let storyStep = "Menyiapkan upload";
 
 try {
     storyStep = "Mengunggah file ke Storage";
 
-    const file = selectedStoryFile;
+    const file = uploadFile;
     
-    const extension = (file.name.split(".").pop() || "bin").toLowerCase().replace(/[^a-z0-9]/g, "");
-    const filePath = currentUser.id + "/stories/" + Date.now() + "-" + crypto.randomUUID() + "." + extension;
+    const extension = saeUploadExtension(file);
+    const filePath = uploadUser.id + "/stories/" + Date.now() + "-" + crypto.randomUUID() + "." + extension;
     const { error: uploadError } = await supabaseClient.storage.from(STORAGE_BUCKET)
       .upload(filePath, file, { cacheControl: "3600", upsert: false, contentType: file.type });
     if (uploadError) throw uploadError;
+    uploadedPaths.push(filePath);
     const { data: publicData } = supabaseClient.storage.from(STORAGE_BUCKET).getPublicUrl(filePath);
     const mediaType = file.type.startsWith("image/") ? "image" : "video";
   storyStep = "Menyimpan data Story ke database";
     const { error: insertError } = await supabaseClient.from("stories").insert({
-      user_id: currentUser.id, media_url: publicData.publicUrl, media_type: mediaType, caption: caption || null
+      user_id: uploadUser.id, media_url: publicData.publicUrl, media_type: mediaType, caption: caption || null
     });
-    if (insertError) throw insertError;
+    if (insertError) {
+      if (typeof insertError.code === "string" && /^[0-9A-Z]{5}$/.test(insertError.code)) {
+        await saeRemoveFailedUpload(uploadedPaths);
+      }
+      throw insertError;
+    }
+    storySaved = true;
     closeStoryPicker(); await loadStories();
     alert("Story berhasil dibagikan dan akan tampil selama 24 jam.");
 } catch (error) {
+    if (!storySaved && storyStep !== "Menyimpan data Story ke database") {
+      await saeRemoveFailedUpload(uploadedPaths);
+    }
     console.error("Gagal mengunggah Story:", error);
 
     alert(
