@@ -3235,7 +3235,6 @@ button {
   .profile-card .profile-detail-row strong { font-size: 13px; }
 }
 
-
 /* NAVIGASI BAWAH SAE — MODERN, 5 MENU */
 
 .bottom-nav.sae-capsule-nav {
@@ -3401,7 +3400,6 @@ button {
   }
 }
 
-
 /* SAE — RAPiKAN DAN PERKECIL TEKS INFO PROFIL
    Hapus semua patch/perbaikan info profil sebelumnya dari profil.css.
    Tempel kode ini satu kali di BARIS PALING BAWAH profil.css.
@@ -3515,7 +3513,6 @@ button {
   }
 }
 
-
 /* SEMBUNYIKAN BARIS USER NAME DI KARTU INFO PROFIL
    Tempel di BARIS PALING BAWAH profil.css.
    Username di bawah foto tetap tampil. */
@@ -3524,8 +3521,6 @@ button {
 #profileDetailsPanel .profile-detail-row:has(#profileUsernameDetails) {
   display: none !important;
 }
-
-
 
 /* =====================================
    FIX TAMPILAN PROFIL DI HOSTING
