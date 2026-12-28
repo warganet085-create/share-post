@@ -3398,3 +3398,24 @@ body {
   padding-left: 5px !important;
   padding-right: 5px !important;
 }
+
+/* SAMAKAN TOMBOL IKUTI DAN KATEGORI */
+#imageFeed .post-card .follow-btn,
+#imageFeed .post-card .post-category {
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+
+  height: 30px !important;
+  min-height: 30px !important;
+  box-sizing: border-box !important;
+
+  padding: 0 10px !important;
+  margin: 0 !important;
+
+  border-radius: 10px !important;
+  font-size: 10px !important;
+  font-weight: 700 !important;
+  line-height: 1 !important;
+  white-space: nowrap !important;
+}
