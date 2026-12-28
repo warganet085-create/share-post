@@ -3616,3 +3616,22 @@ button {
 .profile-post-card .actions .action-btn + .action-btn {
   border-left: 0 !important;
 }
+
+/* Tampilan bio minimalis dan rata tengah */
+.profile-bio {
+  text-align: center !important;
+  padding: 12px 0 !important;
+  margin: 0 !important;
+}
+
+.profile-bio p,
+.profile-bio .bio-text {
+  text-align: center !important;
+  margin: 0 !important;
+  line-height: 1.5 !important;
+}
+
+/* Bio kosong tidak ditampilkan */
+.profile-bio:empty {
+  display: none !important;
+}
