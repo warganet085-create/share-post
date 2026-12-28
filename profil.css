@@ -3568,3 +3568,51 @@ button {
   font-size: 9px !important;
   line-height: 1.1 !important;
 }
+/* Kotak aksi postingan minimalis */
+.profile-post-card .actions {
+  display: flex !important;
+  align-items: center !important;
+  justify-content: space-between !important;
+  gap: 5px !important;
+  margin-top: 8px !important;
+  padding: 5px 0 !important;
+  border-top: 1px solid rgba(128,128,128,.18) !important;
+}
+
+.profile-post-card .actions .action-btn {
+  flex: 1 1 0 !important;
+  min-width: 0 !important;
+  height: 30px !important;
+  padding: 3px 4px !important;
+  margin: 0 !important;
+  border: 0 !important;
+  border-radius: 6px !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  gap: 4px !important;
+  font-size: 10px !important;
+  line-height: 1 !important;
+  white-space: nowrap !important;
+  box-shadow: none !important;
+}
+
+.profile-post-card .actions .action-icon {
+  width: 14px !important;
+  height: 14px !important;
+  min-width: 14px !important;
+  max-width: 14px !important;
+  flex: 0 0 14px !important;
+}
+
+/* Kotak postingan lebih ringkas */
+.profile-post-card {
+  padding: 10px !important;
+  margin-bottom: 10px !important;
+  border-radius: 10px !important;
+}
+
+/* Hilangkan garis pemisah ganda */
+.profile-post-card .actions .action-btn + .action-btn {
+  border-left: 0 !important;
+}
