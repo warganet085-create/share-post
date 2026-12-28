@@ -1,6 +1,6 @@
 /* SHARE POST - VIDEO.CSS | Tema hitam dan emas SAE */
 /* Gaya dasar disamakan dengan foto.css; bagian bawah mengatur feed video. */
-:root{--gold:#ffc400;--black:#050505;--card:#101010;--muted:#999;--line:#292929;--panel:#0b0b0b}
+:root{--gold:#bdbdbd;--black:#050505;--card:#101010;--muted:#999;--line:#292929;--panel:#0b0b0b}
 *{margin:0;padding:0;box-sizing:border-box}
 html{min-height:100%;background:var(--black);color-scheme:dark}
 body{min-height:100vh;background:var(--black);color:#fff;font-family:Arial,Helvetica,sans-serif;padding-bottom:86px}
@@ -768,3 +768,39 @@ body *::after {
   from { opacity: 0; transform: translateY(-8px); }
   to { opacity: 1; transform: translateY(0); }
 }
+
+/* SHARE POST - PENYELARASAN AKHIR DENGAN INDEX & FOTO */
+:root{--gold:#bdbdbd;--line:#292929;--muted:#999}
+body{background:#050505;color:#fff}
+.header-icons>button,.search,.profile-icon{border-color:#555!important;background:#090909!important;color:#bdbdbd!important}
+.header-icons>button svg{stroke:#bdbdbd!important}
+.category-chip{border:0!important;border-radius:20px!important;background:transparent!important;color:#bdbdbd!important}
+.category-chip.active{background:#292929!important;color:#fff!important;border:0!important}
+.post-card,.create-panel,.auth-panel,.comment-panel,.video-upload-panel{background:#101010!important;border-color:#292929!important}
+.post-card .actions button,.post-card .actions .action-icon{color:#bdbdbd!important;stroke:#bdbdbd!important}
+.post-card .actions button.liked .action-icon,.save-post-btn.saved .action-icon{fill:#bdbdbd!important}
+.follow-btn,.promotion-follow,.video-upload-choose,.video-upload-publish{border-color:#bdbdbd!important;background:#bdbdbd!important;color:#080808!important}
+.promotion-card{background:#101010!important;border-color:#333!important}
+.promotion-heading,.promotion-username,.promotion-start,.comment-author,.comment-status{color:#bdbdbd!important}
+.promotion-avatar{border-color:#bdbdbd!important}
+.promotion-divider,.promotion-cta{border-color:#292929!important}
+.promotion-start{border-color:#777!important}
+.bottom-nav{border-top-color:#292929!important;background:rgba(7,7,7,.96)!important}
+.bottom-nav.sae-capsule-nav .nav-create-btn{border-color:#888!important;background:#111!important;color:#bdbdbd!important;box-shadow:none!important}
+.bottom-nav.sae-capsule-nav .nav-item.active{color:#fff!important}
+.bottom-nav.sae-capsule-nav .nav-item.active .sae-nav-icon{stroke:#fff!important}
+.comment-panel{border-color:#333!important}
+.comment-handle{background:#888!important}
+.comment-send{background:#bdbdbd!important;color:#080808!important}
+.comment-delete{border-color:#444!important;background:#171717!important;color:#ccc!important}
+.video-upload-heading{color:#eee!important}
+.video-upload-heading button{color:#fff!important}
+#videoPromotionOverlay .promotion-card,#videoPromotionOverlay .promotion-card-compact{border-color:#777!important}
+#videoPromotionOverlay .promotion-follow{background:#bdbdbd!important;color:#080808!important}
+#videoPromotionOverlay .promotion-heading,#videoPromotionOverlay .promotion-username{color:#ddd!important}
+/* Logo tetap emas sesuai identitas SHARE POST. */
+.logo .plane{color:#ffc400!important;-webkit-text-fill-color:#ffc400!important}
+.logo .split-letter,.logo .gold{background:linear-gradient(to right,#ffc400 50%,#fff 50%)!important;-webkit-background-clip:text!important;background-clip:text!important;-webkit-text-fill-color:transparent!important;color:transparent!important}
+/* Struktur Reels layar penuh dan scroll-snap tidak diubah. */
+#videoFeed{scroll-snap-type:y mandatory!important}
+#videoFeed>.video-post{scroll-snap-align:start!important;scroll-snap-stop:always!important}
