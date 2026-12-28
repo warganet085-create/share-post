@@ -166,6 +166,8 @@ h1{font-size:23px;margin-bottom:6px}
   font-size:10px;min-width:470px;
 }
 .tx-row.header{color:var(--muted);font-weight:800}
+.tx-idr{display:block;color:var(--muted);font-size:9px;margin-top:4px;white-space:normal}
+.tx-direction{font-weight:800}
 .positive{color:var(--green)}
 .negative{color:var(--red)}
 .modal{
@@ -376,7 +378,7 @@ h1{font-size:23px;margin-bottom:6px}
       </div>
       <div class="summary-line" style="margin-top:9px">
         <span>Total pengeluaran</span>
-        <strong id="totalSpent" style="color:var(--gold)">US$ 0.00</strong>
+        <strong id="totalSpent" style="color:var(--gold)">US$ 0,00000000</strong><span id="totalSpentIdr" class="small" style="display:block;text-align:right;margin-top:3px">Rp0</span>
       </div>
       <p class="small" style="margin-top:9px">
         Statistik berasal dari aktivitas yang dinyatakan valid oleh sistem.
@@ -674,6 +676,7 @@ const money = (value,digits=2) =>
   });
 
 const usd = value => 'US$ ' + money(value,2);
+const usdPrecise = value => 'US$ ' + money(value,8);
 const idr = value => 'Rp' + money(value,0);
 
 const escapeHtml = value =>
@@ -835,9 +838,9 @@ async function loadWallet(){
 
   const balance = Number(data?.balance_usd || 0);
 
-  $('walletBalance').textContent = usd(balance);
+  $('walletBalance').textContent = usdPrecise(balance);
   $('walletIdr').textContent =
-    'Perkiraan setara ' + idr(balance * currentFxRate);
+    'Saldo rupiah: ' + idr(balance * currentFxRate);
 }
 
 /* =====================================
@@ -906,7 +909,8 @@ async function loadCampaigns(){
     $('totalImpressions').textContent = '0';
     $('totalClicks').textContent = '0';
     $('totalCtr').textContent = '0%';
-    $('totalSpent').textContent = usd(0);
+    $('totalSpent').textContent = usdPrecise(0);
+    $('totalSpentIdr').textContent = idr(0);
 
     window.__campaignRows = [];
     return;
@@ -931,7 +935,8 @@ async function loadCampaigns(){
   $('totalCtr').textContent =
     (impressions ? clicks / impressions * 100 : 0).toFixed(2) + '%';
 
-  $('totalSpent').textContent = usd(spent);
+  $('totalSpent').textContent = usdPrecise(spent);
+  $('totalSpentIdr').textContent = idr(spent * currentFxRate);
 
   list.innerHTML = campaigns.map(c => {
     const status = String(c.status || '').toLowerCase();
@@ -955,8 +960,8 @@ async function loadCampaigns(){
         <div class="item-meta">
           <span>${escapeHtml(String(c.campaign_type || '').toUpperCase())}</span>
           <span>Anggaran: ${usd(c.budget_usd)}</span>
-          <span>Terpakai: ${usd(c.spent_usd)}</span>
-          <span>Sisa: ${usd(c.remaining_usd)}</span>
+          <span>Terpakai: ${usdPrecise(c.spent_usd)}</span>
+          <span>Sisa: ${usdPrecise(c.remaining_usd)}</span>
         </div>
 
         <div class="item-meta" style="margin-top:5px">
@@ -1077,9 +1082,14 @@ async function loadTransactions(){
       ${rows.map(r => `
         <div class="tx-row">
           <span>${escapeHtml(r.description || r.transaction_type)}</span>
-          <span>${escapeHtml(r.direction)}</span>
+          <span class="tx-direction ${r.direction === 'credit' ? 'positive' : 'negative'}">
+            ${r.direction === 'credit' ? 'Masuk' : 'Terambil'}
+          </span>
           <strong class="${r.direction === 'credit' ? 'positive' : 'negative'}">
-            ${r.direction === 'credit' ? '+' : '−'}${usd(r.amount_usd)}
+            ${r.direction === 'credit' ? '+' : '−'}${usdPrecise(r.amount_usd)}
+            <small class="tx-idr">
+              ${r.direction === 'credit' ? '+' : '−'}${idr(Number(r.amount_usd || 0) * currentFxRate)}
+            </small>
           </strong>
           <span>${new Date(r.created_at).toLocaleString('id-ID')}</span>
         </div>
