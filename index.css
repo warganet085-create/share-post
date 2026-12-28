@@ -857,14 +857,14 @@ button {
   height: 27px !important;
   display: grid !important;
   place-items: center !important;
-  border: 1.5px solid #ffc400 !important;
+  border: 1.5px solid #bdbdbd !important;
   border-radius: 9px !important;
   background: linear-gradient(145deg, #17130a, #080808) !important;
-  color: #ffc400 !important;
+  color: #bdbdbd !important;
   font-size: 23px !important;
   font-weight: 400 !important;
   line-height: 1 !important;
-  box-shadow: 0 0 7px rgba(255,196,0,.12) !important;
+  box-shadow: 0 0 7px rgba(189,189,189,.12) !important;
 }
 
 .nav-create:active .nav-create-btn {
@@ -1361,7 +1361,7 @@ button {
   margin:12px 0;
   padding:14px;
   background:#101010;
-  border:1px solid rgba(190,190,190,.55);
+  border:1px solid rgba(189,189,189,.55);
   border-radius:15px;
   color:#fff;
 }
@@ -1464,7 +1464,7 @@ button {
 .create-overlay.show,.auth-overlay.show{display:flex}
 .create-panel,.auth-panel{
   width:100%;max-width:600px;max-height:82vh;overflow-y:auto;
-  background:#080808;border:1px solid rgba(190,190,190,.45);
+  background:#080808;border:1px solid rgba(189,189,189,.45);
   border-bottom:0;border-radius:24px 24px 0 0;
   padding:12px 16px 20px;color:#fff;
   animation:slideUp .22s ease
@@ -1616,9 +1616,9 @@ button {
   margin-left:auto !important;
   display:inline-flex !important; align-items:center !important; justify-content:center !important;
   gap:7px !important; min-height:36px !important; padding:0 13px !important;
-  border:1px solid rgba(190,190,190,.78) !important;
+  border:1px solid rgba(189,189,189,.78) !important;
   border-radius:999px !important;
-  background:rgba(190,190,190,.10) !important;
+  background:rgba(189,189,189,.10) !important;
   color:#d0d0d0 !important; font-size:13px !important; line-height:1 !important;
   font-weight:800 !important; letter-spacing:.2px !important;
   box-shadow:0 3px 12px rgba(0,0,0,.38),inset 0 1px 0 rgba(255,255,255,.10) !important;
@@ -1628,9 +1628,9 @@ button {
 /* Atribut hidden harus tetap menyembunyikan tombol pada Story orang lain. */
 .story-viewer-user .story-delete-btn[hidden]{display:none !important;}
 .story-viewer-user .story-delete-btn::before{content:"♲";font-size:15px;color:#d0d0d0}
-.story-viewer-user .story-delete-btn:active{transform:scale(.94) !important;background:rgba(190,190,190,.22) !important}
+.story-viewer-user .story-delete-btn:active{transform:scale(.94) !important;background:rgba(189,189,189,.22) !important}
 .story-viewer-user .story-delete-btn:disabled{opacity:.55 !important;cursor:not-allowed !important}
-@media (hover:hover){.story-viewer-user .story-delete-btn:hover{background:rgba(190,190,190,.20) !important;box-shadow:0 4px 16px rgba(190,190,190,.16) !important}}
+@media (hover:hover){.story-viewer-user .story-delete-btn:hover{background:rgba(189,189,189,.20) !important;box-shadow:0 4px 16px rgba(189,189,189,.16) !important}}
 
 /* KARTU PROMOSI AKUN - TATA LETAK MINIMALIS */
 .promotion-card{
@@ -1685,7 +1685,7 @@ button {
     flex:1 1 0!important;
     height:100%!important;
     align-self:stretch!important;
-    color:#ffc400!important;
+    color:#bdbdbd!important;
   }
 
   .bottom-nav.sae-capsule-nav .nav-create .nav-create-btn{
@@ -1695,10 +1695,10 @@ button {
     min-height:25px!important;
     display:grid!important;
     place-items:center!important;
-    border:1.5px solid #ffc400!important;
+    border:1.5px solid #bdbdbd!important;
     border-radius:8px!important;
     background:#111!important;
-    color:#ffc400!important;
+    color:#bdbdbd!important;
     font-size:21px!important;
     line-height:1!important;
   }
@@ -2203,7 +2203,7 @@ button {
   inset: 0 0 58px;
   display: grid;
   place-items: center;
-  background: radial-gradient(circle at 50% 45%,rgba(190,190,190,.24),transparent 58%);
+  background: radial-gradient(circle at 50% 45%,rgba(189,189,189,.24),transparent 58%);
 }
 .reel-upload-visual span {
   width: 48px;
@@ -2286,15 +2286,15 @@ body *::after {
 
 /* WARNA LOGO SAE ASLI */
 .logo .plane {
-  color: #ffc400 !important;
-  -webkit-text-fill-color: #ffc400 !important;
+  color: #bdbdbd !important;
+  -webkit-text-fill-color: #bdbdbd !important;
 }
 
 .logo .split-letter,
 .logo .gold {
   background: linear-gradient(
     to right,
-    #ffc400 50%,
+    #bdbdbd 50%,
     #ffffff 50%
   ) !important;
   -webkit-background-clip: text !important;
@@ -2309,14 +2309,14 @@ body *::after {
   height: 27px !important;
   display: grid !important;
   place-items: center !important;
-  border: 1.5px solid #ffc400 !important;
+  border: 1.5px solid #bdbdbd !important;
   border-radius: 9px !important;
   background: linear-gradient(145deg, #17130a, #080808) !important;
-  color: #ffc400 !important;
+  color: #bdbdbd !important;
   font-size: 23px !important;
   font-weight: 400 !important;
   line-height: 1 !important;
-  box-shadow: 0 0 7px rgba(255,196,0,.12) !important;
+  box-shadow: 0 0 7px rgba(189,189,189,.12) !important;
 }
 
 .bottom-nav.sae-capsule-nav .nav-create-btn {
@@ -2324,10 +2324,10 @@ body *::after {
   height:29px!important;
   display:grid!important;
   place-items:center!important;
-  border:1.5px solid #ffc400!important;
+  border:1.5px solid #bdbdbd!important;
   border-radius:9px!important;
   background:#111!important;
-  color:#ffc400!important;
+  color:#bdbdbd!important;
 }
 
 .bottom-nav.sae-capsule-nav .nav-create-btn svg {
@@ -2345,4 +2345,469 @@ body *::after {
   outline: none !important;
   box-shadow: none !important;
   border-radius: 50% !important;
+}
+
+/* SAE - STORY MINIMALIS (TEMA NETRAL HITAM/ABU-ABU) */
+.story-section {
+  padding: 8px 0 11px;
+  border-bottom: 1px solid #242424;
+}
+.story-list {
+  gap: 12px;
+  padding: 2px 1px 6px;
+  overscroll-behavior-x: contain;
+  -webkit-overflow-scrolling: touch;
+}
+.story-item {
+  min-width: 60px;
+  max-width: 66px;
+  gap: 5px;
+  padding: 0;
+  outline: none;
+}
+.story-item small {
+  color: #bdbdbd;
+  font-size: 10px;
+  font-weight: 400;
+}
+.story-avatar {
+  width: 56px;
+  height: 56px;
+  padding: 2px;
+  border: 1.5px solid #777;
+  background: #101010;
+}
+.story-item .story-avatar {
+  width: 56px !important;
+  height: 56px !important;
+  min-width: 56px;
+  min-height: 56px;
+  flex: 0 0 56px;
+  padding: 2px;
+}
+.story-add .story-avatar {
+  border: 1px dashed #777;
+  background: #101010;
+}
+.story-plus {
+  color: #fff !important;
+  font-size: 27px;
+  font-weight: 300;
+  line-height: 1;
+}
+.story-item:focus-visible .story-avatar {
+  outline: 1px solid #aaa;
+  outline-offset: 2px;
+}
+
+/* =============================================
+   SAE - TOMBOL LIKE, KOMENTAR, SHARE, SIMPAN SLIM
+   Kotak lebih tipis, teks kecil, tidak terlihat gemuk.
+============================================= */
+.post-card .actions,
+.image-card .actions,
+.video-card .actions {
+  gap: 5px !important;
+  margin-top: 9px !important;
+  padding-top: 8px !important;
+}
+
+.post-card .actions button,
+.image-card .actions button,
+.video-card .actions button {
+  min-height: 29px !important;
+  height: 29px !important;
+  padding: 3px 5px !important;
+  gap: 4px !important;
+  border: 1px solid #292929 !important;
+  border-radius: 7px !important;
+  background: #101010 !important;
+  box-shadow: none !important;
+  font-size: 9px !important;
+  line-height: 1 !important;
+  font-weight: 500 !important;
+}
+
+.post-card .actions button span,
+.image-card .actions button span,
+.video-card .actions button span {
+  font-size: 9px !important;
+  line-height: 1 !important;
+  font-weight: 500 !important;
+  letter-spacing: 0 !important;
+}
+
+.post-card .actions button .action-icon,
+.post-card .actions button svg,
+.image-card .actions button .action-icon,
+.image-card .actions button svg,
+.video-card .actions button .action-icon,
+.video-card .actions button svg {
+  width: 14px !important;
+  height: 14px !important;
+  min-width: 14px !important;
+  min-height: 14px !important;
+  max-width: 14px !important;
+  max-height: 14px !important;
+  flex: 0 0 14px !important;
+  stroke-width: 1.6 !important;
+}
+
+.post-card .actions .save-post-btn .action-icon {
+  width: 14px !important;
+  height: 14px !important;
+}
+
+.post-card .actions button.liked,
+.post-card .actions button.saved,
+.post-card .actions button.active,
+.image-card .actions button.liked,
+.image-card .actions button.saved,
+.video-card .actions button.liked,
+.video-card .actions button.saved {
+  border-color: #444 !important;
+  background: #171717 !important;
+}
+
+@media (max-width: 360px) {
+  .post-card .actions,
+  .image-card .actions,
+  .video-card .actions { gap: 3px !important; }
+  .post-card .actions button,
+  .image-card .actions button,
+  .video-card .actions button {
+    min-height: 27px !important;
+    height: 27px !important;
+    padding: 2px 3px !important;
+    gap: 3px !important;
+  }
+  .post-card .actions button span,
+  .image-card .actions button span,
+  .video-card .actions button span { font-size: 8px !important; }
+}
+
+
+/* =========================================================
+   SAE MEDIA — ULTRA CRISP / 8K-INSPIRED VISUAL FINISH
+   Catatan: ini meningkatkan ketajaman visual, bukan mengubah
+   resolusi fisik layar perangkat menjadi 8K.
+   Lapisan ini hanya mengatur tampilan; tidak menyentuh fungsi.
+========================================================= */
+
+html.sae-ultra-crisp {
+  -webkit-text-size-adjust: 100%;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  font-smooth: always;
+  background: #050505;
+}
+
+.sae-ultra-crisp body,
+.sae-ultra-crisp button,
+.sae-ultra-crisp input,
+.sae-ultra-crisp textarea,
+.sae-ultra-crisp select {
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+.sae-ultra-crisp .app {
+  isolation: isolate;
+  background: #050505;
+}
+
+.sae-ultra-crisp .header {
+  background: rgba(8, 8, 8, .97);
+  border-bottom-color: #202020;
+  box-shadow: 0 4px 18px rgba(0, 0, 0, .18);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+}
+
+.sae-ultra-crisp .feed {
+  padding-top: 7px;
+}
+
+.sae-ultra-crisp .post-card {
+  border: 1px solid #242424;
+  border-radius: 13px;
+  background: linear-gradient(155deg, #121212 0%, #0d0d0d 100%);
+  box-shadow: 0 8px 26px rgba(0, 0, 0, .18);
+}
+
+.sae-ultra-crisp .post-card .avatar,
+.sae-ultra-crisp .story-avatar img,
+.sae-ultra-crisp .comment-avatar {
+  image-rendering: auto;
+  backface-visibility: hidden;
+  transform: translateZ(0);
+}
+
+.sae-ultra-crisp .post-card .post-text {
+  color: #ededed;
+  line-height: 1.62;
+  letter-spacing: .01em;
+}
+
+.sae-ultra-crisp .post-card .post-media {
+  border-radius: 10px;
+  background: #080808;
+  box-shadow: 0 3px 14px rgba(0, 0, 0, .22);
+}
+
+.sae-ultra-crisp .story-section {
+  padding-top: 9px;
+  padding-bottom: 12px;
+  border-bottom-color: #222;
+}
+
+.sae-ultra-crisp .story-heading strong {
+  font-size: 14px;
+  letter-spacing: .12px;
+}
+
+.sae-ultra-crisp .story-heading small {
+  color: #777;
+  letter-spacing: .12px;
+}
+
+.sae-ultra-crisp .story-list {
+  gap: 12px;
+  padding-top: 2px;
+  padding-bottom: 5px;
+}
+
+.sae-ultra-crisp .story-item {
+  gap: 5px;
+}
+
+.sae-ultra-crisp .story-item small {
+  color: #aaa;
+  font-size: 9px;
+  font-weight: 500;
+}
+
+.sae-ultra-crisp .story-item .story-avatar {
+  width: 56px !important;
+  height: 56px !important;
+  min-width: 56px !important;
+  min-height: 56px !important;
+  flex-basis: 56px !important;
+  padding: 2px !important;
+  border: 1px solid #555 !important;
+  background: #111 !important;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, .24);
+}
+
+.sae-ultra-crisp .story-add .story-avatar {
+  border: 1px dashed #666 !important;
+  background: #0d0d0d !important;
+}
+
+.sae-ultra-crisp .story-plus {
+  color: #d0d0d0 !important;
+  font-size: 25px !important;
+  font-weight: 300;
+}
+
+.sae-ultra-crisp .post-card .actions {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 4px !important;
+  margin-top: 8px !important;
+  padding-top: 8px !important;
+  border-top: 1px solid #242424;
+}
+
+.sae-ultra-crisp .post-card .actions button,
+.sae-ultra-crisp .image-card .actions button,
+.sae-ultra-crisp .video-card .actions button {
+  flex: 1 1 0;
+  min-width: 0;
+  min-height: 28px !important;
+  height: 28px !important;
+  padding: 2px 3px !important;
+  gap: 4px !important;
+  border: 1px solid #292929 !important;
+  border-radius: 6px !important;
+  background: #101010 !important;
+  color: #bdbdbd !important;
+  box-shadow: none !important;
+  font-size: 9px !important;
+  font-weight: 500 !important;
+  line-height: 1 !important;
+}
+
+.sae-ultra-crisp .post-card .actions button span,
+.sae-ultra-crisp .image-card .actions button span,
+.sae-ultra-crisp .video-card .actions button span {
+  color: #bdbdbd !important;
+  font-size: 9px !important;
+  font-weight: 500 !important;
+  letter-spacing: 0 !important;
+  line-height: 1 !important;
+}
+
+.sae-ultra-crisp .post-card .actions button .action-icon,
+.sae-ultra-crisp .post-card .actions button svg,
+.sae-ultra-crisp .image-card .actions button .action-icon,
+.sae-ultra-crisp .image-card .actions button svg,
+.sae-ultra-crisp .video-card .actions button .action-icon,
+.sae-ultra-crisp .video-card .actions button svg {
+  width: 14px !important;
+  height: 14px !important;
+  min-width: 14px !important;
+  min-height: 14px !important;
+  flex: 0 0 14px !important;
+  stroke-width: 1.55 !important;
+}
+
+.sae-ultra-crisp .post-card .actions button.liked,
+.sae-ultra-crisp .post-card .actions button.saved,
+.sae-ultra-crisp .image-card .actions button.liked,
+.sae-ultra-crisp .image-card .actions button.saved,
+.sae-ultra-crisp .video-card .actions button.liked,
+.sae-ultra-crisp .video-card .actions button.saved {
+  border-color: #555 !important;
+  background: #1a1a1a !important;
+}
+
+.sae-ultra-crisp .bottom-nav {
+  border-top: 1px solid #292929;
+  background: rgba(7, 7, 7, .97);
+  box-shadow: 0 -5px 22px rgba(0, 0, 0, .22);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+}
+
+.sae-ultra-crisp .nav-item,
+.sae-ultra-crisp .nav-create {
+  -webkit-tap-highlight-color: transparent;
+}
+
+.sae-ultra-crisp .nav-item.active {
+  color: #e0e0e0;
+}
+
+.sae-ultra-crisp .nav-create-btn,
+.sae-ultra-crisp .bottom-nav.sae-capsule-nav .nav-create-btn {
+  border-color: #777 !important;
+  background: #111 !important;
+  color: #ddd !important;
+  box-shadow: none !important;
+}
+
+.sae-ultra-crisp .comment-panel,
+.sae-ultra-crisp .create-panel,
+.sae-ultra-crisp .auth-panel,
+.sae-ultra-crisp .story-picker-panel,
+.sae-ultra-crisp .feature-modal-content {
+  border-color: #303030 !important;
+  background: #0b0b0b;
+  box-shadow: 0 -8px 32px rgba(0, 0, 0, .28);
+}
+
+.sae-ultra-crisp .comment-handle,
+.sae-ultra-crisp .create-handle {
+  background: #777 !important;
+}
+
+.sae-ultra-crisp .comment-bubble {
+  background: #1a1a1a;
+}
+
+.sae-ultra-crisp .comment-form input,
+.sae-ultra-crisp #user-search-input,
+.sae-ultra-crisp .auth-panel input,
+.sae-ultra-crisp .post-editor textarea {
+  border-color: #333;
+  background: #121212;
+}
+
+.sae-ultra-crisp .comment-send,
+.sae-ultra-crisp .create-main-btn,
+.sae-ultra-crisp .promotion-follow {
+  background: #d0d0d0 !important;
+  color: #090909 !important;
+}
+
+.sae-ultra-crisp .create-option {
+  border-color: #303030 !important;
+  background: #111 !important;
+}
+
+.sae-ultra-crisp .create-option.selected {
+  border-color: #777 !important;
+  background: #191919 !important;
+}
+
+.sae-ultra-crisp .promotion-card {
+  border-color: #292929 !important;
+  background: linear-gradient(155deg, #121212, #0c0c0c) !important;
+  box-shadow: 0 7px 22px rgba(0, 0, 0, .16);
+}
+
+.sae-ultra-crisp .promotion-avatar {
+  border-color: #777 !important;
+}
+
+.sae-ultra-crisp .promotion-heading,
+.sae-ultra-crisp .promotion-username,
+.sae-ultra-crisp .promotion-cta-text {
+  color: #aaa !important;
+}
+
+.sae-ultra-crisp .promotion-start {
+  border-color: #777 !important;
+  color: #ddd !important;
+}
+
+.sae-ultra-crisp .post-category {
+  border-color: #3a3a3a !important;
+  background: #151515 !important;
+  color: #c8c8c8 !important;
+}
+
+.sae-ultra-crisp button:focus-visible,
+.sae-ultra-crisp a:focus-visible,
+.sae-ultra-crisp input:focus-visible,
+.sae-ultra-crisp textarea:focus-visible,
+.sae-ultra-crisp select:focus-visible {
+  outline: 1px solid #999;
+  outline-offset: 2px;
+}
+
+@media (min-width: 700px) {
+  .sae-ultra-crisp .app {
+    max-width: 680px;
+    border-right: 1px solid #1b1b1b;
+    border-left: 1px solid #1b1b1b;
+  }
+
+  .sae-ultra-crisp .bottom-nav {
+    max-width: 680px;
+  }
+}
+
+@media (max-width: 360px) {
+  .sae-ultra-crisp .post-card .actions {
+    gap: 3px !important;
+  }
+
+  .sae-ultra-crisp .post-card .actions button,
+  .sae-ultra-crisp .image-card .actions button,
+  .sae-ultra-crisp .video-card .actions button {
+    min-height: 26px !important;
+    height: 26px !important;
+    padding: 2px !important;
+    gap: 3px !important;
+  }
+
+  .sae-ultra-crisp .post-card .actions button span,
+  .sae-ultra-crisp .image-card .actions button span,
+  .sae-ultra-crisp .video-card .actions button span {
+    font-size: 8px !important;
+  }
 }
