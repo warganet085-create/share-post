@@ -1388,18 +1388,6 @@ main.feed{background:transparent!important}
 }
 </style>
 
-
-  <style id="sae-profile-menu-layout-fix">
-    #profileMenu.profile-menu { display:flex!important; flex-direction:column!important; align-items:stretch!important; width:100%!important; max-width:100%!important; padding:4px 10px!important; overflow:hidden!important; box-sizing:border-box!important; }
-    #profileMenu.profile-menu[hidden] { display:none!important; }
-    #profileMenu .profile-menu-item { appearance:none!important; -webkit-appearance:none!important; display:flex!important; flex:0 0 auto!important; align-items:center!important; justify-content:flex-start!important; gap:12px!important; width:100%!important; min-width:0!important; min-height:48px!important; height:auto!important; margin:0!important; padding:7px 4px!important; border:0!important; border-bottom:1px solid #242424!important; border-radius:0!important; background:transparent!important; color:#dedede!important; text-align:left!important; font:inherit!important; font-size:12px!important; line-height:1.35!important; box-shadow:none!important; white-space:normal!important; }
-    #profileMenu .profile-menu-item:last-child { border-bottom:0!important; }
-    #profileMenu .menu-icon { display:inline-flex!important; flex:0 0 30px!important; align-items:center!important; justify-content:center!important; width:30px!important; height:30px!important; min-width:30px!important; margin:0!important; border:1px solid #333!important; border-radius:8px!important; background:#1a1a1a!important; color:#bdbdbd!important; font-size:16px!important; line-height:1!important; }
-    #profileMenu .menu-icon svg { display:block!important; width:17px!important; height:17px!important; fill:none!important; stroke:currentColor!important; stroke-width:1.8!important; }
-    #profileMenu .menu-label { display:block!important; flex:1 1 auto!important; min-width:0!important; margin:0!important; color:#dedede!important; font-size:12px!important; text-align:left!important; overflow-wrap:anywhere!important; }
-    #profileMenu .menu-arrow { display:block!important; flex:0 0 auto!important; margin-left:auto!important; color:#777!important; font-size:19px!important; line-height:1!important; }
-  </style>
-
 </head>
 
 <body>
@@ -2640,16 +2628,14 @@ async function openSavedPosts() {
 
     const postMap = new Map((posts || []).map(post => [post.id, post]));
 
-    for (const item of saved) {
-      const post = postMap.get(item.post_id);
-      if (!post) continue;
-
+    const savedEntries = saved
+      .map(item => ({ item, post: postMap.get(item.post_id) }))
+      .filter(entry => !!entry.post);
+    const savedCards = await Promise.all(savedEntries.map(async ({ item, post }) => {
       const type = post.media_type === "image" ? "image" :
         post.media_type === "video" ? "video" : "post";
-
       const wrapper = document.createElement("div");
       wrapper.className = "saved-post-item";
-
       wrapper.appendChild(await createProfilePost(post, type));
 
       const removeButton = document.createElement("button");
@@ -2659,10 +2645,12 @@ async function openSavedPosts() {
       removeButton.addEventListener("click", () => {
         removeSavedPost(item.post_id, wrapper, removeButton);
       });
-
       wrapper.appendChild(removeButton);
-      list.appendChild(wrapper);
-    }
+      return wrapper;
+    }));
+    const savedFragment = document.createDocumentFragment();
+    savedCards.forEach(wrapper => savedFragment.appendChild(wrapper));
+    list.appendChild(savedFragment);
 
     if (!list.children.length) {
       list.textContent = "Postingan tersimpan tidak ditemukan.";
@@ -3306,19 +3294,38 @@ async function loadUserPosts() {
   // Setiap kartu dibuat dengan isolasi error. Satu kartu yang bermasalah
   // tidak menghentikan kartu lain atau tab media lainnya.
   const renderGroup = async (items, container, type, emptyTitle, emptyText, emptyIcon) => {
-    let rendered = 0;
+    // Siapkan kartu secara paralel dengan batas 4 kartu sekaligus agar
+    // tampilan tidak muncul satu per satu dan permintaan database tetap terkendali.
+    const cards = new Array(items.length).fill(null);
+    let nextIndex = 0;
+    const workerCount = Math.min(4, items.length);
 
-    for (const post of items) {
-      try {
-        const card = await createProfilePost(post, type);
-        if (card) {
-          container.appendChild(card);
-          rendered++;
+    const worker = async () => {
+      while (true) {
+        const index = nextIndex++;
+        if (index >= items.length) return;
+
+        const post = items[index];
+        try {
+          cards[index] = await createProfilePost(post, type);
+        } catch (error) {
+          console.error(`Gagal membuat kartu ${type} ${post.id}:`, error);
         }
-      } catch (error) {
-        console.error(`Gagal membuat kartu ${type} ${post.id}:`, error);
+      }
+    };
+
+    await Promise.all(Array.from({ length: workerCount }, () => worker()));
+
+    // Masukkan seluruh kartu setelah siap, tetap mengikuti urutan postingan.
+    const fragment = document.createDocumentFragment();
+    let rendered = 0;
+    for (const card of cards) {
+      if (card) {
+        fragment.appendChild(card);
+        rendered++;
       }
     }
+    if (rendered) container.appendChild(fragment);
 
     if (rendered === 0) {
       showProfileEmpty(
