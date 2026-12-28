@@ -3524,3 +3524,47 @@ button {
 #profileDetailsPanel .profile-detail-row:has(#profileUsernameDetails) {
   display: none !important;
 }
+
+
+
+/* =====================================
+   FIX TAMPILAN PROFIL DI HOSTING
+   ===================================== */
+
+/* Ikon Like, Komentar, dan Share */
+.profile-post-card .actions .action-btn .action-icon {
+  display: inline-block !important;
+  width: 15px !important;
+  height: 15px !important;
+  min-width: 15px !important;
+  max-width: 15px !important;
+  flex: 0 0 15px !important;
+  vertical-align: middle !important;
+}
+
+/* Tombol interaksi postingan */
+.profile-post-card .actions .action-btn {
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  gap: 4px !important;
+  min-width: 0 !important;
+  font-size: 10px !important;
+  white-space: nowrap !important;
+}
+
+/* Ikon navigasi bawah */
+.bottom-nav.sae-capsule-nav .sae-nav-icon {
+  display: block !important;
+  width: 21px !important;
+  height: 21px !important;
+  min-width: 21px !important;
+  max-width: 21px !important;
+  flex: 0 0 21px !important;
+}
+
+/* Ukuran tulisan navigasi */
+.bottom-nav.sae-capsule-nav .nav-item small {
+  font-size: 9px !important;
+  line-height: 1.1 !important;
+}
