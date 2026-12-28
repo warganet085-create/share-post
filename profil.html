@@ -1087,11 +1087,305 @@
     }
   </style>
 
-<style id="sae-profile-menu-background-only">
-  /* Hanya latar kotak menu dari Dana Anda sampai Logout. */
-  .profile-menu {
-    background-color: #080808 !important;
+<style id="sae-profile-index-unified-8k">
+/* SAE PROFILE — satu konsep dengan index.html: hitam, abu-abu metalik, minimalis */
+:root{
+  --sae-accent:#bdbdbd;
+  --sae-accent-soft:rgba(189,189,189,.16);
+  --sae-panel:#101010;
+  --sae-panel-2:#151515;
+  --sae-line:#242424;
+  --sae-muted:#999;
+}
+html,body{
+  background:#080808!important;
+  color:#f5f5f5!important;
+  -webkit-font-smoothing:antialiased;
+  text-rendering:optimizeLegibility;
+}
+body{overflow-x:hidden!important}
+.app{background:transparent!important}
+main.feed{background:transparent!important}
+
+/* Kartu profil utama */
+.sae-profile-card{
+  width:calc(100% - 24px)!important;
+  max-width:430px!important;
+  margin:12px auto 15px!important;
+  padding:12px 13px 16px!important;
+  border:1px solid #242424!important;
+  border-radius:16px!important;
+  background:#101010!important;
+  box-shadow:0 3px 12px rgba(0,0,0,.2)!important;
+  box-sizing:border-box!important;
+}
+.sae-profile-topbar{
+  height:32px!important;
+  margin:0 0 5px!important;
+}
+.sae-profile-back,.sae-profile-more{
+  width:32px!important;height:32px!important;
+  border:1px solid #292929!important;
+  border-radius:50%!important;
+  background:#151515!important;
+  color:#c5c5c5!important;
+  font-size:21px!important;
+}
+.sae-profile-topline{
+  width:56px!important;height:3px!important;
+  border-radius:10px!important;background:#3a3a3a!important;
+}
+.sae-profile-hero{
+  max-width:310px!important;
+  grid-template-columns:minmax(48px,1fr) 104px minmax(48px,1fr)!important;
+  gap:9px!important;
+  margin:8px auto 10px!important;
+}
+.sae-profile-photo{
+  width:104px!important;height:104px!important;min-width:104px!important;
+  border:1px solid #454545!important;
+  background:#151515!important;
+  box-shadow:0 0 0 3px #151515!important;
+}
+.sae-profile-side-stat{gap:4px!important;padding-bottom:10px!important}
+.sae-profile-side-stat strong{
+  color:#f2f2f2!important;font-size:18px!important;
+  line-height:1.15!important;font-weight:650!important;
+}
+.sae-profile-side-stat span{
+  color:#929292!important;font-size:10px!important;
+  line-height:1.25!important;
+}
+.sae-profile-info{padding:0 5px!important}
+.sae-profile-username{
+  margin:1px auto 0!important;
+  color:#bdbdbd!important;font-size:13px!important;
+  line-height:1.4!important;font-weight:500!important;
+}
+.sae-profile-details-panel{
+  max-width:100%!important;
+  margin:10px auto 0!important;
+  padding:12px!important;
+  border:1px solid #242424!important;
+  border-radius:12px!important;
+  background:#0b0b0b!important;
+  gap:0!important;
+}
+.sae-profile-details-panel #profileName{
+  color:#ededed!important;font-size:14px!important;
+  line-height:1.45!important;font-weight:600!important;
+}
+.sae-profile-details-panel .profile-extra-label,
+.sae-profile-details-panel .profile-website-label{
+  color:#888!important;font-size:11px!important;
+  line-height:1.35!important;font-weight:500!important;
+}
+.sae-profile-details-panel .profile-detail-row,
+.sae-profile-details-panel .profile-extra-item{
+  color:#c7c7c7!important;font-size:12px!important;
+  line-height:1.45!important;
+}
+.sae-profile-details-panel .profile-website{
+  color:#c5c5c5!important;font-size:12px!important;
+  text-decoration-color:#777!important;
+}
+.sae-profile-details-panel #profileBio{
+  color:#b8b8b8!important;font-size:12px!important;
+  line-height:1.55!important;
+}
+.sae-profile-details-toggle{
+  margin:4px auto 0!important;padding:7px 16px 2px!important;
+  color:#888!important;
+}
+.sae-profile-triangle{border-top-color:#bdbdbd!important}
+.sae-profile-toggle-label{font-size:10px!important;color:#777!important}
+
+/* Tombol profil */
+.sae-profile-actions{
+  min-height:38px!important;margin:12px 0 0!important;gap:8px!important;
+}
+.sae-profile-actions #editProfileButton,
+.sae-profile-actions #followProfileButton,
+.sae-profile-actions #messageProfileButton{
+  min-width:105px!important;min-height:36px!important;
+  padding:7px 14px!important;
+  border:1px solid #555!important;border-radius:10px!important;
+  background:#171717!important;color:#e5e5e5!important;
+  font-size:11px!important;font-weight:650!important;
+  letter-spacing:.1px!important;box-shadow:none!important;
+}
+.sae-profile-actions #editProfileButton:active,
+.sae-profile-actions #followProfileButton:active,
+.sae-profile-actions #messageProfileButton:active{
+  background:#252525!important;border-color:#888!important;
+}
+.sae-profile-actions #followProfileButton:not([hidden]),
+.sae-profile-actions #messageProfileButton:not([hidden]){
+  display:inline-flex!important;
+}
+
+/* Menu akun: warna dan tipografi senada index, isi menu tidak diubah */
+.profile-menu{
+  border:1px solid #292929!important;border-radius:13px!important;
+  background:#101010!important;box-shadow:0 8px 24px rgba(0,0,0,.35)!important;
+}
+.profile-menu-item{
+  min-height:44px!important;border-bottom:1px solid #202020!important;
+  background:transparent!important;color:#dedede!important;
+  font-size:12px!important;
+}
+.profile-menu-item:last-child{border-bottom:0!important}
+.profile-menu-item .menu-icon{
+  color:#bdbdbd!important;background:#1a1a1a!important;
+  border:1px solid #333!important;
+}
+.profile-menu-item .menu-icon svg,
+.profile-menu-item .menu-icon svg *{
+  stroke:#bdbdbd!important;
+}
+.profile-menu-item .menu-label{color:#dedede!important;font-size:12px!important}
+.profile-menu-item .menu-arrow{color:#777!important}
+
+/* Tab POST / IMAGE / VIDEO */
+.profile-tabs{
+  display:flex!important;gap:7px!important;
+  width:calc(100% - 24px)!important;max-width:430px!important;
+  margin:0 auto 10px!important;padding:0!important;
+  border:0!important;background:transparent!important;
+}
+.profile-tabs .tab-btn{
+  flex:1!important;min-height:36px!important;
+  padding:8px 10px!important;border:1px solid #292929!important;
+  border-radius:9px!important;background:#111!important;
+  color:#999!important;font-size:10px!important;
+  font-weight:650!important;letter-spacing:.35px!important;
+  box-shadow:none!important;
+}
+.profile-tabs .tab-btn.active{
+  border-color:#777!important;background:#292929!important;
+  color:#ededed!important;
+}
+.tab-content{
+  width:100%!important;max-width:430px!important;
+  margin:0 auto!important;padding:0 12px 12px!important;
+  box-sizing:border-box!important;
+}
+.empty-state{
+  padding:34px 16px!important;margin:0!important;
+  border:1px solid #242424!important;border-radius:14px!important;
+  background:#101010!important;color:#aaa!important;
+  text-align:center!important;
+}
+.empty-state .empty-icon{
+  color:#aaa!important;font-size:25px!important;margin-bottom:9px!important;
+}
+.empty-state strong{
+  color:#e5e5e5!important;font-size:13px!important;font-weight:650!important;
+}
+.empty-state p{
+  margin:6px auto 0!important;color:#888!important;
+  font-size:11px!important;line-height:1.5!important;
+}
+
+/* Modal dan formulir: ukuran teks konsisten, fungsi serta field tetap */
+.feature-modal-content,.edit-modal-content,
+.account-settings-content{
+  border:1px solid #303030!important;border-radius:16px!important;
+  background:#101010!important;color:#eee!important;
+  box-shadow:0 18px 55px rgba(0,0,0,.6)!important;
+}
+.feature-modal-header,.edit-modal-header{
+  border-bottom:1px solid #292929!important;
+}
+.feature-modal-header h3,.edit-modal-header h3{
+  color:#eee!important;font-size:13px!important;letter-spacing:.3px!important;
+}
+.feature-modal-header button,.edit-modal-header button{
+  color:#bbb!important;
+}
+.edit-label,.account-label{
+  color:#aaa!important;font-size:11px!important;
+}
+.edit-input,.account-input{
+  min-height:40px!important;padding:10px 11px!important;
+  border:1px solid #303030!important;border-radius:9px!important;
+  background:#090909!important;color:#eee!important;
+  font-size:12px!important;box-shadow:none!important;
+}
+.edit-input:focus,.account-input:focus{
+  outline:none!important;border-color:#777!important;
+  box-shadow:0 0 0 2px rgba(189,189,189,.09)!important;
+}
+.choose-photo-btn,.save-edit-btn,.account-action-btn{
+  border:1px solid #777!important;border-radius:9px!important;
+  background:#bdbdbd!important;color:#111!important;
+  font-size:11px!important;font-weight:700!important;
+}
+.cancel-edit-btn{
+  border:1px solid #444!important;border-radius:9px!important;
+  background:#171717!important;color:#ccc!important;
+  font-size:11px!important;
+}
+.edit-status,.account-settings-status{font-size:11px!important}
+
+/* Postingan yang tampil di tab profil mengikuti kartu index */
+.profile-post-card{
+  border:1px solid #242424!important;border-radius:14px!important;
+  background:#101010!important;color:#eee!important;
+  box-shadow:0 3px 12px rgba(0,0,0,.2)!important;
+}
+.profile-post-more{
+  border-color:#333!important;background:#090909!important;color:#bbb!important;
+}
+.profile-post-menu{
+  border-color:#292929!important;border-radius:10px!important;
+  background:#101010!important;
+}
+.profile-post-delete{font-size:12px!important}
+
+/* Navigasi bawah tetap dengan gaya yang sama seperti index.html */
+.bottom-nav.sae-capsule-nav{
+  background:#101010!important;border-top:1px solid #242424!important;
+  box-shadow:0 -3px 12px rgba(0,0,0,.28)!important;
+  -webkit-backdrop-filter:none!important;backdrop-filter:none!important;
+}
+.bottom-nav.sae-capsule-nav .nav-item,
+.bottom-nav.sae-capsule-nav .nav-create{color:#bdbdbd!important}
+.bottom-nav.sae-capsule-nav .nav-item.active{
+  background:transparent!important;color:#c5c5c5!important;
+}
+.bottom-nav.sae-capsule-nav .nav-item.active .sae-nav-icon{
+  stroke:#c5c5c5!important;filter:none!important;
+}
+.bottom-nav.sae-capsule-nav .nav-item.active small{
+  color:#c5c5c5!important;font-weight:750!important;
+}
+.bottom-nav.sae-capsule-nav .nav-item small,
+.bottom-nav.sae-capsule-nav .nav-create small{
+  color:#999!important;font-size:9px!important;
+}
+.bottom-nav.sae-capsule-nav .sae-nav-icon{
+  stroke:currentColor!important;
+}
+
+/* Ukuran ponsel */
+@media(max-width:420px){
+  .sae-profile-card{width:calc(100% - 20px)!important;padding:11px 11px 14px!important}
+  .sae-profile-hero{
+    grid-template-columns:minmax(42px,1fr) 98px minmax(42px,1fr)!important;
+    gap:7px!important;
   }
+  .sae-profile-photo{width:98px!important;height:98px!important;min-width:98px!important}
+  .sae-profile-side-stat strong{font-size:17px!important}
+  .sae-profile-side-stat span{font-size:9px!important}
+  .sae-profile-actions{gap:6px!important}
+  .sae-profile-actions #editProfileButton,
+  .sae-profile-actions #followProfileButton,
+  .sae-profile-actions #messageProfileButton{
+    min-width:96px!important;min-height:35px!important;padding:7px 11px!important;
+    font-size:10px!important;
+  }
+}
 </style>
 
 </head>
