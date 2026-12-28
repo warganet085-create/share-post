@@ -60,13 +60,11 @@ html.sae-opening-post body {
 
 <title>SAE MEDIA</title>
 <meta name="description" content="SAE MEDIA - Platform media sosial untuk berbagi dan menemukan konten.">
+<link rel="canonical" href="https://saemedia.web.id/">
 
 <link rel="stylesheet" href="index.css">
 
-<script
-  src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"
-  onerror="this.onerror=null;this.src='https://unpkg.com/@supabase/supabase-js@2';">
-</script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-messaging-compat.js"></script>
 <script src="follow.js?v=20261219-2"></script>
@@ -1468,36 +1466,6 @@ followManager.bind(followButton, profile.id, referralCode);
 }
 
   
-/* PENYIMPANAN AUTH SAE YANG AMAN */
-const saeAuthStorage = (() => {
-  function testStorage(storage) {
-    const key = "__sae_storage_test__";
-    storage.setItem(key, "1");
-    storage.removeItem(key);
-    return storage;
-  }
-
-  try {
-    return testStorage(window.localStorage);
-  } catch (e) {
-    console.warn("localStorage tidak tersedia.");
-  }
-
-  try {
-    return testStorage(window.sessionStorage);
-  } catch (e) {
-    console.warn("sessionStorage tidak tersedia.");
-  }
-
-  const memory = new Map();
-
-  return {
-    getItem: (key) => memory.has(key) ? memory.get(key) : null,
-    setItem: (key, value) => memory.set(key, value),
-    removeItem: (key) => memory.delete(key)
-  };
-})();
-
 /* INISIALISASI SUPABASE */
 async function initSupabase() {
   if (!window.supabase) {
@@ -1519,7 +1487,7 @@ async function initSupabase() {
       persistSession: true,
       autoRefreshToken: true,
       detectSessionInUrl: true,
-      storage: saeAuthStorage,
+      storage: window.localStorage,
       storageKey: "sb-pjkekzxdmybjasevwwpn-auth-token"
     }
   }
