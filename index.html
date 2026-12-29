@@ -54,7 +54,7 @@
 
 <style id="sae-post-opening-visibility">
 html.sae-opening-post body {
-  visibility: visible !important;
+  visibility: hidden !important;
 }
 </style>
 
@@ -1373,9 +1373,11 @@ async function refreshNotificationBadge() {
   }
 }
 
-/* BADGE PESAN PRIBADI: hitung pesan masuk yang belum dibaca. */
+/* BADGE PESAN PRIBADI: pemeriksaan aman dan terjadwal. */
 let privateMessageChannel = null;
 let privateMessageBadgeTimer = null;
+let privateMessageRefreshPromise = null;
+let privateMessageRefreshTimeout = null;
 
 async function refreshMessageBadge() {
   const badge = document.getElementById("messageBadge");
@@ -1388,23 +1390,52 @@ async function refreshMessageBadge() {
     return;
   }
 
-  try {
-    const { count, error } = await supabaseClient
-      .from("sae_private_messages")
-      .select("id", { count: "exact", head: true })
-      .eq("recipient_id", currentUser.id)
-      .is("read_at", null)
-      // Pesan lama yang recipient_hidden-nya NULL juga tetap dihitung.
-      .or("recipient_hidden.is.null,recipient_hidden.eq.false");
+  // Hindari permintaan bersamaan ketika refresh dipicu beberapa sumber.
+  if (privateMessageRefreshPromise) return privateMessageRefreshPromise;
 
-    if (error) throw error;
-    window.setMessageUnreadCount(count || 0);
-  } catch (error) {
-    console.error("Gagal memuat jumlah pesan belum dibaca:", error);
-  }
+  const userId = currentUser.id;
+  privateMessageRefreshPromise = (async () => {
+    try {
+      // Pastikan sesi masih aktif dan cocok dengan akun yang sedang tampil.
+      const { data, error: sessionError } = await supabaseClient.auth.getSession();
+      if (sessionError) throw sessionError;
+
+      const session = data?.session;
+      if (!session?.user || session.user.id !== userId) {
+        if (currentUser?.id === userId) window.setMessageUnreadCount(0);
+        return;
+      }
+
+      const { count, error } = await supabaseClient
+        .from("sae_private_messages")
+        .select("id", { count: "exact", head: true })
+        .eq("recipient_id", userId)
+        .is("read_at", null)
+        .or("recipient_hidden.is.null,recipient_hidden.eq.false");
+
+      if (error) throw error;
+      // Jangan menerapkan hasil lama ke akun yang baru saja berganti.
+      if (currentUser?.id !== userId) return;
+      window.setMessageUnreadCount(count || 0);
+    } catch (error) {
+      console.error("Gagal memuat jumlah pesan belum dibaca:", error);
+    } finally {
+      privateMessageRefreshPromise = null;
+    }
+  })();
+
+  return privateMessageRefreshPromise;
 }
 
-/* Realtime pesan masuk: badge akun penerima berubah tanpa perlu refresh. */
+// Satukan pemicu Realtime, focus, dan kembali ke tab agar tidak membanjiri API.
+function scheduleMessageBadgeRefresh(delay = 1200) {
+  clearTimeout(privateMessageRefreshTimeout);
+  privateMessageRefreshTimeout = setTimeout(() => {
+    if (!document.hidden && currentUser) void refreshMessageBadge();
+  }, delay);
+}
+
+/* Realtime pesan masuk: badge berubah tanpa menunggu pemeriksaan berkala. */
 async function subscribeToPrivateMessages() {
   if (!supabaseClient) return;
 
@@ -1413,28 +1444,28 @@ async function subscribeToPrivateMessages() {
     privateMessageChannel = null;
   }
 
+  if (privateMessageBadgeTimer) {
+    clearInterval(privateMessageBadgeTimer);
+    privateMessageBadgeTimer = null;
+  }
+  clearTimeout(privateMessageRefreshTimeout);
+
   if (!currentUser) {
-    if (privateMessageBadgeTimer) {
-      clearInterval(privateMessageBadgeTimer);
-      privateMessageBadgeTimer = null;
-    }
-    await refreshMessageBadge();
+    window.setMessageUnreadCount(0);
     return;
   }
 
   const userId = currentUser.id;
+  // Satu pemeriksaan awal; tidak perlu memanggil refresh terpisah di luar fungsi ini.
   await refreshMessageBadge();
+  if (!currentUser || currentUser.id !== userId) return;
 
-  // Cadangan jika Realtime Supabase terlambat atau belum tersambung.
-  // Hanya menghitung pesan belum dibaca saat halaman Post terbuka.
-  if (privateMessageBadgeTimer) {
-    clearInterval(privateMessageBadgeTimer);
-  }
+  // Pemeriksaan cadangan hanya sekali setiap 60 detik ketika halaman terlihat.
   privateMessageBadgeTimer = setInterval(() => {
-    if (!document.hidden && currentUser && currentUser.id === userId) {
+    if (!document.hidden && currentUser?.id === userId) {
       void refreshMessageBadge();
     }
-  }, 15000);
+  }, 60000);
 
   privateMessageChannel = supabaseClient
     .channel("sae-private-message-badge-" + userId)
@@ -1446,19 +1477,15 @@ async function subscribeToPrivateMessages() {
         table: "sae_private_messages",
         filter: "recipient_id=eq." + userId
       },
-      () => {
-        void refreshMessageBadge();
-      }
+      () => scheduleMessageBadgeRefresh(1200)
     )
     .subscribe();
 }
 
-/* Perbarui angka setelah kembali dari halaman pesan atau aplikasi latar belakang. */
-window.addEventListener("focus", () => {
-  void refreshMessageBadge();
-});
+/* Periksa kembali secara tertunda ketika pengguna kembali ke aplikasi. */
+window.addEventListener("focus", () => scheduleMessageBadgeRefresh(1500));
 document.addEventListener("visibilitychange", () => {
-  if (!document.hidden) void refreshMessageBadge();
+  if (!document.hidden) scheduleMessageBadgeRefresh(1500);
 });
 
 /* REALTIME NOTIFIKASI */
@@ -2072,7 +2099,6 @@ updateAccountButton();
 // Keduanya berjalan di latar belakang setelah sesi akun tersedia.
 void refreshNotificationBadge();
 void subscribeToNotifications();
-void refreshMessageBadge();
 void subscribeToPrivateMessages();
 
 supabaseClient.auth.onAuthStateChange((event, session) => {
@@ -2107,8 +2133,6 @@ supabaseClient.auth.onAuthStateChange((event, session) => {
   updateAccountButton();
 
   setTimeout(async () => {
-    // Refresh pesan dilakukan lebih awal agar badge akun penerima segera sinkron.
-    void refreshMessageBadge();
     await refreshAllLikeStates();
     await refreshAllSavedStates();
     await refreshAllFollowStates();
