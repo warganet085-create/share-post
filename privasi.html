@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="id">
 <head>
@@ -30,29 +29,103 @@
     }
 
     .privacy-intro {
-      margin: 15px 0 22px;
+      position: relative;
+      margin: 16px 0 26px;
+      padding: 21px 18px 18px;
+      background: linear-gradient(145deg, #17140a 0%, #101010 48%, #0b0b0b 100%);
+      border: 1px solid #55430d;
+      border-radius: 16px;
+      overflow: hidden;
+      box-shadow: 0 8px 24px rgba(0,0,0,.22);
+    }
+
+    .privacy-intro::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 18px;
+      width: 54px;
+      height: 3px;
+      background: #ffc400;
+      border-radius: 0 0 5px 5px;
     }
 
     .privacy-intro h2 {
-      font-size: 21px;
-      margin-bottom: 7px;
+      color: #ffc400;
+      font-size: 20px;
+      line-height: 1.3;
+      letter-spacing: .7px;
+      margin: 3px 0 11px;
     }
 
-    .privacy-intro p {
-      color: #999;
+    .privacy-intro > p:first-of-type {
+      color: #c2c2c2;
       font-size: 13px;
+      line-height: 1.75;
+      margin: 0;
+    }
+
+    .privacy-intro .policy-note {
+      display: flex;
+      align-items: flex-start;
+      gap: 11px;
+      margin-top: 17px;
+      padding: 13px 12px;
+      background: rgba(255,196,0,.07);
+      border: 1px solid rgba(255,196,0,.2);
+      border-radius: 11px;
+    }
+
+    .privacy-intro .policy-note-icon {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 31px;
+      height: 31px;
+      min-width: 31px;
+      color: #ffc400;
+      background: rgba(255,196,0,.12);
+      border-radius: 9px;
+      font-size: 14px;
+    }
+
+    .privacy-intro .policy-note strong {
+      display: block;
+      color: #ffc400;
+      font-size: 11px;
+      letter-spacing: .8px;
+      margin: 1px 0 5px;
+    }
+
+    .privacy-intro .policy-note p {
+      color: #aaa;
+      font-size: 12px;
+      line-height: 1.6;
+      margin: 0;
     }
 
     .privacy-section {
-      margin-top: 24px;
+      margin-top: 25px;
     }
 
     .privacy-heading {
+      display: flex;
+      align-items: center;
+      gap: 9px;
       color: #ffc400;
       font-size: 12px;
       letter-spacing: 1px;
       font-weight: bold;
       margin-bottom: 12px;
+    }
+
+    .privacy-heading::before {
+      content: "";
+      display: inline-block;
+      width: 3px;
+      height: 15px;
+      background: #ffc400;
+      border-radius: 3px;
     }
 
     .privacy-card {
@@ -285,6 +358,15 @@
     </div>
 
     <div class="header-icons privacy-top">
+      <a href="profil.html" title="Kembali ke Profil"
+         aria-label="Kembali ke Profil"
+         style="display:flex;align-items:center;justify-content:center;
+                width:36px;height:36px;min-width:36px;
+                border:1px solid #333;border-radius:50%;
+                background:#151515;color:#ffc400;text-decoration:none;
+                font-size:18px;">
+        <i class="fas fa-arrow-left"></i>
+      </a>
       <span class="header-label">Privasi</span>
 
       <button onclick="loadPrivacy()" title="Refresh">
@@ -296,21 +378,28 @@
 
   <main class="feed privacy-content">
 
-    <div class="privacy-intro">
+    <section class="privacy-intro">
       <h2>PRIVASI DAN KEAMANAN</h2>
 
       <p>
-        SAE menghargai privasi dan keamanan setiap pengguna.
-        Kami berkomitmen menjaga informasi akun dan data pribadi
-        yang digunakan saat kamu memakai layanan SAE.
+        SAE menghargai privasi dan keamanan setiap pengguna. Kami berkomitmen
+        menjaga informasi akun dan data pribadi yang digunakan saat kamu
+        memakai layanan SAE.
       </p>
 
-      <p style="margin-top:12px;">
-        <strong style="color:#ffc400;">KEBIJAKAN PRIVASI</strong><br>
-        Dengan menggunakan SAE, kamu menyetujui pengelolaan
-        data sesuai kebijakan privasi yang berlaku.
-      </p>
-    </div>
+      <div class="policy-note">
+        <div class="policy-note-icon">
+          <i class="fas fa-shield-halved"></i>
+        </div>
+        <div>
+          <strong>KEBIJAKAN PRIVASI</strong>
+          <p>
+            Dengan menggunakan SAE, kamu menyetujui pengelolaan data
+            sesuai kebijakan privasi yang berlaku.
+          </p>
+        </div>
+      </div>
+    </section>
 
     <!-- KEBIJAKAN PRIVASI -->
 
@@ -326,49 +415,121 @@
 
           <p><strong>1. Informasi yang Dikumpulkan</strong></p>
           <p>
-            SAE dapat mengelola informasi akun seperti email,
-            identitas pengguna, foto profil, postingan, komentar,
-            dan aktivitas penggunaan layanan.
+            SAE dapat memproses informasi yang diperlukan untuk menyediakan layanan,
+            termasuk email, identitas akun, nama pengguna, foto profil, informasi
+            profil, postingan, foto, video, komentar, pesan, serta data aktivitas
+            ketika kamu menggunakan fitur SAE. Data yang diproses bergantung pada
+            fitur yang kamu gunakan dan informasi yang kamu pilih untuk diberikan.
           </p>
 
           <p><strong>2. Penggunaan Informasi</strong></p>
           <p>
-            Informasi digunakan untuk menjalankan layanan,
-            mengelola akun, menampilkan konten, menjaga keamanan,
-            serta membantu mencegah penyalahgunaan.
+            Informasi digunakan untuk membuat dan mengelola akun, menjalankan fitur
+            platform, menampilkan konten sesuai pengaturan yang tersedia, mengirim
+            pemberitahuan, menyediakan statistik, menangani permintaan pengguna,
+            menjaga keamanan, mencegah penipuan atau penyalahgunaan, serta memenuhi
+            kewajiban hukum yang berlaku. SAE tidak seharusnya menggunakan data
+            pribadi untuk tujuan yang tidak sesuai dengan tujuan tersebut tanpa
+            dasar pemrosesan yang sah.
           </p>
 
-          <p><strong>3. Konten Pengguna</strong></p>
+          <p><strong>3. Foto Profil, Informasi Akun, dan Konten</strong></p>
           <p>
-            Foto, video, komentar, dan informasi profil yang
-            kamu bagikan dapat terlihat oleh pengguna lain
-            sesuai pengaturan privasi dan fitur yang tersedia.
+            Foto profil dan informasi akun diproses untuk mengenali serta
+            menampilkan akun. Informasi atau konten yang kamu publikasikan dapat
+            dilihat oleh pengguna lain sesuai pengaturan akun, privasi, dan fitur
+            yang tersedia. Pengaturan akun privat atau visibilitas profil dapat
+            membatasi tampilan melalui fitur SAE, tetapi tidak menjamin bahwa
+            konten yang pernah dibagikan tidak disalin, direkam, atau disebarkan
+            oleh orang lain. Hindari mengunggah informasi yang tidak ingin
+            diketahui publik.
           </p>
 
-          <p><strong>4. Penyimpanan dan Keamanan</strong></p>
+          <p><strong>4. Kerahasiaan Pesan Pribadi</strong></p>
           <p>
-            SAE menggunakan layanan Supabase untuk mendukung
-            autentikasi, database, dan penyimpanan konten.
-            Kami berupaya melindungi informasi pengguna
-            dari akses yang tidak sah.
+            Pesan yang dikirim melalui fitur pesan dimaksudkan untuk diterima oleh
+            akun tujuan dan tidak ditampilkan sebagai postingan publik. Isi pesan
+            diproses agar fitur pesan dapat berfungsi. Akses oleh pengelola atau
+            penyedia layanan dapat terjadi sejauh diperlukan untuk pemeliharaan,
+            dukungan teknis, penanganan laporan, keamanan, atau pemenuhan kewajiban
+            hukum. Karena itu, SAE tidak menyatakan bahwa pesan memiliki enkripsi
+            end-to-end atau bahwa tidak ada pihak berwenang yang secara teknis
+            dapat mengaksesnya, kecuali fitur tersebut telah diterapkan dan
+            diverifikasi.
           </p>
 
-          <p><strong>5. Penghapusan Data</strong></p>
+          <p><strong>5. Data Aktivitas Pengguna</strong></p>
           <p>
-            Pengguna dapat mengajukan penghapusan akun dan data
-            melalui mekanisme penghapusan akun yang disediakan SAE.
+            SAE dapat memproses data aktivitas seperti interaksi dengan fitur,
+            aktivitas akun, penggunaan konten, dan informasi teknis yang diperlukan
+            untuk menjalankan layanan. Data tersebut dapat digunakan untuk
+            menyediakan statistik akun, meningkatkan kinerja dan pengalaman
+            layanan, menjaga keamanan, mendeteksi aktivitas yang tidak wajar,
+            serta mengelola promosi atau iklan apabila fitur tersebut digunakan.
+            Penggunaan data dibatasi sesuai kebutuhan dan tujuan layanan.
           </p>
 
-          <p><strong>6. Perubahan Kebijakan</strong></p>
+          <p><strong>6. Supabase dan Penyedia Layanan Pihak Ketiga</strong></p>
           <p>
-            Kebijakan privasi dapat diperbarui sewaktu-waktu.
-            Perubahan akan ditampilkan melalui halaman ini.
+            SAE menggunakan Supabase untuk mendukung autentikasi, database, dan
+            penyimpanan data atau konten. SAE juga dapat menggunakan penyedia
+            layanan pihak ketiga lain yang diperlukan untuk menjalankan fitur,
+            seperti layanan infrastruktur, pengiriman email, atau notifikasi
+            apabila fitur tersebut diaktifkan. Penyedia tersebut dapat memproses
+            data yang diperlukan untuk memberikan layanannya berdasarkan ketentuan
+            dan pengaturan layanan masing-masing. Ketika menggunakan layanan
+            pihak ketiga, data dapat diproses pada sistem atau lokasi server
+            penyedia tersebut sesuai kebijakan mereka.
           </p>
 
-          <p><strong>7. Kontak</strong></p>
+          <p><strong>7. Keamanan dan Penanganan Insiden</strong></p>
           <p>
-            Untuk pertanyaan mengenai privasi, silakan hubungi
-            pengelola SAE melalui kontak resmi yang akan dicantumkan.
+            SAE berupaya menerapkan langkah perlindungan yang wajar untuk
+            mengurangi risiko akses, perubahan, kehilangan, atau pengungkapan data
+            tanpa izin. Tidak ada sistem elektronik yang dapat dijamin aman
+            sepenuhnya. Jika terjadi insiden keamanan atau dugaan kebocoran data,
+            SAE akan melakukan pemeriksaan, mengambil langkah penanganan dan
+            pemulihan yang diperlukan, serta memberikan pemberitahuan kepada pihak
+            terdampak atau otoritas apabila diwajibkan oleh ketentuan yang berlaku.
+          </p>
+
+          <p><strong>8. Hak dan Permintaan Pengguna</strong></p>
+          <p>
+            Pengguna dapat mengajukan permintaan untuk memperoleh informasi
+            mengenai data pribadinya, memperbarui atau memperbaiki data yang tidak
+            akurat, menarik persetujuan apabila pemrosesan didasarkan pada
+            persetujuan, serta meminta penghapusan data sesuai ketentuan yang
+            berlaku. Permintaan dapat disampaikan melalui fitur atau kontak resmi
+            SAE. SAE dapat meminta verifikasi identitas dan meninjau permintaan
+            sebelum memprosesnya. Sebagian data mungkin tidak dapat langsung
+            dihapus apabila masih diperlukan atau wajib disimpan berdasarkan
+            hukum, keamanan, atau penyelesaian sengketa.
+          </p>
+
+          <p><strong>9. Penghapusan Akun dan Masa Penyimpanan Data</strong></p>
+          <p>
+            Pengguna dapat mengajukan penghapusan akun melalui fitur yang tersedia
+            pada halaman Privasi dan Keamanan. Pengajuan akan diproses melalui
+            prosedur peninjauan SAE; pengiriman pengajuan tidak dengan sendirinya
+            berarti akun dan seluruh data langsung terhapus. Setelah penghapusan
+            disetujui dan dilaksanakan, SAE akan menghapus atau menghilangkan
+            identitas data yang tidak lagi diperlukan, sejauh dapat dilakukan.
+            Data tertentu dapat tetap disimpan untuk jangka waktu yang diperlukan
+            guna memenuhi kewajiban hukum, menangani keamanan dan penyalahgunaan,
+            menyelesaikan transaksi atau sengketa, serta menjaga catatan yang
+            diwajibkan. Salinan cadangan dapat tersimpan sementara sampai siklus
+            penghapusan atau penimpaan cadangan berjalan. Data yang masih disimpan
+            tetap ditangani sesuai tujuan penyimpanannya dan tidak digunakan
+            kembali untuk tujuan yang tidak relevan.
+          </p>
+
+          <p><strong>10. Perubahan Kebijakan dan Kontak</strong></p>
+          <p>
+            Kebijakan ini dapat diperbarui apabila layanan, fitur, atau ketentuan
+            yang berlaku berubah. Versi terbaru akan ditampilkan pada halaman ini.
+            Untuk pertanyaan, permintaan, atau keluhan terkait privasi dan data
+            pribadi, pengguna dapat menghubungi pengelola melalui kanal kontak
+            resmi SAE MEDIA yang tersedia pada layanan.
           </p>
 
         </div>
@@ -672,7 +833,6 @@
             kebijakan penghapusan akun.
           </p>
 
-
 <button
   type="button"
   id="deleteAccountBtn"
@@ -680,7 +840,6 @@
   style="border:1px solid #b58b00; margin-top:8px;">
   AJUKAN PENGHAPUSAN AKUN
 </button>
-
 
         </div>
 
@@ -698,35 +857,6 @@
     </div>
 
   </main>
-
-  <nav class="bottom-nav">
-
-    <a href="index.html" class="nav-item">
-      <span>⌂</span>
-      <small>Beranda</small>
-    </a>
-
-    <a href="foto.html" class="nav-item">
-      <span>▧</span>
-      <small>Foto</small>
-    </a>
-
-    <a href="video.html" class="nav-item">
-      <span>▶</span>
-      <small>Video</small>
-    </a>
-
-    <a href="statistik.html" class="nav-item">
-      <span>▥</span>
-      <small>Statistik</small>
-    </a>
-
-    <a href="profil.html" class="nav-item active">
-      <span>♙</span>
-      <small>Profil</small>
-    </a>
-
-  </nav>
 
 </div>
 
@@ -757,7 +887,6 @@ const db = window.supabase.createClient(
 let currentUser = null;
 let settingsLoaded = false;
 
-
 /* ==================================
    STATUS
 ================================== */
@@ -781,7 +910,6 @@ function hideMessage() {
   document.getElementById("statusMessage")
     .classList.add("hidden");
 }
-
 
 /* ==================================
    AUTHENTICATION
@@ -807,7 +935,6 @@ async function getCurrentUser() {
 
   return user || null;
 }
-
 
 /* ==================================
    LOAD PRIVACY SETTINGS
@@ -908,7 +1035,6 @@ async function loadPrivacy() {
   }
 }
 
-
 /* ==================================
    SAVE PRIVACY SETTINGS
 ================================== */
@@ -996,7 +1122,6 @@ async function savePrivacy() {
   }
 }
 
-
 /* ==================================
    PASSWORD PANEL
 ================================== */
@@ -1006,7 +1131,6 @@ function togglePasswordPanel() {
   document.getElementById("passwordPanel")
     .classList.toggle("hidden");
 }
-
 
 /* ==================================
    CHANGE PASSWORD
@@ -1100,7 +1224,6 @@ async function changePassword() {
     button.textContent = "SIMPAN PASSWORD BARU";
   }
 }
-
 
 /* ==================================
    LOGOUT ALL DEVICES
@@ -1233,8 +1356,6 @@ document.addEventListener("DOMContentLoaded", () => {
     loadDeletionRequest();
   }
 });
-
-
 
 /* ==================================
    AUTO LOAD
