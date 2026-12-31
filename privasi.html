@@ -115,16 +115,14 @@ function setDeletionButton(text, disabled) {
 const DELETION_UNCERTAIN_KEY = "sae_deletion_uncertain";
 
 async function permanentlyDeleteAccount() {
-  if (deletionProcessing || deletionUncertain) return;
+  if (deletionProcessing) return;
 
-  if (!confirm(
-    "PERINGATAN!\n\n" +
-    "Kamu akan menghapus akun SAE secara permanen.\n\n" +
-    "Sisa saldo yang belum diproses dapat hangus. " +
-    "Penghapusan tidak memerlukan persetujuan admin.\n\n" +
-    "Penghapusan tidak dapat dibatalkan setelah berhasil.\n\n" +
-    "Lanjutkan?"
-  )) return;
+  const recoveryCheck = deletionUncertain ||
+    sessionStorage.getItem(DELETION_UNCERTAIN_KEY) === "1";
+  const confirmationText = recoveryCheck
+    ? "STATUS PENGHAPUSAN BELUM TERKONFIRMASI.\n\nSAE akan memeriksa status Auth di server dan melanjutkan recovery hanya jika aman. Proses tidak akan mengulang penghapusan secara membabi buta.\n\nLanjutkan pemeriksaan?"
+    : "PERINGATAN!\n\nKamu akan menghapus akun SAE secara permanen.\n\nSisa saldo yang belum diproses dapat hangus. Penghapusan tidak memerlukan persetujuan admin.\n\nPenghapusan tidak dapat dibatalkan setelah berhasil.\n\nLanjutkan?";
+  if (!confirm(confirmationText)) return;
 
   deletionProcessing = true;
   setDeletionButton("MEMPROSES PENGHAPUSAN...", true);
@@ -196,9 +194,11 @@ async function permanentlyDeleteAccount() {
       throw new Error(detail);
     }
 
-    // Auth sudah dicoba atau hasilnya tidak pasti. Jangan kirim ulang dari browser.
+    // Tombol tetap tersedia untuk memanggil recovery server-side.
+    // Edge Function wajib memeriksa lock dan keberadaan Auth sebelum bertindak.
     deletionUncertain = true;
-    setDeletionButton("PENGHAPUSAN BELUM TERKONFIRMASI", true);
+    sessionStorage.setItem(DELETION_UNCERTAIN_KEY, "1");
+    setDeletionButton("PERIKSA / LANJUTKAN PEMULIHAN", false);
     throw new Error(detail);
 
   } catch (error) {
@@ -206,7 +206,7 @@ async function permanentlyDeleteAccount() {
 
     if (sessionStorage.getItem(DELETION_UNCERTAIN_KEY) === "1") {
       deletionUncertain = true;
-      setDeletionButton("PENGHAPUSAN BELUM TERKONFIRMASI", true);
+      setDeletionButton("PERIKSA / LANJUTKAN PEMULIHAN", false);
     } else {
       deletionUncertain = false;
       setDeletionButton("COBA LAGI HAPUS AKUN", false);
@@ -226,7 +226,7 @@ async function loadDeletionRequest() {
 
   if (sessionStorage.getItem(DELETION_UNCERTAIN_KEY) === "1") {
     deletionUncertain = true;
-    setDeletionButton("PENGHAPUSAN BELUM TERKONFIRMASI", true);
+    setDeletionButton("PERIKSA / LANJUTKAN PEMULIHAN", false);
     return;
   }
 
