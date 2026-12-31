@@ -597,122 +597,101 @@ function setDeletionButton(text, disabled) {
   button.disabled = disabled;
 }
 
+
 async function permanentlyDeleteAccount() {
-  if (deletionProcessing || deletionUncertain) {
-    return;
-  }
+  if (deletionProcessing || deletionUncertain) return;
 
   if (!confirm(
     "PERINGATAN PENGHAPUSAN AKUN!\n\n" +
-    "Akun SAE Media akan dihapus secara permanen.\n\n" +
-    "Saldo yang tersisa tidak menjadi penghalang proses penghapusan dan tidak dijamin dapat dikembalikan.\n\n" +
-    "Tindakan ini tidak dapat dibatalkan setelah berhasil.\n\n" +
-    "Apakah kamu yakin ingin menghapus akun?"
-  )) {
-    return;
-  }
+    "Akun SAE Media akan dihapus permanen.\n" +
+    "Saldo tersisa tidak menghalangi penghapusan dan tidak dijamin dikembalikan.\n\n" +
+    "Apakah kamu yakin?"
+  )) return;
 
   deletionProcessing = true;
+  setDeletionButton("MEMPROSES PENGHAPUSAN...", true);
 
-  setDeletionButton(
-    "MEMPROSES PENGHAPUSAN...",
-    true
-  );
+  let requestSent = false;
 
   try {
-    const {
-      data,
-      error
-    } = await db.auth.getSession();
-
+    const { data, error } = await db.auth.getSession();
     if (error) throw error;
 
-    const accessToken =
-      data?.session?.access_token;
-
+    const accessToken = data?.session?.access_token;
     if (!accessToken) {
-      throw new Error(
-        "Sesi login sudah berakhir. Silakan login kembali."
-      );
+      throw new Error("Sesi login berakhir. Silakan login kembali.");
     }
+
+    requestSent = true;
 
     const response = await fetch(
       `${SUPABASE_URL}/functions/v1/${DELETE_ACCOUNT_FUNCTION}`,
       {
         method: "POST",
-
         headers: {
           "Content-Type": "application/json",
           "Authorization": `Bearer ${accessToken}`,
           "apikey": SUPABASE_ANON_KEY
         },
-
         body: JSON.stringify({})
       }
     );
 
     const rawText = await response.text();
-
-    let result = null;
+    let result;
 
     try {
       result = JSON.parse(rawText);
     } catch {
-      throw new Error(
-        "Respons server tidak dapat dibaca."
-      );
-    }
-
-    console.log(
-      "Status penghapusan:",
-      response.status
-    );
-
-    console.log(
-      "Hasil penghapusan:",
-      result
-    );
-
-    if (!response.ok || result?.success !== true) {
       deletionUncertain = true;
+      throw new Error("Respons server tidak dapat dibaca. Status penghapusan perlu diperiksa.");
+    }
 
-      setDeletionButton(
-        "PENGHAPUSAN BELUM TERKONFIRMASI",
-        true
-      );
+    if (result?.success === true) {
+      setDeletionButton("AKUN BERHASIL DIHAPUS", true);
 
+      if (result.reconciliation_pending === true) {
+        alert(
+          "Akun autentikasi berhasil dihapus. " +
+          "Penyelesaian rekonsiliasi data masih tertunda."
+        );
+      } else {
+        alert("Akun SAE Media berhasil dihapus secara permanen.");
+      }
+
+      await db.auth.signOut({ scope: "local" }).catch(() => {});
+      window.location.replace("index.html");
+      return;
+    }
+
+    // Kegagalan yang dikonfirmasi server sebelum Auth dihapus.
+    if (result?.auth_deletion_attempted === false) {
+      setDeletionButton("COBA LAGI HAPUS AKUN", false);
       throw new Error(
-        result?.error ||
-        result?.detail ||
-        "Server belum mengonfirmasi penghapusan akun."
+        result?.error || "Penghapusan belum dijalankan. Kamu dapat mencoba lagi."
       );
     }
 
-    setDeletionButton(
-      "AKUN BERHASIL DIHAPUS",
-      true
+    // Jika Auth sudah dicoba atau statusnya tidak jelas,
+    // jangan izinkan penghapusan ulang sebelum pemeriksaan.
+    deletionUncertain = true;
+    setDeletionButton("STATUS PENGHAPUSAN PERLU DIPERIKSA", true);
+
+    throw new Error(
+      result?.error ||
+      result?.detail ||
+      "Status penghapusan belum dapat dipastikan."
     );
-
-    alert(
-      "Akun SAE Media berhasil dihapus secara permanen."
-    );
-
-    await db.auth.signOut({
-      scope: "local"
-    }).catch(() => {});
-
-    window.location.replace("index.html");
 
   } catch (error) {
-    console.error(
-      "Penghapusan akun:",
-      error
-    );
+    console.error("Penghapusan akun:", error);
+
+    if (!deletionUncertain) {
+      setDeletionButton("COBA LAGI HAPUS AKUN", false);
+    }
 
     showMessage(
-      "Penghapusan belum terkonfirmasi: " +
-      (error.message || "Kesalahan tidak diketahui.") +
-      " Jangan mencoba menghapus ulang sebelum status diperiksa.",
+      "Penghapusan: " + (error.message || "Terjadi kesalahan."),
       "error"
     );
 
@@ -720,6 +699,7 @@ async function permanentlyDeleteAccount() {
     deletionProcessing = false;
   }
 }
+
 
 document.addEventListener("DOMContentLoaded", () => {
   el("deleteAccountBtn").addEventListener(
