@@ -122,7 +122,23 @@ async function permanentlyDeleteAccount(){
   const response=await fetch(`${SUPABASE_URL}/functions/v1/${DELETE_ACCOUNT_FUNCTION}`,{method:"POST",headers:{"Content-Type":"application/json","Authorization":`Bearer ${data.session.access_token}`,"apikey":SUPABASE_ANON_KEY},body:JSON.stringify({request_id:approvedDeletionRequestId})});
   const rawText=await response.text();let result=null;try{result=JSON.parse(rawText);}catch{console.error("Respons bukan JSON:",rawText);}
   console.log("Status HTTP:",response.status);console.log("Respons penghapusan:",result);
-  if(!response.ok||result?.success!==true){const detail=result?.error||result?.message||result?.code||"Respons backend tidak menyatakan berhasil.";throw new Error(`HTTP ${response.status}: ${String(detail)}`);}
+  if (!response.ok || result?.success !== true) {
+  if (result?.auth_deletion_attempted === false) {
+    setDeletionButton("COBA LAGI HAPUS AKUN", false);
+    throw new Error(result?.detail || result?.error || "Penghapusan belum dijalankan.");
+  }
+
+  if (result?.retryable === true) {
+    setDeletionButton("COBA LAGI HAPUS AKUN", false);
+    sessionStorage.removeItem("sae_deletion_uncertain_" + approvedDeletionRequestId);
+    throw new Error(result?.detail || result?.error || "Penghapusan Auth gagal.");
+  }
+
+  const detail = result?.detail || result?.error || result?.message ||
+    result?.code || "Respons backend tidak menyatakan berhasil.";
+
+  throw new Error(`HTTP ${response.status}: ${String(detail)}`);
+}
   approvedDeletionRequestId=null;setDeletionButton("PENGHAPUSAN AKUN SELESAI",true);alert("Akun SAE berhasil dihapus.");try{await db.auth.signOut({scope:"local"});}catch(error){console.error("Local signout:",error);}window.location.replace("index.html");
  }catch(error){console.error("Penghapusan permanen:",error);deletionUncertain=true;setDeletionButton("PENGHAPUSAN BELUM TERKONFIRMASI",true);showMessage("Penghapusan belum terkonfirmasi. "+error.message+" Jangan mengulangi proses sebelum diperiksa.","error");}finally{deletionProcessing=false;}
 }
