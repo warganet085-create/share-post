@@ -54,7 +54,31 @@
 <div class="privacy-row"><div class="privacy-icon"><i class="fas fa-shield-halved"></i></div><div class="privacy-info"><strong>Status Keamanan</strong><small>Autentikasi akun melalui Supabase.</small></div><span style="color:#60dc8c;font-size:12px"><i class="fas fa-check-circle"></i> Aktif</span></div>
 </div></section>
 <section class="privacy-section"><div class="privacy-heading">INFORMASI AKUN</div><div class="privacy-card"><div class="account-info"><div><strong>Email:</strong> <span id="accountEmail">-</span></div><div><strong>User ID:</strong> <span id="accountId">-</span></div><div><strong>Platform:</strong> SAE MEDIA</div></div></div></section>
-<section class="privacy-section"><div class="privacy-heading">ZONA BERBAHAYA</div><div class="privacy-card" style="border:1px solid #8b6d12;padding:15px"><strong style="color:#ffc400">PENGHAPUSAN AKUN</strong><p class="deletion-note">Kamu dapat menghapus akun SAE secara mandiri. Setelah penghapusan berhasil, akun autentikasi akan dihapus dan data terkait akan dihapus atau dianonimkan sejauh dapat dilakukan.</p><p class="deletion-note">Penghapusan tidak memerlukan persetujuan admin. Sisa saldo dapat hangus dan tidak menghalangi penghapusan. Pastikan tidak ada transaksi atau kewajiban yang masih perlu kamu selesaikan.</p><button class="save-button danger-button" disabled id="deleteAccountBtn" style="border:1px solid #b58b00;margin-top:8px" type="button">MEMERIKSA STATUS PENGHAPUSAN...</button></div></section>
+<section class="privacy-section">
+  <div class="privacy-heading">ZONA BERBAHAYA</div>
+
+  <div class="privacy-card" style="border:1px solid #8b6d12;padding:15px">
+    <strong style="color:#ffc400">PENGHAPUSAN AKUN</strong>
+
+    <p class="deletion-note">
+      Kamu dapat menghapus akun SAE secara mandiri. Setelah penghapusan berhasil, akun autentikasi akan dihapus dan data terkait akan dihapus atau dianonimkan sejauh dapat dilakukan.
+    </p>
+
+    <p class="deletion-note">
+      Penghapusan tidak memerlukan persetujuan admin. Sisa saldo dapat hangus dan tidak menghalangi penghapusan. Pastikan tidak ada transaksi atau kewajiban yang masih perlu kamu selesaikan.
+    </p>
+
+    <button
+      class="save-button danger-button"
+      disabled
+      id="deleteAccountBtn"
+      style="border:1px solid #b58b00;margin-top:8px"
+      type="button"
+    >
+      HAPUS AKUN PERMANEN
+    </button>
+  </div>
+</section>
 <button class="save-button" id="saveSettingsBtn" onclick="savePrivacy()" type="button"><i class="fas fa-save"></i> SIMPAN PENGATURAN PRIVASI</button>
 </div></main></div>
 <script>
