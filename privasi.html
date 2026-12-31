@@ -63,7 +63,7 @@ const SUPABASE_URL =
 const SUPABASE_ANON_KEY =
   "sb_publishable_VWeC_bKfkvnETZ78kH2lYA_ueajOmzg";
 
-const DELETE_ACCOUNT_FUNCTION="delete-account";
+const DELETE_ACCOUNT_FUNCTION="sp-delete-account";
 const db=window.supabase.createClient(SUPABASE_URL,SUPABASE_ANON_KEY,{auth:{persistSession:true,autoRefreshToken:true,detectSessionInUrl:true}});
 let currentUser=null,settingsLoaded=false,approvedDeletionRequestId=null,deletionProcessing=false,deletionUncertain=false;
 const el=id=>document.getElementById(id);
