@@ -3630,3 +3630,419 @@ button {
 .profile-bio:empty {
   display: none !important;
 }
+
+/* SAMAKAN LEBAR PROFIL DENGAN INDEX */
+.app {
+  width: 100% !important;
+  max-width: 100% !important;
+  margin: 0 auto !important;
+  box-sizing: border-box !important;
+}
+
+/* SAMAKAN NAVIGASI PROFIL DENGAN INDEX */
+
+.bottom-nav.sae-capsule-nav {
+  position: fixed !important;
+  left: 0 !important;
+  right: 0 !important;
+  bottom: 0 !important;
+  transform: none !important;
+  z-index: 500 !important;
+
+  width: 100% !important;
+  max-width: 430px !important;
+  min-height: 68px !important;
+  height: auto !important;
+
+  margin: 0 auto !important;
+  padding: 7px 5px calc(7px + env(safe-area-inset-bottom)) !important;
+
+  display: flex !important;
+  align-items: center !important;
+  justify-content: space-around !important;
+  gap: 2px !important;
+
+  box-sizing: border-box !important;
+  border-radius: 0 !important;
+}
+
+.bottom-nav.sae-capsule-nav .nav-item {
+  flex: 1 1 0 !important;
+  min-width: 0 !important;
+  min-height: 0 !important;
+  gap: 3px !important;
+}
+
+.bottom-nav.sae-capsule-nav .nav-item small {
+  font-size: 9px !important;
+}
+
+
+/* =====================================
+   SAE MEDIA - NAVIGASI BAWAH
+   SAMAKAN DENGAN INDEX.HTML
+===================================== */
+
+.bottom-nav.sae-capsule-nav {
+  position: fixed !important;
+  left: 0 !important;
+  right: 0 !important;
+  bottom: 0 !important;
+  transform: none !important;
+  z-index: 999 !important;
+
+  width: 100% !important;
+  max-width: none !important;
+  min-height: calc(58px + env(safe-area-inset-bottom)) !important;
+  height: calc(58px + env(safe-area-inset-bottom)) !important;
+
+  box-sizing: border-box !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: space-between !important;
+
+  gap: 0 !important;
+  padding: 4px 5px calc(4px + env(safe-area-inset-bottom)) !important;
+  margin: 0 !important;
+
+  background: #191919 !important;
+  border: 0 !important;
+  border-top: 1px solid #383838 !important;
+  border-radius: 16px 16px 0 0 !important;
+
+  box-shadow:
+    0 -5px 20px rgba(0,0,0,.28),
+    inset 0 1px 1px rgba(255,255,255,.035) !important;
+}
+
+.bottom-nav.sae-capsule-nav .nav-item,
+.bottom-nav.sae-capsule-nav .nav-create {
+  position: relative !important;
+
+  flex: 1 1 0 !important;
+  min-width: 0 !important;
+  min-height: 46px !important;
+
+  display: flex !important;
+  flex-direction: column !important;
+  align-items: center !important;
+  justify-content: center !important;
+
+  gap: 2px !important;
+  padding: 1px 0 !important;
+  margin: 0 !important;
+
+  border: 0 !important;
+  border-radius: 14px !important;
+
+  background: transparent !important;
+  color: #aaa !important;
+  text-decoration: none !important;
+
+  box-shadow: none !important;
+  -webkit-tap-highlight-color: transparent;
+  cursor: pointer !important;
+}
+
+.bottom-nav.sae-capsule-nav .sae-nav-icon {
+  display: block !important;
+
+  width: 21px !important;
+  height: 21px !important;
+  flex: 0 0 21px !important;
+
+  fill: none !important;
+  stroke: #aaa !important;
+  stroke-width: 2 !important;
+  stroke-linecap: round !important;
+  stroke-linejoin: round !important;
+}
+
+.bottom-nav.sae-capsule-nav .nav-item small,
+.bottom-nav.sae-capsule-nav .nav-create small {
+  display: block !important;
+
+  margin: 0 !important;
+  padding: 0 !important;
+
+  color: #aaa !important;
+  font-size: 10px !important;
+  line-height: 1.1 !important;
+  font-weight: 500 !important;
+  white-space: nowrap !important;
+}
+
+.bottom-nav.sae-capsule-nav .nav-item.active {
+  background: transparent !important;
+  color: #c5c5c5 !important;
+}
+
+.bottom-nav.sae-capsule-nav .nav-item.active .sae-nav-icon {
+  stroke: #c5c5c5 !important;
+}
+
+.bottom-nav.sae-capsule-nav .nav-item.active small {
+  color: #c5c5c5 !important;
+}
+
+/* TOMBOL UPLOAD */
+
+.bottom-nav.sae-capsule-nav .nav-create {
+  flex: 0 0 50px !important;
+  gap: 2px !important;
+  color: #bdbdbd !important;
+}
+
+.bottom-nav.sae-capsule-nav .nav-create .nav-create-btn {
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+
+  width: 36px !important;
+  height: 36px !important;
+  min-width: 36px !important;
+  min-height: 36px !important;
+
+  box-sizing: border-box !important;
+  border: 0 !important;
+  border-radius: 50% !important;
+
+  background: #bdbdbd !important;
+  color: #111 !important;
+
+  font-size: 24px !important;
+  line-height: 1 !important;
+  font-weight: 400 !important;
+
+  padding: 0 0 3px !important;
+  box-shadow: none !important;
+}
+
+.bottom-nav.sae-capsule-nav .nav-create .nav-create-btn svg {
+  display: block !important;
+  width: 19px !important;
+  height: 19px !important;
+
+  fill: none !important;
+  stroke: #111 !important;
+  stroke-width: 2 !important;
+  stroke-linecap: round !important;
+  stroke-linejoin: round !important;
+}
+
+.bottom-nav.sae-capsule-nav .nav-create small {
+  color: #bdbdbd !important;
+}
+
+/* LAYAR HP KECIL */
+
+@media (max-width: 360px) {
+  .bottom-nav.sae-capsule-nav {
+    width: 100% !important;
+    padding: 4px 4px calc(4px + env(safe-area-inset-bottom)) !important;
+    gap: 0 !important;
+
+    min-height: calc(56px + env(safe-area-inset-bottom)) !important;
+    height: calc(56px + env(safe-area-inset-bottom)) !important;
+  }
+
+  .bottom-nav.sae-capsule-nav .nav-item,
+  .bottom-nav.sae-capsule-nav .nav-create {
+    gap: 3px !important;
+  }
+
+  .bottom-nav.sae-capsule-nav .sae-nav-icon {
+    width: 19px !important;
+    height: 19px !important;
+    flex-basis: 19px !important;
+  }
+
+  .bottom-nav.sae-capsule-nav .nav-item small,
+  .bottom-nav.sae-capsule-nav .nav-create small {
+    font-size: 9px !important;
+  }
+
+  .bottom-nav.sae-capsule-nav .nav-create {
+    flex-basis: 46px !important;
+  }
+
+  .bottom-nav.sae-capsule-nav .nav-create .nav-create-btn {
+    width: 32px !important;
+    height: 32px !important;
+    min-width: 32px !important;
+    min-height: 32px !important;
+  }
+}
+
+/* SAE MEDIA — NAVIGASI PROFIL SAMA DENGAN INDEX */
+
+.bottom-nav.sae-capsule-nav {
+  position: fixed !important;
+  left: 0 !important;
+  right: 0 !important;
+  bottom: 0 !important;
+  transform: none !important;
+  z-index: 999 !important;
+
+  width: 100% !important;
+  max-width: none !important;
+  min-height: calc(58px + env(safe-area-inset-bottom)) !important;
+  height: calc(58px + env(safe-area-inset-bottom)) !important;
+
+  box-sizing: border-box !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: space-between !important;
+
+  gap: 0 !important;
+  padding: 4px 5px calc(4px + env(safe-area-inset-bottom)) !important;
+  margin: 0 !important;
+
+  background: #191919 !important;
+  border: 0 !important;
+  border-top: 1px solid #383838 !important;
+  border-radius: 16px 16px 0 0 !important;
+
+  box-shadow:
+    0 -5px 20px rgba(0,0,0,.28),
+    inset 0 1px 1px rgba(255,255,255,.035) !important;
+}
+
+.bottom-nav.sae-capsule-nav .nav-item,
+.bottom-nav.sae-capsule-nav .nav-create {
+  position: relative !important;
+  flex: 1 1 0 !important;
+  min-width: 0 !important;
+  min-height: 46px !important;
+
+  display: flex !important;
+  flex-direction: column !important;
+  align-items: center !important;
+  justify-content: center !important;
+
+  gap: 2px !important;
+  padding: 1px 0 !important;
+  margin: 0 !important;
+
+  border: 0 !important;
+  border-radius: 14px !important;
+  background: transparent !important;
+  color: #aaa !important;
+  text-decoration: none !important;
+  box-shadow: none !important;
+}
+
+.bottom-nav.sae-capsule-nav .sae-nav-icon {
+  display: block !important;
+  width: 21px !important;
+  height: 21px !important;
+  flex: 0 0 21px !important;
+
+  fill: none !important;
+  stroke: #aaa !important;
+  stroke-width: 2 !important;
+  stroke-linecap: round !important;
+  stroke-linejoin: round !important;
+}
+
+.bottom-nav.sae-capsule-nav .nav-item small,
+.bottom-nav.sae-capsule-nav .nav-create small {
+  display: block !important;
+  margin: 0 !important;
+  padding: 0 !important;
+
+  color: #aaa !important;
+  font-size: 10px !important;
+  line-height: 1.1 !important;
+  font-weight: 500 !important;
+  white-space: nowrap !important;
+}
+
+.bottom-nav.sae-capsule-nav .nav-item.active {
+  background: transparent !important;
+  color: #c5c5c5 !important;
+}
+
+.bottom-nav.sae-capsule-nav .nav-item.active .sae-nav-icon {
+  stroke: #c5c5c5 !important;
+}
+
+.bottom-nav.sae-capsule-nav .nav-item.active small {
+  color: #c5c5c5 !important;
+}
+
+.bottom-nav.sae-capsule-nav .nav-create {
+  flex: 0 0 50px !important;
+  gap: 2px !important;
+  color: #ffc400 !important;
+}
+
+.bottom-nav.sae-capsule-nav .nav-create .nav-create-btn {
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+
+  width: 36px !important;
+  height: 36px !important;
+  min-width: 36px !important;
+  min-height: 36px !important;
+
+  box-sizing: border-box !important;
+  border: 0 !important;
+  border-radius: 50% !important;
+  background: #bdbdbd !important;
+  color: #111 !important;
+  padding: 0 !important;
+  box-shadow: none !important;
+}
+
+.bottom-nav.sae-capsule-nav .nav-create .nav-create-btn svg {
+  display: block !important;
+  width: 19px !important;
+  height: 19px !important;
+  fill: none !important;
+  stroke: #111 !important;
+  stroke-width: 2 !important;
+  stroke-linecap: round !important;
+  stroke-linejoin: round !important;
+}
+
+.bottom-nav.sae-capsule-nav .nav-create small {
+  color: #bdbdbd !important;
+}
+
+@media (max-width: 360px) {
+  .bottom-nav.sae-capsule-nav {
+    min-height: calc(56px + env(safe-area-inset-bottom)) !important;
+    height: calc(56px + env(safe-area-inset-bottom)) !important;
+    padding: 4px 4px calc(4px + env(safe-area-inset-bottom)) !important;
+  }
+
+  .bottom-nav.sae-capsule-nav .nav-item,
+  .bottom-nav.sae-capsule-nav .nav-create {
+    gap: 3px !important;
+  }
+
+  .bottom-nav.sae-capsule-nav .sae-nav-icon {
+    width: 19px !important;
+    height: 19px !important;
+    flex-basis: 19px !important;
+  }
+
+  .bottom-nav.sae-capsule-nav .nav-item small,
+  .bottom-nav.sae-capsule-nav .nav-create small {
+    font-size: 9px !important;
+  }
+
+  .bottom-nav.sae-capsule-nav .nav-create {
+    flex-basis: 46px !important;
+  }
+
+  .bottom-nav.sae-capsule-nav .nav-create .nav-create-btn {
+    width: 32px !important;
+    height: 32px !important;
+    min-width: 32px !important;
+    min-height: 32px !important;
+  }
+}
+
